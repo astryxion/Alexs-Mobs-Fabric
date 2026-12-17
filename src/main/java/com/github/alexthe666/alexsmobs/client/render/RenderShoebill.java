@@ -22,6 +22,7 @@ public class RenderShoebill extends MobRenderer<EntityShoebill, LivingEntityRend
 
     @Override
     protected void scale(LivingEntityRenderState state, PoseStack matrixStackIn) {
+        matrixStackIn.scale(state.ageScale, state.ageScale, state.ageScale);
     }
 
     @Override

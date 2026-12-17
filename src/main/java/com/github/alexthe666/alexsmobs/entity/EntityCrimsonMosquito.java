@@ -695,14 +695,18 @@ public class EntityCrimsonMosquito extends Monster {
 
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isFlying() ? FLIGHT_SIZE : super.getDefaultDimensions(poseIn);
+    }
 
     public void travel(Vec3 vec3d) {
         if (this.onGround() && !this.isFlying()) {

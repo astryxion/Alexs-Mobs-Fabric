@@ -119,7 +119,8 @@ public class EntityBoneSerpent extends Monster {
         return false;
     }
 
-    public boolean canBeLeashed(Player player) {
+    @Override
+    public boolean canBeLeashed() {
         return true;
     }
 
@@ -336,7 +337,7 @@ public class EntityBoneSerpent extends Monster {
                         float f2 = -((float) (Mth.atan2(d1, Mth.sqrt((float)(d0 * d0 + d2 * d2))) * Mth.RAD_TO_DEG));
                         f2 = Mth.clamp(Mth.wrapDegrees(f2), -85.0F, 85.0F);
                         this.dolphin.setDeltaMovement(this.dolphin.getDeltaMovement().add(0.0D, (double) this.dolphin.getSpeed() * d1 * 0.6D, 0.0D));
-                        this.dolphin.setXRot(this.rotlerp(this.dolphin.getXRot(), f2, 1.0F));
+                        this.dolphin.setXRot(Mth.wrapDegrees(this.rotlerp(this.dolphin.getXRot(), f2, 1.0F)));
                         final float f3 = Mth.cos(this.dolphin.getXRot() * Mth.DEG_TO_RAD);
                         final float f4 = Mth.sin(this.dolphin.getXRot() * Mth.DEG_TO_RAD);
                         this.dolphin.zza = f3 * f1;

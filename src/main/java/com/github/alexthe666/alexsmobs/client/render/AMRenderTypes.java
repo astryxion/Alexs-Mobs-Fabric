@@ -17,6 +17,7 @@ import java.util.function.Function;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.util.Util;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -112,8 +113,28 @@ public final class AMRenderTypes {
             .withDepthStencilState(new DepthStencilState(CompareOp.EQUAL, false))
             .build();
 
+    private static final OitPipelineSet OIT_RAINBOW_OVERLAY = OitPipelineSet.builder("alexsmobs_rainbow_overlay", RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET)
+                    .withShaderDefine("OIT_ADDITIVE")
+                    .withShaderDefine("APPLY_TEXTURE_MATRIX")
+                    .withShaderDefine("NO_OVERLAY")
+                    .withShaderDefine("NO_CARDINAL_LIGHTING")
+                    .withCull(false))
+            .withDepthBoundsModifier(builder -> builder.withDepthStencilState(new DepthStencilState(CompareOp.EQUAL, false)))
+            .withTransmittanceModifier(builder -> builder.withDepthStencilState(new DepthStencilState(CompareOp.EQUAL, false)))
+            .withAccumulateModifier(accumulate -> accumulate.withBindGroupLayout(BindGroupLayouts.SAMPLER2).withDepthStencilState(new DepthStencilState(CompareOp.EQUAL, false)))
+            .build();
+
+    private static final OitPipelineSet OIT_ENERGY_TRANSLUCENT = OitPipelineSet.builder("alexsmobs_energy_translucent", RenderPipeline.builder(RenderPipelines.ENERGY_SWIRL_SNIPPET)).build();
+
+    private static final OitPipelineSet OIT_GHOST_PICKAXE = OitPipelineSet.builder("alexsmobs_ghost_pickaxe", RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET)
+                    .withShaderDefine("OIT_ADDITIVE")
+                    .withCull(false))
+            .withAccumulateModifier(accumulate -> accumulate.withBindGroupLayout(BindGroupLayouts.SAMPLER1).withBindGroupLayout(BindGroupLayouts.SAMPLER2))
+            .build();
+
     private static RenderType glintType(String name, Identifier texture, TextureTransform transform) {
         RenderSetup setup = RenderSetup.builder(RAINBOW_OVERLAY_PIPELINE)
+                .setOitPipelines(OIT_RAINBOW_OVERLAY)
                 .withTexture("Sampler0", texture)
                 .useLightmap()
                 .setTextureTransform(transform)
@@ -171,11 +192,12 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getFullBright(Identifier texture) {
-        return RenderTypes.entityTranslucentEmissive(texture);
+        return RenderTypes.entityTranslucent(texture);
     }
 
     public static RenderType getFreddy(Identifier texture) {
         RenderSetup setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT)
+                .setOitPipelines(RenderPipelines.OIT_ENTITY)
                 .withTexture("Sampler0", texture)
                 .useOverlay()
                 .createRenderSetup();
@@ -192,6 +214,7 @@ public final class AMRenderTypes {
 
     public static RenderType getSpectreBones(Identifier texture) {
         RenderSetup setup = RenderSetup.builder(EYES_SHADER)
+                .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
                 .withTexture("Sampler0", texture)
                 .useOverlay()
                 .setTextureTransform(GHOST_TRANSPARENCY)
@@ -201,6 +224,7 @@ public final class AMRenderTypes {
 
     public static RenderType getGhost(Identifier texture) {
         RenderSetup setup = RenderSetup.builder(EYES_SHADER)
+                .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
                 .withTexture("Sampler0", texture)
                 .useOverlay()
                 .setTextureTransform(GHOST_TRANSPARENCY)
@@ -210,6 +234,7 @@ public final class AMRenderTypes {
 
     public static RenderType getEyesAlphaEnabled(Identifier locationIn) {
         RenderSetup setup = RenderSetup.builder(EYES_SHADER)
+                .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
                 .withTexture("Sampler0", locationIn)
                 .useLightmap()
                 .useOverlay()
@@ -227,46 +252,10 @@ public final class AMRenderTypes {
         return glintType("sunbird_shine", Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.GLINT_TEXTURING);
     }
 
-    public static final Identifier SKULK_BOOM_TEXTURE = Identifier.parse("alexsmobs:textures/particle/skulk_boom.png");
-
-    /**
-     * Energy-swirl entity shader with translucent blend (original shockwave), not vanilla additive {@code energySwirl}.
-     */
-    public static final RenderPipeline SKULK_BOOM_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-            .withLocation(Identifier.parse("alexsmobs:pipeline/skulk_boom"))
-            .withVertexShader("core/entity")
-            .withFragmentShader("core/entity")
-            .withShaderDefine("ALPHA_CUTOUT", 0.1F)
-            .withShaderDefine("EMISSIVE")
-            .withShaderDefine("NO_OVERLAY")
-            .withShaderDefine("NO_CARDINAL_LIGHTING")
-            .withShaderDefine("APPLY_TEXTURE_MATRIX")
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-            .withCull(false)
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withDepthStencilState(DepthStencilState.DEFAULT)
-            .build();
-
-    private static final RenderType SKULK_BOOM_TYPE = RenderType.create(
-            "skulk_boom",
-            RenderSetup.builder(SKULK_BOOM_PIPELINE)
-                    .withTexture("Sampler0", SKULK_BOOM_TEXTURE)
-                    .setTextureTransform(new TextureTransform.OffsetTextureTransform(0.0F, 0.0F))
-                    .useLightmap()
-                    .useOverlay()
-                    .sortOnUpload()
-                    .createRenderSetup()
-    );
-
-    public static RenderType getSkulkBoom() {
-        return SKULK_BOOM_TYPE;
-    }
-
     private static final Function<Identifier, RenderType> UNDERMINER_TYPE = Util.memoize(
             texture -> {
                 RenderSetup state = RenderSetup.builder(UNDERMINER_PIPELINE)
+                        .setOitPipelines(OIT_ENERGY_TRANSLUCENT)
                         .withTexture("Sampler0", texture)
                         .setTextureTransform(new TextureTransform.OffsetTextureTransform(0.0F, 0.0F))
                         .useLightmap()
@@ -298,6 +287,7 @@ public final class AMRenderTypes {
     private static final Function<Identifier, RenderType> GHOST_PICKAXE_TYPE = Util.memoize(
             texture -> {
                 RenderSetup state = RenderSetup.builder(GHOST_PICKAXE_PIPELINE)
+                        .setOitPipelines(OIT_GHOST_PICKAXE)
                         .withTexture("Sampler0", texture)
                         .useLightmap()
                         .useOverlay()
@@ -318,6 +308,7 @@ public final class AMRenderTypes {
 
     public static RenderType getFarseerBeam() {
         RenderSetup setup = RenderSetup.builder(RenderPipelines.ENERGY_SWIRL)
+                .setOitPipelines(RenderPipelines.OIT_ENERGY_SWIRL)
                 .withTexture("Sampler0", STATIC_TEXTURE)
                 .useLightmap()
                 .useOverlay()

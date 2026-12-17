@@ -33,7 +33,7 @@ public class LayerTusklinGear extends RenderLayer<LivingEntityRenderState, Citad
                 PoseStack stack = new PoseStack();
                 stack.pushPose();
                 stack.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stack, vc, packedLightIn, overlay, -1);
+                this.getParentModel().renderCitadelToBuffer(state, stack, vc, packedLightIn, overlay, -1);
                 stack.popPose();
             });
         }
@@ -43,7 +43,7 @@ public class LayerTusklinGear extends RenderLayer<LivingEntityRenderState, Citad
                 PoseStack stack = new PoseStack();
                 stack.pushPose();
                 stack.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stack, vc, packedLightIn, overlay, -1);
+                this.getParentModel().renderCitadelToBuffer(state, stack, vc, packedLightIn, overlay, -1);
                 stack.popPose();
             });
             if (foil) {
@@ -51,7 +51,7 @@ public class LayerTusklinGear extends RenderLayer<LivingEntityRenderState, Citad
                     PoseStack stack = new PoseStack();
                     stack.pushPose();
                     stack.last().set(pose);
-                    this.getParentModel().renderCitadelToBuffer(stack, vc, packedLightIn, overlay, -1);
+                    this.getParentModel().renderCitadelToBuffer(state, stack, vc, packedLightIn, overlay, -1);
                     stack.popPose();
                 });
             }

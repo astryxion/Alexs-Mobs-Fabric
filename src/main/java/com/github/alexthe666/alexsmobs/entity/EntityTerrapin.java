@@ -236,9 +236,9 @@ public class EntityTerrapin extends Animal implements ISemiAquatic, Bucketable {
             }
 
             if (swimProgress > 0) {
-                // setMaxUpStep removed in 1.21
+                this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
             } else {
-                // setMaxUpStep removed in 1.21
+                this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.6);
             }
             if (hideInShellTimer > 0) {
                 hideInShellTimer--;

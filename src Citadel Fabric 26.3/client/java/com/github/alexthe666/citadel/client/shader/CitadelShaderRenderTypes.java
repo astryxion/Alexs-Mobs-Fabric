@@ -34,6 +34,7 @@ public final class CitadelShaderRenderTypes {
 
     private static RenderType buildRainbowAura(Identifier textureId) {
         RenderSetup setup = RenderSetup.builder(RAINBOW_AURA_PIPELINE)
+                .setOitPipelines(RenderPipelines.OIT_ENTITY)
                 .withTexture("Sampler0", textureId)
                 .useLightmap()
                 .useOverlay()

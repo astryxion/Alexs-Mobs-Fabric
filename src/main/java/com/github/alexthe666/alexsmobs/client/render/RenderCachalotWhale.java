@@ -7,7 +7,6 @@ import com.github.alexthe666.alexsmobs.client.model.ModelCachalotWhale;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerCachalotWhaleCapturedSquid;
 import com.github.alexthe666.alexsmobs.entity.EntityCachalotPart;
 import com.github.alexthe666.alexsmobs.entity.EntityCachalotWhale;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -27,9 +26,6 @@ public class RenderCachalotWhale extends MobRenderer<EntityCachalotWhale, Living
     @Override
     public LivingEntityRenderState createRenderState() {
         return new LivingEntityRenderState();
-    }
-
-    protected void scale(EntityCachalotWhale entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
     }
 
     public boolean shouldRender(EntityCachalotWhale livingEntityIn, Frustum camera, double camX, double camY, double camZ, float partialTicks) {

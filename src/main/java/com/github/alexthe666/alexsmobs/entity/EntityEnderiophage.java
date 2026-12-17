@@ -187,7 +187,8 @@ public class EntityEnderiophage extends Animal implements Enemy {
         builder.define(MISSING_EYE, false);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

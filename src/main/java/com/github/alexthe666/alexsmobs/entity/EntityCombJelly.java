@@ -255,6 +255,7 @@ public class EntityCombJelly extends WaterAnimal implements Bucketable {
         CompoundTag compoundnbt = bucket.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         compoundnbt.putFloat("BucketScale", this.getJellyScale());
         compoundnbt.putInt("BucketVariantTag", this.getVariant());
+        bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(compoundnbt));
     }
 
     @Override

@@ -130,7 +130,8 @@ public class EntityVoidWorm extends Monster {
         }
     }
 
-    public void kill() {
+    @Override
+    public void kill(net.minecraft.server.level.ServerLevel level) {
         this.remove(RemovalReason.DISCARDED);
     }
 
@@ -257,11 +258,13 @@ public class EntityVoidWorm extends Monster {
         return null;
     }
 
-    public boolean canBeLeashed(Player player) {
+    @Override
+    public boolean canBeLeashed() {
         return true;
     }
 
-    public int getExperienceReward(){
+    @Override
+    protected int getBaseExperienceReward(net.minecraft.server.level.ServerLevel level) {
         return this.isSplitter() ? 8 : 50;
     }
 
@@ -324,14 +327,14 @@ public class EntityVoidWorm extends Monster {
                     launch(entity, false);
                 }
             }
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0);
         }else{
             this.setDeltaMovement(new Vec3(0, 0.03F, 0));
         }
         yBodyRot = getYRot();
         final float f2 = (float) -((float) this.getDeltaMovement().y * (double) Mth.RAD_TO_DEG);
         this.setXRot(f2);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0);
         if (!this.level().isClientSide()) {
             Entity child = getChild();
             if (child == null) {

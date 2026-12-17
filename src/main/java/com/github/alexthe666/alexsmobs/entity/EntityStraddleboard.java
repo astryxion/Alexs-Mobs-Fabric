@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -78,10 +79,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         return (entity.canBeCollidedWith(p_242378_0_) || entity.isPushable()) && !p_242378_0_.isPassengerOfSameVehicle(entity);
     }
 
-    protected float getEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return sizeIn.height();
-    }
-
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(TIME_SINCE_HIT, 0);
         builder.define(ITEMSTACK, new ItemStack(AMItemRegistry.STRADDLEBOARD));
@@ -146,7 +143,8 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         return this.entityData.get(REMOVE_SOON) || this.isRemoved();
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return AMEntityHooks.isFullyConstructed(this) && !this.isRemoveLogic();
     }
 
@@ -254,11 +252,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
                     this.fallDistance = 1.0F;
                 }
 
-                float forwardInput = player.zza;
-                if (this.level().isClientSide() && player.isLocalPlayer()) {
-                    forwardInput = net.minecraft.client.Minecraft.getInstance().options.keyUp.isDown() ? 1.0F : 0.0F;
-                }
-                float slow = forwardInput < 0 ? 0 : forwardInput * 0.115F;
+                float slow = player instanceof ServerPlayer serverPlayer && serverPlayer.getLastClientInput().forward() ? 0.115F : 0F;
 
                 float threshold = 3F;
                 boolean flag = false;
@@ -350,9 +344,14 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         return getControllingPlayer();
     }
 
-    public boolean isControlledByLocalInstance() {
-        Entity controller = this.getControllingPassenger();
-        return controller instanceof Player player && player.isLocalPlayer();
+    @Override
+    public boolean isClientAuthoritative() {
+        return false;
+    }
+
+    @Override
+    protected boolean isLocalClientAuthoritative() {
+        return false;
     }
 
     @Nullable
@@ -363,15 +362,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
             }
         }
         return null;
-    }
-
-    @Override
-    protected void addPassenger(Entity passenger) {
-        super.addPassenger(passenger);
-        if (this.isControlledByLocalInstance() && this.lSteps > 0) {
-            this.lSteps = 0;
-            this.snapTo(this.lx, this.ly, this.lz, (float) this.lyr, (float) this.lxr);
-        }
     }
 
     public void onSyncedDataUpdated(EntityDataAccessor<?> entityDataAccessor) {

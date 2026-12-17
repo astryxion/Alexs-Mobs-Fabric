@@ -75,7 +75,7 @@ public class RenderMurmurBody extends MobRenderer<EntityMurmur, LivingEntityRend
             int finalTint = tint;
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.bodyModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.model.setupAnim(state); this.bodyModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
 

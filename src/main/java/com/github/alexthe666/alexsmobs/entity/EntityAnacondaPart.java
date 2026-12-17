@@ -159,9 +159,9 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
 
     public Vec3 tickMultipartPosition(int headId, AnacondaPartIndex parentIndex, Vec3 parentPosition, float parentXRot, float parentYRot, float ourYRot, boolean doHeight) {
         final float yDif = doHeight ? 1.0F - 0.95F * (float) Math.min(Math.abs(parentPosition.y - this.getY()), 1.0F) : 1F;
-        final Vec3 parentButt = parentPosition.add(calcOffsetVec(-yDif * parentIndex.getBackOffset() * this.getScale(), parentXRot, parentYRot));
-        final Vec3 ourButt = parentButt.add(calcOffsetVec(yDif * (-this.getPartType().getBackOffset() - 0.5F * this.getBbWidth()) * this.getScale(), this.getXRot(), ourYRot));
-        final float frontLen = Math.max(0.15F, parentIndex.getBackOffset()) * this.getScale();
+        final Vec3 parentButt = parentPosition.add(calcOffsetVec(-yDif * parentIndex.getBackOffset() * this.getAnacondaMobScale(), parentXRot, parentYRot));
+        final Vec3 ourButt = parentButt.add(calcOffsetVec(yDif * (-this.getPartType().getBackOffset() - 0.5F * this.getBbWidth()) * this.getAnacondaMobScale(), this.getXRot(), ourYRot));
+        final float frontLen = Math.max(0.15F, parentIndex.getBackOffset()) * this.getAnacondaMobScale();
         final Vec3 parentFront = parentPosition.add(calcOffsetVec(yDif * frontLen, parentXRot, parentYRot));
         final Vec3 avg = new Vec3((parentButt.x + ourButt.x) / 2F, (parentButt.y + ourButt.y) / 2F, (parentButt.z + ourButt.z) / 2F);
         final double d0 = parentButt.x - ourButt.x;
@@ -174,7 +174,7 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
         if (doHeight && !isOpaqueBlockAt(parentFront.x, parentFront.y + 0.4F, parentFront.z) && Math.abs(prevHeight) > 1) {
             prevHeight = 0;
         }
-        final double partYDest = Mth.clamp(this.getScale() * prevHeight, -0.6F, 0.6F);
+        final double partYDest = Mth.clamp(this.getAnacondaMobScale() * prevHeight, -0.6F, 0.6F);
         final float f = (float) (Mth.atan2(d2, d0) * 57.2957763671875D) - 90.0F;
         final float rawAngle = Mth.wrapDegrees((float) (-(Mth.atan2(partYDest, d3) * Mth.RAD_TO_DEG)));
         final float f2 = this.limitAngle(this.getXRot(), rawAngle, 10F);

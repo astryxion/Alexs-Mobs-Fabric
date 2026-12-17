@@ -186,7 +186,10 @@ public class EntityCockroach extends Animal implements Shearable, ITargetsDroppe
         return 0.5F - Math.max(worldIn.getBrightness(LightLayer.BLOCK, pos), worldIn.getBrightness(LightLayer.SKY, pos));
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isDancing() ? STAND_SIZE.scale(this.getScale()) : super.getDefaultDimensions(poseIn);
+    }
 
     @Override
     public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {

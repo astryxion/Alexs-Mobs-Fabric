@@ -96,7 +96,8 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
         return AMSoundRegistry.DROPBEAR_HURT;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION) {
             this.setAnimation(random.nextBoolean() ? ANIMATION_BITE : random.nextBoolean() ? ANIMATION_SWIPE_L : ANIMATION_SWIPE_R);
         }
@@ -461,7 +462,7 @@ public class EntityDropBear extends Monster implements IAnimatedEntity {
                     }
                 }
                 if (dist < 3D) {
-                    EntityDropBear.this.doHurtTarget(target);
+                    EntityDropBear.this.doHurtTarget((net.minecraft.server.level.ServerLevel) EntityDropBear.this.level(), target);
                 }
             }
         }

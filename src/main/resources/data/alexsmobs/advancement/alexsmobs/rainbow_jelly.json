@@ -1,8 +1,11 @@
 {
     "display": {
         "icon": {
-            "id": "alexsmobs:tab_icon"
-    },
+            "id": "alexsmobs:tab_icon",
+            "components": {
+                "alexsmobs:tab_icon_display": {"display_entity_type": "alexsmobs:comb_jelly"}
+            }
+        },
         "title": {
             "translate": "advancements.alexsmobs.rainbow_jelly.title"
         },

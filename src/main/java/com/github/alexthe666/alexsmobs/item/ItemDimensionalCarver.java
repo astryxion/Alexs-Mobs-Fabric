@@ -8,8 +8,9 @@ import com.github.alexthe666.alexsmobs.entity.EntityVoidPortal;
 import com.github.alexthe666.alexsmobs.item.data.CarverPortalPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -23,7 +24,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -92,6 +92,11 @@ public class ItemDimensionalCarver extends Item {
         }
     }
 
+    @Override
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.BUNDLE;
+    }
+
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 200;
     }
@@ -158,19 +163,13 @@ public class ItemDimensionalCarver extends Item {
 
     public void onPortalOpen(Level worldIn, LivingEntity player, EntityVoidPortal portal, Direction dir) {
         portal.setLifespan(1200);
-        ResourceKey<Level> respawnDimension = Level.OVERWORLD;
-        BlockPos respawnPosition = player.getSleepingPos().isPresent() ? player.getSleepingPos().get() : player.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO);
         if (player instanceof ServerPlayer serverPlayer) {
-            ServerPlayer.RespawnConfig respawnConfig = serverPlayer.getRespawnConfig();
-            if (respawnConfig != null) {
-                respawnDimension = respawnConfig.respawnData().dimension();
-                BlockPos spawnPos = respawnConfig.respawnData().pos();
-                if (spawnPos != null) {
-                    respawnPosition = spawnPos;
-                }
-            }
+            TeleportTransition respawn = serverPlayer.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING);
+            portal.exitDimension = respawn.newLevel().dimension();
+            portal.setDestination(BlockPos.containing(respawn.position()).above(2));
+        } else {
+            portal.exitDimension = worldIn.getRespawnData().dimension();
+            portal.setDestination(worldIn.getRespawnData().pos().above(2));
         }
-        portal.exitDimension = respawnDimension;
-        portal.setDestination(respawnPosition.above(2));
     }
 }

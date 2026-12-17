@@ -171,7 +171,7 @@ public class RenderAnacondaPart extends LivingEntityRenderer<EntityAnacondaPart,
             ModelAnaconda<EntityAnacondaPart> mesh = this.activeModel(state);
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> mesh.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getModel().setupAnim(state); mesh.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {

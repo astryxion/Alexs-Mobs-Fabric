@@ -58,7 +58,8 @@ public class CitadelLecternBlock extends LecternBlock {
         super.affectNeighborsAfterRemoval(state, level, pos, isMoving);
     }
 
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(Items.LECTERN);
     }
 }

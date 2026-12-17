@@ -182,7 +182,8 @@ public class EntityFlyingFish extends WaterAnimal implements Bucketable {
         return f1;
     }
 
-    protected void handleAirSupply(int i) {
+    @Override
+    protected void handleAirSupply(net.minecraft.server.level.ServerLevel level, int i) {
         if (this.isAlive() && !AMEntityRegistry.isInWaterOrBubble(this)) {
             this.setAirSupply(i - 1);
             if (this.getAirSupply() == -20) {
@@ -214,7 +215,8 @@ public class EntityFlyingFish extends WaterAnimal implements Bucketable {
         return SoundEvents.FISH_SWIM;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -295,6 +297,7 @@ public class EntityFlyingFish extends WaterAnimal implements Bucketable {
         Bucketable.saveDefaultDataToBucketTag(this, bucket);
         CompoundTag compound = bucket.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         compound.putInt("Variant", this.getVariant());
+        bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(compound));
     }
 
     @Override

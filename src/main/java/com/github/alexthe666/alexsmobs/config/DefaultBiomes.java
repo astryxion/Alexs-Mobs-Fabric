@@ -781,7 +781,6 @@ public class DefaultBiomes {
             .addBiomeEntry(BiomeEntryType.REGISTRY_NAME, true, "minecraft:mushroom_fields", 0);
 
     public static final SpawnBiomeData SKREECHER = new SpawnBiomeData()
-            .addBiomeEntry(BiomeEntryType.BIOME_TAG, true, "c:no_default_monsters", 0)
             .addBiomeEntry(BiomeEntryType.BIOME_TAG, false, "alexsmobs:skreechers_can_spawn_wardens", 0);
 
     public static final SpawnBiomeData MURMUR = new SpawnBiomeData()

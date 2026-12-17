@@ -173,7 +173,7 @@ public class RenderMungus extends MobRenderer<EntityMungus, CitadelLivingRenderS
             int finalOverlay = overlay;
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.mungusModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.model.setupAnim(state); this.mungusModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {
@@ -275,11 +275,11 @@ public class RenderMungus extends MobRenderer<EntityMungus, CitadelLivingRenderS
             this.getParentModel().setupAnim(state);
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getEyesFlickering(TEXTURE_SACK_OVERLAY, 0), (pose, lead) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> RenderMungus.this.mungusModel.renderToBuffer(scratch, lead, 240, OverlayTexture.NO_OVERLAY, -1))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, lead, 240, OverlayTexture.NO_OVERLAY, -1); })
             );
             if (entitylivingbaseIn.getBeamTarget() != null) {
                 collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getGhost(TEXTURE_BEAM_OVERLAY), (pose, beam) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> RenderMungus.this.mungusModel.renderToBuffer(scratch, beam, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, beam, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1); })
                 );
             }
             String s = ChatFormatting.stripFormatting(entitylivingbaseIn.getName().getString());
@@ -287,7 +287,7 @@ public class RenderMungus extends MobRenderer<EntityMungus, CitadelLivingRenderS
                 collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_SHOES), (pose, shoeBuffer) -> {
                     matrixStackIn.pushPose();
                     RenderMungus.this.mungusModel.renderShoes();
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> RenderMungus.this.mungusModel.renderToBuffer(scratch, shoeBuffer, packedLightIn, OverlayTexture.NO_OVERLAY, -1));
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, shoeBuffer, packedLightIn, OverlayTexture.NO_OVERLAY, -1); });
                     RenderMungus.this.mungusModel.postRenderShoes();
                     matrixStackIn.popPose();
                 });

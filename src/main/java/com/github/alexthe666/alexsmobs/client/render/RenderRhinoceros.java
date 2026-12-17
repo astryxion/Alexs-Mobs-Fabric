@@ -64,7 +64,7 @@ public class RenderRhinoceros extends MobRenderer<EntityRhinoceros, LivingEntity
                             PoseStack stackPose = new PoseStack();
                             stackPose.pushPose();
                             stackPose.last().set(pose);
-                            this.getParentModel().renderCitadelToBuffer(p_225628_1_, vc, p_225628_3_, OverlayTexture.NO_OVERLAY, packedColor);
+                            this.getParentModel().renderCitadelToBuffer(state, p_225628_1_, vc, p_225628_3_, OverlayTexture.NO_OVERLAY, packedColor);
                             stackPose.popPose();
                         }
                 );

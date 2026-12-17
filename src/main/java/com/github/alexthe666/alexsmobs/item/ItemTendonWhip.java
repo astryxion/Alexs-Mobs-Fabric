@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 public class ItemTendonWhip extends Item implements ILeftClick {
 
     public ItemTendonWhip(Item.Properties props) {
-        super(props.durability(450).sword(ToolMaterial.IRON, 4.0F, -3.0F));
+        super(props.sword(ToolMaterial.IRON, 4.0F, -3.0F).durability(450).repairable(AMItemRegistry.ELASTIC_TENDON));
     }
 
     public static boolean isActive(ItemStack stack, LivingEntity holder) {
@@ -97,9 +97,5 @@ public class ItemTendonWhip extends Item implements ILeftClick {
 
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return !ItemStack.isSameItem(oldStack, newStack);
-    }
-
-    public boolean isValidRepairItem(ItemStack pickaxe, ItemStack stack) {
-        return stack.is(AMItemRegistry.ELASTIC_TENDON);
     }
 }

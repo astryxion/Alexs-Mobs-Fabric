@@ -142,7 +142,8 @@ public class EntitySeaBear extends WaterAnimal implements IAnimatedEntity {
         return false;
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return false;
     }
 

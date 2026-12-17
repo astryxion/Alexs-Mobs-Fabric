@@ -108,7 +108,10 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         return Monster.createMonsterAttributes().add(Attributes.TEMPT_RANGE, 10.0D).add(Attributes.MAX_HEALTH, 55.0D).add(Attributes.ATTACK_DAMAGE, 8.0D).add(Attributes.KNOCKBACK_RESISTANCE, 0.6F).add(Attributes.MOVEMENT_SPEED, 0.25F);
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isStanding() ? STANDING_SIZE.scale(this.getScale()) : super.getDefaultDimensions(poseIn);
+    }
 
     public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
         return AMEntityRegistry.rollSpawn(AMConfig.grizzlyBearSpawnRolls, this.getRandom(), spawnReasonIn);
@@ -358,7 +361,7 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
         if(player.zza != 0 || player.xxa != 0){
             this.setRot(player.getYRot(), player.getXRot() * 0.25F);
             this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
             this.getNavigation().stop();
             this.setTarget(null);
             this.setSprinting(true);
@@ -800,7 +803,9 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             super(EntityGrizzlyBear.this, 1.25D, true);
         }
 
-        protected void checkAndPerformAttack(LivingEntity enemy, double distToEnemySqr) {
+        @Override
+        protected void checkAndPerformAttack(LivingEntity enemy) {
+            double distToEnemySqr = this.mob.distanceToSqr(enemy);
             double d0 = this.getAttackReachSqr(enemy);
             if (distToEnemySqr <= d0) {
                 this.resetAttackCooldown();
