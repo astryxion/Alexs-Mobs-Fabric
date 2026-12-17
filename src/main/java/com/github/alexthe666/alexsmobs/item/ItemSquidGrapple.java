@@ -20,13 +20,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
-import java.util.List;
 
 public class ItemSquidGrapple extends Item {
 
     public ItemSquidGrapple(Item.Properties properties) {
-        super(properties);
+        super(properties.repairable(AMItemRegistry.LOST_TENTACLE));
     }
 
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
@@ -73,10 +71,6 @@ public class ItemSquidGrapple extends Item {
         return true;
     }
 
-    public boolean isValidRepairItem(ItemStack s, ItemStack s1) {
-        return s1.is(AMItemRegistry.LOST_TENTACLE);
-    }
-
     public static float getPowerForTime(int p) {
         float f = (float)p / 20.0F;
         f = (f * f + f + f * 2.0F) / 4.0F;
@@ -87,8 +81,9 @@ public class ItemSquidGrapple extends Item {
         return f;
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-        tooltip.add(Component.translatable("item.alexsmobs.squid_grapple.desc").withStyle(ChatFormatting.GRAY));
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay tooltipDisplay, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
+        tooltip.accept(Component.translatable("item.alexsmobs.squid_grapple.desc").withStyle(ChatFormatting.GRAY));
 
     }
 }

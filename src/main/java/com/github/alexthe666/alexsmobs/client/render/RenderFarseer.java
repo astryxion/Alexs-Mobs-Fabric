@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.LivingEntity;
@@ -304,15 +305,11 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
         if (hurt > 0) {
             afterimageSpeed = Math.min(hurt / 20F, 1F) + 0.3F;
             source.submitCustomGeometry(matrixStackIn, RenderTypes.entityTranslucentEmissive(TEXTURE_SCARS), (pose, scarsConsumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> SCARS_MODEL.renderToBuffer(scratch, scarsConsumer, packedLightIn, overlayColors, -1)));
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> SCARS_MODEL.renderToBuffer(scratch, scarsConsumer, packedLightIn, overlayColors, 0x4DFFFFFF)));
         }
         source.submitCustomGeometry(matrixStackIn, defRenderType, (pose, consumer) ->
-            AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.farseerModel.renderToBuffer(scratch, consumer, packedLightIn, overlayColors, -1)));
+            AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.farseerModel.renderToBuffer(scratch, consumer, packedLightIn, overlayColors, ARGB.white(alphaIn))));
 
-        matrixStackIn.pushPose();
-        matrixStackIn.popPose();
-
-        AFTERIMAGE_MODEL.eye.showModel = false;
         RenderType afterimage = RenderTypes.entityTranslucentEmissive(entityIn.isAngry() ? TEXTURE_ANGRY : TEXTURE);
         Vec3 colorOffset = entityIn.getLatencyOffsetVec(10, partialTicks).scale(-0.2F).add(entityIn.angryShakeVec.scale(0.3F));
         Vec3 redOffset = colorOffset.add(entityIn.calculateAfterimagePos(partialTicks, false, afterimageSpeed));
@@ -324,19 +321,21 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
 
         matrixStackIn.pushPose();
         matrixStackIn.scale(scale + 1F, scale + 1F, scale + 1F);
+        submitAfterimage(matrixStackIn, source, afterimage, redOffset, overlayColors, ARGB.color(afterimageAlpha1, 0xFF0000));
+        submitAfterimage(matrixStackIn, source, afterimage, blueOffset, overlayColors, ARGB.color(afterimageAlpha2, 0x0000FF));
+        matrixStackIn.popPose();
+    }
+
+    private static void submitAfterimage(PoseStack matrixStackIn, SubmitNodeCollector source, RenderType afterimage, Vec3 offset, int overlayColors, int color) {
         matrixStackIn.pushPose();
-        matrixStackIn.translate(redOffset.x, redOffset.y, redOffset.z);
-        int o = overlayColors;
+        matrixStackIn.translate(offset.x, offset.y, offset.z);
         source.submitCustomGeometry(matrixStackIn, afterimage, (pose, consumer) ->
-            AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> AFTERIMAGE_MODEL.renderToBuffer(scratch, consumer, 240, o, -1)));
+            AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> {
+                AFTERIMAGE_MODEL.eye.showModel = false;
+                AFTERIMAGE_MODEL.renderToBuffer(scratch, consumer, 240, overlayColors, color);
+                AFTERIMAGE_MODEL.eye.showModel = true;
+            }));
         matrixStackIn.popPose();
-        matrixStackIn.pushPose();
-        matrixStackIn.translate(blueOffset.x, blueOffset.y, blueOffset.z);
-        source.submitCustomGeometry(matrixStackIn, afterimage, (pose, consumer) ->
-            AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> AFTERIMAGE_MODEL.renderToBuffer(scratch, consumer, 240, o, -1)));
-        matrixStackIn.popPose();
-        matrixStackIn.popPose();
-        AFTERIMAGE_MODEL.eye.showModel = true;
     }
 
     private static void laserOriginVertex(VertexConsumer p_114220_, Matrix4f p_114221_, Matrix3f p_114092_, int p_114222_, float xOffset, float yOffset) {
@@ -420,7 +419,7 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
                 this.getParentModel().setupAnim(state);
                 PoseStack citadelPoseStack = new PoseStack();
                 bufferIn.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_CLAWS), (pose, ivertexbuilder) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.getParentModel().renderCitadelToBuffer(scratch, ivertexbuilder, packedLightIn, overlay, -1)));
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.getParentModel().renderCitadelToBuffer(state, scratch, ivertexbuilder, packedLightIn, overlay, -1)));
             }
         }
     }

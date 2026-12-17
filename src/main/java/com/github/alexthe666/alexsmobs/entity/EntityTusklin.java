@@ -70,7 +70,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
 
     protected EntityTusklin(EntityType<? extends Animal> type, Level level) {
         super(type, level);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
     }
 
     public boolean checkSpawnRules(LevelAccessor worldIn, EntitySpawnReason spawnReasonIn) {
@@ -145,7 +145,7 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         super.tickRidden(player, vec3);
         this.setRot(player.getYRot(), player.getXRot() * 0.25F);
         this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
         this.getNavigation().stop();
         this.setTarget(null);
         this.setSprinting(true);
@@ -180,7 +180,8 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
         return prev;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION) {
             final int anim = this.random.nextInt(3);
             switch (anim) {
@@ -405,9 +406,9 @@ public class EntityTusklin extends Animal implements IAnimatedEntity {
                         }
                     }
                 }
-                // setMaxUpStep removed in 1.21
+                this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0);
             }else{
-                // setMaxUpStep removed in 1.21
+                this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
             }
             if (this.getTarget() != null && this.hasLineOfSight(this.getTarget()) && distanceTo(this.getTarget()) < this.getTarget().getBbWidth() + this.getBbWidth() + 1.8F) {
                 if (this.getAnimation() == ANIMATION_FLING && this.getAnimationTick() == 6) {

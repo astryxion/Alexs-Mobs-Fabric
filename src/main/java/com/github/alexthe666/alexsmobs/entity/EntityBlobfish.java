@@ -77,7 +77,8 @@ public class EntityBlobfish extends WaterAnimal implements Bucketable {
         return new WaterBoundPathNavigation(this, worldIn);
     }
 
-    protected void handleAirSupply(int p_209207_1_) {
+    @Override
+    protected void handleAirSupply(net.minecraft.server.level.ServerLevel level, int p_209207_1_) {
         if (this.isAlive() && !this.isInWater() && !isSlimed()) {
             this.setAirSupply(p_209207_1_ - 1);
             if (this.getAirSupply() == -20) {
@@ -114,7 +115,10 @@ public class EntityBlobfish extends WaterAnimal implements Bucketable {
         builder.define(SLIMED, false);
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return super.getDefaultDimensions(poseIn).scale(this.getBlobfishScale());
+    }
 
     @Override
     public boolean fromBucket() {
@@ -252,6 +256,7 @@ public class EntityBlobfish extends WaterAnimal implements Bucketable {
         CompoundTag compound = bucket.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         compound.putFloat("BucketScale", this.getBlobfishScale());
         compound.putBoolean("Slimed", this.isSlimed());
+        bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(compound));
     }
 
     @Override

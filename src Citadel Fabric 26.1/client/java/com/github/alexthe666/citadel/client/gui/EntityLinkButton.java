@@ -50,10 +50,9 @@ public class EntityLinkButton extends Button {
         guiGraphics.enableScissor(4, 4, 20, 20);
         if (model != null) {
             model.tickCount = Minecraft.getInstance().player.tickCount;
-            float widest = Math.max(model.getBbHeight(), model.getBbWidth() * 1.4F);
-            float renderScale = Math.min(10.0F * (float) data.getEntityScale(), 16.0F / Math.max(widest, 0.01F));
-            int xPos = 12;
-            int yPos = Math.round(12.0F + model.getBbHeight() * renderScale * 0.5F);
+            float renderScale = (float) (data.getEntityScale() * f * 10);
+            int xPos = 11 + (int) (data.getOffset_x() * data.getEntityScale());
+            int yPos = 22 + (int) (data.getOffset_y() * data.getEntityScale());
             GuiBasicBook.submitBookEntity(guiGraphics, model,
                 this.getX() + Math.round(f * xPos),
                 this.getY() + Math.round(f * yPos),

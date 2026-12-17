@@ -209,8 +209,8 @@ public class EntityManedWolf extends Animal implements ITargetsDroppedItems, IDa
         ItemStack itemstack = player.getItemInHand(hand);
         InteractionResult type = super.mobInteract(player, hand);
         if (itemstack.is(AMTagRegistry.MANED_WOLF_STENCH_FOODS) && !this.isShaking() && this.getMainHandItem().isEmpty()) {
-            this.usePlayerItem(player, hand, itemstack);
             eatItemEffect(itemstack);
+            this.usePlayerItem(player, hand, itemstack);
             this.setShakingTime(100 + this.getRandom().nextInt(30));
             return InteractionResult.SUCCESS;
         } else {

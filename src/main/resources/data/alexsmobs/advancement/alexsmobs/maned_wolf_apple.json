@@ -26,7 +26,7 @@
           ]
         },
         "entity": {
-          "type": "alexsmobs:maned_wolf"
+          "entity_type": "alexsmobs:maned_wolf"
         }
       }
     }

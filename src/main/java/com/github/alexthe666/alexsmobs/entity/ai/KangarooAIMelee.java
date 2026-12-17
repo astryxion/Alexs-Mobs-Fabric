@@ -49,7 +49,7 @@ public class KangarooAIMelee extends MeleeAttackGoal {
                     }
                     if(waterTimeout < 1400){
                         dontSuper = true;
-                        checkAndPerformAttack(target, kangaroo.distanceToSqr(target));
+                        checkAndPerformAttack(target);
                     }
                     if (kangaroo.isInWater() || kangaroo.distanceToSqr(Vec3.atCenterOf(waterPos)) < 10) {
                         kangaroo.totalMovingProgress = 0;
@@ -103,7 +103,9 @@ public class KangarooAIMelee extends MeleeAttackGoal {
         return blockpos;
     }
 
-    protected void checkAndPerformAttack(LivingEntity enemy, double distToEnemySqr) {
+    @Override
+    protected void checkAndPerformAttack(LivingEntity enemy) {
+        double distToEnemySqr = this.mob.distanceToSqr(enemy);
         double d0 = (this.mob.getBbWidth() * 2.0F * this.mob.getBbWidth() * 2.0F + enemy.getBbWidth()) + 5D;
         if (distToEnemySqr <= d0) {
             if(kangaroo.isInWater()){

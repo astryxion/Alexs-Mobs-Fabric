@@ -106,7 +106,8 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
     protected void onBelowWorld() {
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.entityData.get(ATTACK_TICK) == 0 && this.biteProgress == 0) {
             this.entityData.set(ATTACK_TICK, 5);
         }
@@ -394,7 +395,8 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
         return !this.getMainHandItem().isEmpty();
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -611,7 +613,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
 
         public void tick() {
             if (EntityCosmaw.this.distanceTo(EntityCosmaw.this.getTarget()) < 3D * (EntityCosmaw.this.isBaby() ? 0.5F : 1)) {
-                EntityCosmaw.this.doHurtTarget(EntityCosmaw.this.getTarget());
+                EntityCosmaw.this.doHurtTarget((net.minecraft.server.level.ServerLevel) EntityCosmaw.this.level(), EntityCosmaw.this.getTarget());
             } else {
                 EntityCosmaw.this.getNavigation().moveTo(EntityCosmaw.this.getTarget(), 1);
             }

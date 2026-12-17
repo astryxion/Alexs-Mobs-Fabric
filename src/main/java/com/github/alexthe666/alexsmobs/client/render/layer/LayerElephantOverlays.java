@@ -43,7 +43,7 @@ public class LayerElephantOverlays extends RenderLayer<LivingEntityRenderState, 
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stackPose, consumer, packedLightIn, overlay, -1);
+                this.getParentModel().renderCitadelToBuffer(state, stackPose, consumer, packedLightIn, overlay, -1);
                 stackPose.popPose();
             });
         }

@@ -267,7 +267,11 @@ public class EntityVoidWormShot extends Entity {
         this.playSound(SoundEvents.GLASS_BREAK, 1F, 0.5F);
         Entity entity = this.getShooter();
     }
-    public void lerpMotion(double x, double y, double z) {
+    @Override
+    public void lerpMotion(net.minecraft.world.phys.Vec3 motion) {
+        double x = motion.x;
+        double y = motion.y;
+        double z = motion.z;
         this.setDeltaMovement(x, y, z);
         if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
             final float f = Mth.sqrt((float) (x * x + z * z));

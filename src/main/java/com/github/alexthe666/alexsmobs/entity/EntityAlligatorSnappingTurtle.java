@@ -75,6 +75,7 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
         super(type, worldIn);
         this.setPathfindingMalus(PathType.WATER, 0.0F);
         this.setPathfindingMalus(PathType.WATER_BORDER, 0.0F);
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
     }
 
     protected SoundEvent getAmbientSound() {
@@ -136,7 +137,8 @@ public class EntityAlligatorSnappingTurtle extends Animal implements ISemiAquati
         return this.isBesideClimbableBlock();
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         return true;
     }
 

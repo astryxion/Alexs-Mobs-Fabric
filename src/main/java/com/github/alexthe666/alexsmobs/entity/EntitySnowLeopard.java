@@ -60,7 +60,7 @@ public class EntitySnowLeopard extends Animal implements IAnimatedEntity, ITarge
 
     protected EntitySnowLeopard(EntityType type, Level worldIn) {
         super(type, worldIn);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0);
     }
 
     protected PathNavigation createNavigation(Level worldIn) {
@@ -79,7 +79,8 @@ public class EntitySnowLeopard extends Animal implements IAnimatedEntity, ITarge
         return stack.is(AMTagRegistry.SNOW_LEOPARD_BREEDABLES);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

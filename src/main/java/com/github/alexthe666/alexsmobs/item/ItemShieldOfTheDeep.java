@@ -7,9 +7,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.level.Level;
 
-public class ItemShieldOfTheDeep extends Item {
+public class ItemShieldOfTheDeep extends ShieldItem {
 
     public ItemShieldOfTheDeep(Item.Properties group) {
         super(group);

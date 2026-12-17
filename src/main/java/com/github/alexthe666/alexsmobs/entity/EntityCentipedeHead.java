@@ -55,7 +55,7 @@ public class EntityCentipedeHead extends Monster {
     protected EntityCentipedeHead(EntityType type, Level worldIn) {
         super(type, worldIn);
         this.xpReward = 13;
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(3.0);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -284,7 +284,8 @@ public class EntityCentipedeHead extends Monster {
         return tail ? new EntityCentipedeBody(AMEntityRegistry.CENTIPEDE_TAIL, parent, 0.84F, 180, 0) : new EntityCentipedeBody(AMEntityRegistry.CENTIPEDE_BODY, parent, 0.84F, 180, 0);
     }
 
-    public boolean canBeLeashed(Player player) {
+    @Override
+    public boolean canBeLeashed() {
         return true;
     }
 

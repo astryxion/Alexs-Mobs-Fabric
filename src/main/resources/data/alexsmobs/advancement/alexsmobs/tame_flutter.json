@@ -21,7 +21,7 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "type": "alexsmobs:flutter"
+          "entity_type": "alexsmobs:flutter"
         }
       }
     }

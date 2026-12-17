@@ -9,7 +9,10 @@ import com.github.alexthe666.citadel.config.biome.SpawnBiomeData;
 import net.fabricmc.fabric.api.biome.v1.BiomeModificationContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
@@ -322,16 +325,30 @@ public class AMWorldRegistry {
         BiomeModifications.create(Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "am_leafcutter_anthill"))
                 .add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.ADDITIONS, ctx -> true,
                         (selection, ctx) -> addLeafcutterAntSpawns(selection.getBiomeHolder(), ctx.getGenerationSettings()));
-        BiomeModifications.addSpawn(ctx -> AMConfig.mimicubeSpawnInEndCity && ctx.validForStructure(BuiltinStructures.END_CITY),
-                MobCategory.MONSTER, AMEntityRegistry.MIMICUBE, AMConfig.mimicubeSpawnWeight, 1, 3);
-        BiomeModifications.addSpawn(ctx -> AMConfig.soulVultureSpawnOnFossil && ctx.validForStructure(BuiltinStructures.NETHER_FOSSIL),
-                MobCategory.MONSTER, AMEntityRegistry.SOUL_VULTURE, AMConfig.soulVultureSpawnWeight, 1, 1);
-        BiomeModifications.addSpawn(ctx -> AMConfig.restrictSkelewagSpawns && ctx.validForStructure(BuiltinStructures.SHIPWRECK),
-                MobCategory.MONSTER, AMEntityRegistry.SKELEWAG, AMConfig.skelewagSpawnWeight, 1, 2);
-        BiomeModifications.addSpawn(
-                ctx -> AMConfig.restrictUnderminerSpawns
-                        && (ctx.validForStructure(BuiltinStructures.MINESHAFT)
-                        || ctx.validForStructure(BuiltinStructures.MINESHAFT_MESA)),
-                MobCategory.AMBIENT, AMEntityRegistry.UNDERMINER, AMConfig.underminerSpawnWeight, 1, 1);
+    }
+
+    public static WeightedList<MobSpawnSettings.SpawnerData> getStructureSpawns(StructureManager structures, MobCategory category, BlockPos pos) {
+        if (!structures.hasAnyStructureAt(pos)) {
+            return null;
+        }
+        if (category == MobCategory.MONSTER) {
+            if (AMConfig.mimicubeSpawnInEndCity && AMConfig.mimicubeSpawnWeight > 0 && hasPieceAt(structures, pos, BuiltinStructures.END_CITY)) {
+                return WeightedList.of(new MobSpawnSettings.SpawnerData(AMEntityRegistry.MIMICUBE, 1, 3));
+            }
+            if (AMConfig.soulVultureSpawnOnFossil && AMConfig.soulVultureSpawnWeight > 0 && hasPieceAt(structures, pos, BuiltinStructures.NETHER_FOSSIL)) {
+                return WeightedList.of(new MobSpawnSettings.SpawnerData(AMEntityRegistry.SOUL_VULTURE, 1, 1));
+            }
+            if (AMConfig.restrictSkelewagSpawns && AMConfig.skelewagSpawnWeight > 0 && hasPieceAt(structures, pos, BuiltinStructures.SHIPWRECK)) {
+                return WeightedList.of(new MobSpawnSettings.SpawnerData(AMEntityRegistry.SKELEWAG, 1, 2));
+            }
+        } else if (category == MobCategory.AMBIENT && AMConfig.restrictUnderminerSpawns && AMConfig.underminerSpawnWeight > 0
+                && (hasPieceAt(structures, pos, BuiltinStructures.MINESHAFT) || hasPieceAt(structures, pos, BuiltinStructures.MINESHAFT_MESA))) {
+            return WeightedList.of(new MobSpawnSettings.SpawnerData(AMEntityRegistry.UNDERMINER, 1, 1));
+        }
+        return null;
+    }
+
+    private static boolean hasPieceAt(StructureManager structures, BlockPos pos, ResourceKey<Structure> structure) {
+        return structures.getStructureWithPieceAt(pos, holder -> holder.is(structure)).isValid();
     }
 }

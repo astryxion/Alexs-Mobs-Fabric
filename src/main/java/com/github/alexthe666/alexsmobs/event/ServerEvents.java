@@ -89,7 +89,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -313,7 +312,6 @@ public class ServerEvents {
             return InteractionResult.PASS;
         });
 
-        PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> !onHarvestCheck(player));
     }
 
     public static void onLivingEntityTick(LivingEntity entity) {

@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EffectClinging extends MobEffect {
@@ -56,11 +55,6 @@ public class EffectClinging extends MobEffect {
 
     public static boolean isUpsideDown(LivingEntity entity){
         return entity.verticalCollision && !entity.onGround() && isNearCeiling(entity);
-    }
-    
-    public void removeAttributeModifiers(LivingEntity entityLivingBaseIn, AttributeMap attributeMapIn, int amplifier) {
-        super.removeAttributeModifiers(attributeMapIn);
-        entityLivingBaseIn.refreshDimensions();
     }
 
     @Override

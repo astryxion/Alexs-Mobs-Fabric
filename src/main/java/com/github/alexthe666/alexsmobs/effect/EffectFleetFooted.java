@@ -41,8 +41,9 @@ public class EffectFleetFooted extends MobEffect {
         return true;
     }
 
-    public void removeAttributeModifiers(LivingEntity livingEntity, AttributeMap attributeMap, int level) {
-        AttributeInstance modifiableattributeinstance = livingEntity.getAttribute(Attributes.MOVEMENT_SPEED);
+    @Override
+    public void removeAttributeModifiers(AttributeMap attributeMap) {
+        AttributeInstance modifiableattributeinstance = attributeMap.getInstance(Attributes.MOVEMENT_SPEED);
         if(modifiableattributeinstance != null && modifiableattributeinstance.hasModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("alexsmobs", "fleetfooted_speed_bonus"))){
             modifiableattributeinstance.removeModifier(SPRINT_JUMP_SPEED_BONUS);
         }

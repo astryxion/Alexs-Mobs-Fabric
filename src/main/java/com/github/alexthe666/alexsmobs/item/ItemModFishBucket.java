@@ -28,7 +28,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 public class ItemModFishBucket extends MobBucketItem {
@@ -39,27 +38,28 @@ public class ItemModFishBucket extends MobBucketItem {
         super(fishTypeIn.get(), fluid, SoundEvents.BUCKET_EMPTY_FISH, builder.stacksTo(1));
         this.fishTypeSupplier = fishTypeIn;
     }
-    public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay tooltipDisplay, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
         EntityType<? extends Mob> fishType = fishTypeSupplier.get();
         CompoundTag compoundnbt = stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag();
         if (fishType == AMEntityRegistry.LOBSTER) {
             if (compoundnbt.contains("BucketVariantTag")) {
                 int i = compoundnbt.getIntOr("BucketVariantTag", 0);
                 String s = "entity.alexsmobs.lobster.variant_" + EntityLobster.getVariantName(i);
-                tooltip.add((Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+                tooltip.accept((Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         }
         if (fishType == AMEntityRegistry.TERRAPIN) {
             if (compoundnbt.contains("TerrapinData")) {
                 int i = compoundnbt.getCompoundOrEmpty("TerrapinData").getIntOr("TurtleType", 0);
-                tooltip.add((Component.translatable(TerrapinTypes.values()[Mth.clamp(i, 0, TerrapinTypes.values().length - 1)].getTranslationName())).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+                tooltip.accept((Component.translatable(TerrapinTypes.values()[Mth.clamp(i, 0, TerrapinTypes.values().length - 1)].getTranslationName())).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         }
         if (fishType == AMEntityRegistry.COMB_JELLY) {
             if (compoundnbt.contains("BucketVariantTag")) {
                 int i = compoundnbt.getIntOr("BucketVariantTag", 0);
                 String s = "entity.alexsmobs.comb_jelly.variant_" + i;
-                tooltip.add((Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+                tooltip.accept((Component.translatable(s)).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
             }
         }
     }

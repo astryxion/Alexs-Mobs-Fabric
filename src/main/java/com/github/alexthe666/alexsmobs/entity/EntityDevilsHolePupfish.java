@@ -209,7 +209,10 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements Bucketable {
     }
 
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return super.getDefaultDimensions(poseIn).scale(this.getPupfishScale());
+    }
 
     public boolean fromBucket() {
         return this.entityData.get(FROM_BUCKET);
@@ -228,6 +231,7 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements Bucketable {
         CompoundTag compound = bucket.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         compound.putFloat("BucketScale", this.getPupfishScale());
         compound.putFloat("BabyAge", this.getBabyAge());
+        bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(compound));
     }
 
     @Override
@@ -306,7 +310,8 @@ public class EntityDevilsHolePupfish extends WaterAnimal implements Bucketable {
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    protected void handleAirSupply(int i) {
+    @Override
+    protected void handleAirSupply(net.minecraft.server.level.ServerLevel level, int i) {
         if (this.isAlive() && !AMEntityRegistry.isInWaterOrBubble(this)) {
             this.setAirSupply(i - 1);
             if (this.getAirSupply() == -20) {

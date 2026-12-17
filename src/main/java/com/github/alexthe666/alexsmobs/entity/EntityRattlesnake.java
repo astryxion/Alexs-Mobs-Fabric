@@ -87,7 +87,8 @@ public class EntityRattlesnake extends Animal implements IAnimatedEntity {
         return AMEntityRegistry.rollSpawn(AMConfig.rattlesnakeSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         this.setAnimation(ANIMATION_BITE);
         return true;
     }

@@ -65,7 +65,7 @@ public class GUITransmutationTable extends AbstractContainerScreen<MenuTransmuta
     @Override
     protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
         this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
-        guiGraphics.text(font, this.title, this.titleLabelX, this.titleLabelY, 0X4EFF21, false);
+        guiGraphics.text(font, this.title, this.titleLabelX, this.titleLabelY, 0xFF4EFF21, false);
     }
 
     protected void renderItemsTransmute(GuiGraphicsExtractor guiGraphics, int x, int y) {

@@ -1,5 +1,8 @@
 package com.github.alexthe666.alexsmobs.entity;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
+import net.minecraft.world.item.component.MapDecorations;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -21,8 +24,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -181,7 +182,8 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         return AMEntityRegistry.rollSpawn(AMConfig.seagullSpawnRolls, this.getRandom(), spawnReasonIn);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -409,18 +411,13 @@ public class EntitySeagull extends Animal implements ITargetsDroppedItems {
         boolean flag = false;
         for (ItemStack map : List.of(player.getMainHandItem(), player.getOffhandItem())) {
             if(map.getItem() == Items.FILLED_MAP || map.getItem() == Items.MAP){
-                if (false /* TODO 1.21: hasTag() removed - use components */ && false /* TODO 1.21: Map component API */) {
-                    ListTag listnbt = new net.minecraft.nbt.ListTag() /* TODO 1.21: Map component API */;
-                    for(int i = 0; i < listnbt.size(); i++){
-                        CompoundTag nbt = listnbt.getCompoundOrEmpty(i);
-                        byte type = nbt.getByteOr("type", (byte) 0);
-                        if(type == 0 /* TODO 1.21: MapDecorationType API changed */ || type == 0 /* TODO 1.21: MapDecorationType API changed */){
-                            int x = nbt.getIntOr("x", 0);
-                            int z = nbt.getIntOr("z", 0);
-                            if(this.distanceToSqr(x, this.getY(), z) <= 400){
-                                flag = true;
-                                this.setTreasurePos(new BlockPos(x, 0, z));
-                            }
+                for (MapDecorations.Entry decoration : map.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY).decorations().values()) {
+                    if (decoration.type().is(MapDecorationTypes.RED_X) || decoration.type().is(MapDecorationTypes.TARGET_X)) {
+                        int x = (int) decoration.x();
+                        int z = (int) decoration.z();
+                        if(this.distanceToSqr(x, this.getY(), z) <= 400){
+                            flag = true;
+                            this.setTreasurePos(new BlockPos(x, 0, z));
                         }
                     }
                 }
