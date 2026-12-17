@@ -88,7 +88,7 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
 
     protected EntityRhinoceros(EntityType type, Level level) {
         super(type, level);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -388,7 +388,8 @@ public class EntityRhinoceros extends Animal implements IAnimatedEntity {
         }
     }
 
-    public boolean doHurtTarget(Entity entity) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entity) {
         // Don't return true here - the actual attack is handled in tick() based on animation frames
         // Returning true would make MeleeAttackGoal think the attack succeeded and stop approaching
         if(this.getAnimation() == NO_ANIMATION){

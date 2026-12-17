@@ -301,6 +301,9 @@ public class ClientProxy extends CommonProxy {
     public void clientInit() {
         registerClientModelCodecs();
         registerItemModelWrappers();
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")) {
+            com.github.alexthe666.alexsmobs.client.render.IrisCompat.register();
+        }
         AMModelLayers.register();
         registerRenderers();
         registerArmorRenderers();

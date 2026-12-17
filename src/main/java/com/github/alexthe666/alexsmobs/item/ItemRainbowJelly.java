@@ -47,14 +47,6 @@ public class ItemRainbowJelly extends Item {
         return super.finishUsingItem(st, level, e);
     }
 
-    public int getUseDuration(ItemStack stack) {
-        if (stack.has(net.minecraft.core.component.DataComponents.FOOD)) {
-            return 64;
-        } else {
-            return 0;
-        }
-    }
-
     public boolean isFoil(ItemStack stack) {
         return super.isFoil(stack) || RainbowUtil.getRainbowTypeFromStack(stack) > 1;
     }

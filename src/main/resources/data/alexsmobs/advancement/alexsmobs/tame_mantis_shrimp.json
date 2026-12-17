@@ -21,7 +21,7 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "type": "alexsmobs:mantis_shrimp"
+          "entity_type": "alexsmobs:mantis_shrimp"
         }
       }
     }

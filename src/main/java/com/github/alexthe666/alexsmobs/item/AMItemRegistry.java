@@ -164,18 +164,10 @@ public class AMItemRegistry {
     public static final Item SHATTERED_DIMENSIONAL_CARVER = registerItem("shattered_dimensional_carver", ItemShatteredDimensionalCarver::new, () -> new Item.Properties().durability(4).rarity(Rarity.RARE));
     public static final Item SERRATED_SHARK_TOOTH = registerItem("serrated_shark_tooth", Item::new, Item.Properties::new);
     public static final Item FRILLED_SHARK_BUCKET = registerItem("frilled_shark_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.FRILLED_SHARK, Fluids.WATER, props), Item.Properties::new);
-    public static final Item SHIELD_OF_THE_DEEP = registerItem("shield_of_the_deep", ItemShieldOfTheDeep::new, () -> new Item.Properties()
+    public static final Item SHIELD_OF_THE_DEEP = registerItem("shield_of_the_deep", ItemShieldOfTheDeep::new, () -> blocksLikeShield(new Item.Properties()
         .durability(400)
         .rarity(Rarity.UNCOMMON)
-        .component(DataComponents.REPAIRABLE, new Repairable(HolderSet.direct(BuiltInRegistries.ITEM.wrapAsHolder(SERRATED_SHARK_TOOTH))))
-        .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(
-            0.25F,
-            1.0F,
-            List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
-            new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
-            Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
-            Optional.of(SoundEvents.SHIELD_BLOCK),
-            Optional.of(SoundEvents.SHIELD_BREAK))));
+        .component(DataComponents.REPAIRABLE, new Repairable(HolderSet.direct(BuiltInRegistries.ITEM.wrapAsHolder(SERRATED_SHARK_TOOTH))))));
     public static final Item MIMIC_OCTOPUS_BUCKET = registerItem("mimic_octopus_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.MIMIC_OCTOPUS, Fluids.WATER, props), Item.Properties::new);
     public static final Item FROSTSTALKER_HORN = registerItem("froststalker_horn", Item::new, Item.Properties::new);
     public static final Item FROSTSTALKER_HELMET = registerItem("froststalker_helmet", props -> new ItemModArmor(FROSTSTALKER_ARMOR_MATERIAL, ArmorType.HELMET, props), Item.Properties::new);
@@ -192,7 +184,7 @@ public class AMItemRegistry {
     public static final Item POTTED_FLUTTER = registerItem("potted_flutter", ItemFlutterPot::new, () -> new Item.Properties());
     public static final Item TERRAPIN_BUCKET = registerItem("terrapin_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.TERRAPIN, Fluids.WATER, props), Item.Properties::new);
     public static final Item COMB_JELLY_BUCKET = registerItem("comb_jelly_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.COMB_JELLY, Fluids.WATER, props), Item.Properties::new);
-    public static final Item RAINBOW_JELLY = registerItem("rainbow_jelly", ItemRainbowJelly::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build()));
+    public static final Item RAINBOW_JELLY = registerItem("rainbow_jelly", ItemRainbowJelly::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build(), net.minecraft.world.item.component.Consumables.defaultFood().consumeSeconds(3.2F).build()));
     public static final Item COSMIC_COD_BUCKET = registerItem("cosmic_cod_bucket", ItemCosmicCodBucket::new, () -> new Item.Properties());
     public static final Item MUNGAL_SPORES = registerItem("mungal_spores", Item::new, Item.Properties::new);
     public static final Item BISON_FUR = registerItem("bison_fur", Item::new, Item.Properties::new);
@@ -211,7 +203,7 @@ public class AMItemRegistry {
     public static final Item FISH_BONES = registerItem("fish_bones", Item::new, Item.Properties::new);
     public static final Item SKELEWAG_SWORD_INVENTORY = registerItem("skelewag_sword_inventory", ItemInventoryOnly::new, Item.Properties::new);
     public static final Item SKELEWAG_SWORD_HAND = registerItem("skelewag_sword_hand", ItemInventoryOnly::new, Item.Properties::new);
-    public static final Item SKELEWAG_SWORD = registerItem("skelewag_sword", ItemSkelewagSword::new, () -> new Item.Properties().stacksTo(1).durability(430));
+    public static final Item SKELEWAG_SWORD = registerItem("skelewag_sword", ItemSkelewagSword::new, () -> blocksLikeShield(new Item.Properties()));
     public static final Item NOVELTY_HAT = registerItem("novelty_hat", props -> new ItemModArmor(NOVELTY_HAT_MATERIAL, ArmorType.HELMET, props), Item.Properties::new);
     public static final Item MUDSKIPPER_BUCKET = registerItem("mudskipper_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.MUDSKIPPER, Fluids.WATER, props), Item.Properties::new);
     public static final Item FARSEER_ARM = registerItem("farseer_arm", Item::new, () -> new Item.Properties().rarity(Rarity.RARE));
@@ -346,6 +338,17 @@ public class AMItemRegistry {
         Identifier id = itemId(path);
         Item.Properties props = propsSupplier.get().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, id));
         return Registry.register(BuiltInRegistries.ITEM, id, factory.apply(props));
+    }
+
+    private static Item.Properties blocksLikeShield(Item.Properties props) {
+        return props.delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(
+            0.25F,
+            1.0F,
+            List.of(new BlocksAttacks.DamageReduction(90.0F, Optional.empty(), 0.0F, 1.0F)),
+            new BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+            Optional.of(context.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
+            Optional.of(SoundEvents.SHIELD_BLOCK),
+            Optional.of(SoundEvents.SHIELD_BREAK)));
     }
 
     private static Item.Properties foodWithChanceEffect(FoodProperties food, Holder<net.minecraft.world.effect.MobEffect> effect, int duration, int amplifier, float probability) {

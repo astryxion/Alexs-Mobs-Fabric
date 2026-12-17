@@ -37,7 +37,7 @@ import java.util.function.Consumer;
 public class ItemGhostlyPickaxe extends Item {
 
     public ItemGhostlyPickaxe(Item.Properties props) {
-        super(props.durability(700).pickaxe(ToolMaterial.IRON, 1.0F, -2.8F));
+        super(props.pickaxe(ToolMaterial.IRON, 1.0F, -2.8F).durability(700).repairable(Items.PHANTOM_MEMBRANE));
     }
 
     public static boolean shouldStoreInGhost(LivingEntity player, ItemStack stack) {
@@ -139,10 +139,6 @@ public class ItemGhostlyPickaxe extends Item {
                 }
             }
         }
-    }
-
-    public boolean isValidRepairItem(ItemStack pickaxe, ItemStack stack) {
-        return stack.is(Items.PHANTOM_MEMBRANE);
     }
 
     @Override

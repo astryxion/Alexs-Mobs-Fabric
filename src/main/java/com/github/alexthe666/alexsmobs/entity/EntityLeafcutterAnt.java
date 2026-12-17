@@ -155,13 +155,17 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         this.targetSelector.addGoal(2, new ResetUniversalAngerTargetGoal<>(this, true));
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isQueen() && !isBaby() ? QUEEN_SIZE : super.getDefaultDimensions(poseIn);
+    }
 
     public boolean canTrample(BlockState state, BlockPos pos, float fallDistance) {
         return false;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -261,7 +265,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         if (attachChangeProgress > 0F) {
             attachChangeProgress -= 0.25F;
         }
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(isQueen() ? 1.0 : 0.5);
         Vec3 vector3d = this.getDeltaMovement();
         if (!this.level().isClientSide() && !this.isQueen()) {
             this.setBesideClimbableBlock(this.horizontalCollision || this.verticalCollision && !this.onGround());
@@ -422,7 +426,8 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         this.setRemainingPersistentAngerTime(ANGRY_TIMER.sample(this.random));
     }
 
-    protected void customServerAiStep() {
+    @Override
+    protected void customServerAiStep(net.minecraft.server.level.ServerLevel level) {
         if (!this.level().isClientSide()) {
             this.updatePersistentAnger((ServerLevel)this.level(), false);
         }
@@ -449,6 +454,11 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
 
     public float getAntScale() {
         return this.entityData.get(ANT_SCALE);
+    }
+
+    @Override
+    protected float sanitizeScale(float scale) {
+        return scale * this.getAntScale() * (this.isBaby() ? 0.5F : 1.0F);
     }
 
     public void setAntScale(float scale) {

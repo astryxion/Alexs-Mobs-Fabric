@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
@@ -49,9 +48,10 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal, EntityRen
         } else {
             tex = getIdleTexture(entityIn.tickCount % 9, shattered);
         }
-        net.minecraft.client.renderer.rendertype.RenderType renderType = shattered ? RenderTypes.entityTranslucentEmissive(tex) : AMRenderTypes.getFullBright(tex);
-        // submitCustomGeometry replays with the captured PoseStack.Pose; the live matrixStackIn is often popped before replay (wrong transform / invisible).
-        collector.submitCustomGeometry(matrixStackIn, renderType, (pose, ivertexbuilder) -> renderArc(pose, ivertexbuilder));
+        collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getFullBright(tex), this::renderArc);
+        if (shattered) {
+            collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_PORTAL, this::renderArc);
+        }
     }
 
     private void renderArc(PoseStack.Pose pose, VertexConsumer ivertexbuilder) {

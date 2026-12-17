@@ -375,7 +375,8 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
         return false;
     }
 
-    public boolean canStandOnFluid(Fluid p_230285_1_) {
+    @Override
+    public boolean canStandOnFluid(net.minecraft.world.level.material.FluidState p_230285_1_) {
         return p_230285_1_.is(FluidTags.LAVA);
     }
 
@@ -393,7 +394,8 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
 
     }
 
-    protected void handleAirSupply(int p_209207_1_) {
+    @Override
+    protected void handleAirSupply(net.minecraft.server.level.ServerLevel level, int p_209207_1_) {
 
     }
 

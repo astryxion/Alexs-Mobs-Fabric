@@ -32,6 +32,11 @@ public final class CitadelEntityModelBridge<E extends LivingEntity> extends Enti
     }
 
     /** Citadel mesh draw for layers and custom submit (same as {@link #renderToBuffer(PoseStack, VertexConsumer, int, int, int)}). */
+    public void renderCitadelToBuffer(LivingEntityRenderState state, PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+        this.setupAnim(state);
+        this.citadel.renderToBuffer(poseStack, buffer, packedLight, packedOverlay, color);
+    }
+
     public void renderCitadelToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
         this.citadel.renderToBuffer(poseStack, buffer, packedLight, packedOverlay, color);
     }

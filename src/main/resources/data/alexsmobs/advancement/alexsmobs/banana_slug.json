@@ -21,7 +21,7 @@
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
         "entity": {
-          "type": "alexsmobs:banana_slug"
+          "entity_type": "alexsmobs:banana_slug"
         }
       }
     },
@@ -29,7 +29,7 @@
       "trigger": "minecraft:player_hurt_entity",
       "conditions": {
         "entity": {
-          "type": "alexsmobs:banana_slug"
+          "entity_type": "alexsmobs:banana_slug"
         }
       }
     },
@@ -37,7 +37,7 @@
       "trigger": "minecraft:player_interacted_with_entity",
       "conditions": {
         "entity": {
-          "type": "alexsmobs:banana_slug"
+          "entity_type": "alexsmobs:banana_slug"
         }
       }
     }

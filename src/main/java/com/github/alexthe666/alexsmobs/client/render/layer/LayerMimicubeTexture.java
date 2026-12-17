@@ -29,7 +29,7 @@ public class LayerMimicubeTexture extends RenderLayer<LivingEntityRenderState, C
             PoseStack stack = new PoseStack();
             stack.pushPose();
             stack.last().set(pose);
-            getParentModel().renderCitadelToBuffer(stack, vc, packedLightIn, overlay, -1);
+            getParentModel().renderCitadelToBuffer(state, stack, vc, packedLightIn, overlay, -1);
             stack.popPose();
         });
     }

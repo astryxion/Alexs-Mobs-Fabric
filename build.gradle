@@ -11,6 +11,10 @@ base {
 
 repositories {
 	mavenLocal()
+	exclusiveContent {
+		forRepository { maven { url = "https://api.modrinth.com/maven" } }
+		filter { includeGroup "maven.modrinth" }
+	}
 }
 
 loom {
@@ -41,6 +45,7 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	implementation project(':citadel')
 	runtimeOnly project(':citadel')
+	compileOnly "maven.modrinth:iris:${project.iris_version}"
 }
 
 tasks.register('copyCitadelJarToLibs', Copy) {

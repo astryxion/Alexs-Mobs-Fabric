@@ -21,7 +21,7 @@
       "trigger": "minecraft:bred_animals",
       "conditions": {
         "child": {
-          "type": "alexsmobs:hummingbird"
+          "entity_type": "alexsmobs:hummingbird"
         }
       }
     }

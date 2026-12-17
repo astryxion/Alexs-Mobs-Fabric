@@ -23,7 +23,7 @@ public class ItemTarantulaHawkElytra extends Item {
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("alexsmobs", "tarantula_hawk_elytra"));
 
     public ItemTarantulaHawkElytra(Item.Properties props) {
-        super(props.durability(800).rarity(Rarity.UNCOMMON)
+        super(props.durability(800).rarity(Rarity.UNCOMMON).repairable(AMItemRegistry.TARANTULA_HAWK_WING_FRAGMENT)
                 .component(DataComponents.GLIDER, Unit.INSTANCE)
                 .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST)
                         .setAsset(TARANTULA_HAWK_ELYTRA_ASSET)
@@ -38,9 +38,5 @@ public class ItemTarantulaHawkElytra extends Item {
 
     public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
         return super.use(worldIn, playerIn, handIn);
-    }
-
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
-        return repair.getItem() == AMItemRegistry.TARANTULA_HAWK_WING_FRAGMENT;
     }
 }

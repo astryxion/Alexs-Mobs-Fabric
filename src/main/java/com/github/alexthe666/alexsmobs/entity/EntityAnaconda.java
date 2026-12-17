@@ -268,6 +268,9 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
 
     public void tick() {
         super.tick();
+        if (!this.level().isClientSide()) {
+            this.calculateEntityAnimation(false);
+        }
         if(this.passiveFor > 0){
             passiveFor--;
         }

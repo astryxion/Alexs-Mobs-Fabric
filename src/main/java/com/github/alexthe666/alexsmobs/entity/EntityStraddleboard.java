@@ -78,10 +78,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         return (entity.canBeCollidedWith(p_242378_0_) || entity.isPushable()) && !p_242378_0_.isPassengerOfSameVehicle(entity);
     }
 
-    protected float getEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return sizeIn.height();
-    }
-
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(TIME_SINCE_HIT, 0);
         builder.define(ITEMSTACK, new ItemStack(AMItemRegistry.STRADDLEBOARD));
@@ -146,7 +142,8 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         return this.entityData.get(REMOVE_SOON) || this.isRemoved();
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return AMEntityHooks.isFullyConstructed(this) && !this.isRemoveLogic();
     }
 

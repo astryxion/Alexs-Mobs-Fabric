@@ -391,9 +391,9 @@ public class EntityPlatypus extends Animal implements ISemiAquatic, ITargetsDrop
             spawnGroundEffects();
         }
         if (inWaterProgress > 0) {
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
         } else {
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.6);
         }
         if (!this.level().isClientSide()) {
             if (isInWater()) {

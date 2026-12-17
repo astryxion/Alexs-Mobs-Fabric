@@ -18,6 +18,6 @@ public class ClientEvents {
     }
 
     public static void registerItemModels() {
-        Identifier.fromNamespaceAndPath("citadel", "custom_item_model");
+        ItemModels.ID_MAPPER.put(Identifier.fromNamespaceAndPath("citadel", "custom_item_model"), CitadelItemstackRenderer.Unbaked.MAP_CODEC);
     }
 }

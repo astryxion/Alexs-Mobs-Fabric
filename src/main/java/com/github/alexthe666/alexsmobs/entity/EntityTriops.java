@@ -164,7 +164,8 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
     }
 
 
-    protected void handleAirSupply(int i) {
+    @Override
+    protected void handleAirSupply(net.minecraft.server.level.ServerLevel level, int i) {
         if (this.isAlive() && !AMEntityRegistry.isInWaterOrBubble(this)) {
             this.setAirSupply(i - 1);
             if (this.getAirSupply() == -20) {

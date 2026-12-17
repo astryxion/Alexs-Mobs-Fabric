@@ -113,17 +113,11 @@ public class ItemModArmor extends Item {
     }
 
     private static int armorDefense(ArmorMaterial material, ArmorType type) {
-        if (material == CROCODILE_ARMOR_MATERIAL) return type == ArmorType.CHESTPLATE ? 7 : 0;
-        if (material == MOOSE_ARMOR_MATERIAL) return type == ArmorType.HELMET ? 3 : 0;
-        if (material == FLYING_FISH_MATERIAL) return type == ArmorType.BOOTS ? 3 : 0;
-        if (material == KIMONO_MATERIAL) return type == ArmorType.CHESTPLATE ? 10 : 0;
-        return 0;
+        return material.defense().getOrDefault(type, 0);
     }
 
     private static float armorToughness(ArmorMaterial material) {
-        if (material == CROCODILE_ARMOR_MATERIAL) return 1.0F;
-        if (material == MOOSE_ARMOR_MATERIAL) return 0.5F;
-        return 0.0F;
+        return material.toughness();
     }
 
     @Nullable

@@ -97,7 +97,8 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
         return true;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

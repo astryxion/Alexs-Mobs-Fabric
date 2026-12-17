@@ -81,7 +81,7 @@ public class EntityBison extends Animal implements IAnimatedEntity, Shearable {
 
     protected EntityBison(EntityType<? extends Animal> animal, Level lvl) {
         super(animal, lvl);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {

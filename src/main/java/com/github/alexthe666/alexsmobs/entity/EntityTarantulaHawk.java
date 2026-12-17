@@ -303,7 +303,10 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         this.entityData.set(DIGGING, Boolean.valueOf(sit));
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isFlying() && !isBaby() ? FLIGHT_SIZE : super.getDefaultDimensions(poseIn);
+    }
 
     public void tick() {
         prevFlyAngle = this.getFlyAngle();
@@ -508,7 +511,8 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
     }
 
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

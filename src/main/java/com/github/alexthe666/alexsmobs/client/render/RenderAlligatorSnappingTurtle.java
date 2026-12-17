@@ -68,7 +68,7 @@ public class RenderAlligatorSnappingTurtle
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stackPose, mossbuffer, packedLightIn, overlay, color);
+                this.getParentModel().renderCitadelToBuffer(state, stackPose, mossbuffer, packedLightIn, overlay, color);
                 stackPose.popPose();
             });
         }
