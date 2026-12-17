@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Optional;
 
 public class ItemDimensionalCarver extends Item {
 
@@ -167,9 +170,14 @@ public class ItemDimensionalCarver extends Item {
         ResourceKey<Level> respawnDimension = Level.OVERWORLD;
         BlockPos respawnPosition = player.getSleepingPos().isPresent() ? player.getSleepingPos().get() : player.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO);
         if (player instanceof ServerPlayer serverPlayer) {
-            respawnDimension = serverPlayer.getRespawnDimension();
-            if (serverPlayer.getRespawnPosition() != null) {
-                respawnPosition = serverPlayer.getRespawnPosition();
+            ServerLevel respawnLevel = serverPlayer.server.getLevel(serverPlayer.getRespawnDimension());
+            BlockPos spawnBlock = serverPlayer.getRespawnPosition();
+            Optional<Vec3> standPos = respawnLevel != null && spawnBlock != null ? Player.findRespawnPositionAndUseSpawnBlock(respawnLevel, spawnBlock, serverPlayer.getRespawnAngle(), serverPlayer.isRespawnForced(), true) : Optional.empty();
+            if (standPos.isPresent()) {
+                respawnDimension = respawnLevel.dimension();
+                respawnPosition = BlockPos.containing(standPos.get());
+            } else {
+                respawnPosition = serverPlayer.server.overworld().getSharedSpawnPos();
             }
         }
         portal.exitDimension = respawnDimension;

@@ -457,4 +457,9 @@ public class EntityCockroach extends Animal implements Shearable, ITargetsDroppe
             }
         }
     }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.ARTHROPOD;
+    }
 }

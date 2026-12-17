@@ -495,7 +495,8 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
     }
 
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -1028,5 +1029,10 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
             fear = null;
             fearVec = null;
         }
+    }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.ARTHROPOD;
     }
 }

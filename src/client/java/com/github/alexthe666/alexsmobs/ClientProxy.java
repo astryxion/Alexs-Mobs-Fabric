@@ -1,5 +1,6 @@
 package com.github.alexthe666.alexsmobs;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.client.ClientLayerRegistry;
 import com.github.alexthe666.alexsmobs.client.model.layered.AMModelLayers;
@@ -109,7 +110,7 @@ public class ClientProxy extends CommonProxy {
                     }
                     return model;
                 }));
-        initRainbowBuffers();
+        ClientLifecycleEvents.CLIENT_STARTED.register(mc -> initRainbowBuffers());
         ItemRenderer itemRendererIn = Minecraft.getInstance().getItemRenderer();
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(AMEntityRegistry.GRIZZLY_BEAR, RenderGrizzlyBear::new);
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(AMEntityRegistry.ROADRUNNER, RenderRoadrunner::new);
@@ -335,21 +336,12 @@ public class ClientProxy extends CommonProxy {
     }
 
     private void initRainbowBuffers() {
-        net.minecraft.client.renderer.RenderBuffers buffers = Minecraft.getInstance().renderBuffers();
-        if (buffers == null) return;
-        try {
-            java.lang.reflect.Field mapField = net.minecraft.client.renderer.RenderBuffers.class.getDeclaredField("fixedBuffers");
-            mapField.setAccessible(true);
-            @SuppressWarnings("unchecked")
-            java.util.Map<net.minecraft.client.renderer.RenderType, BufferBuilder> map = (java.util.Map<net.minecraft.client.renderer.RenderType, BufferBuilder>) mapField.get(buffers);
-            putBuffer(map, AMRenderTypes.COMBJELLY_RAINBOW_GLINT);
-            putBuffer(map, AMRenderTypes.VOID_WORM_PORTAL_OVERLAY);
-            putBuffer(map, AMRenderTypes.STATIC_PORTAL);
-            putBuffer(map, AMRenderTypes.STATIC_PARTICLE);
-            putBuffer(map, AMRenderTypes.STATIC_ENTITY);
-        } catch (Exception e) {
-            AlexsMobs.LOGGER.warn("Could not register custom render type buffers", e);
-        }
+        java.util.Map<net.minecraft.client.renderer.RenderType, BufferBuilder> map = Minecraft.getInstance().renderBuffers().bufferSource().fixedBuffers;
+        putBuffer(map, AMRenderTypes.COMBJELLY_RAINBOW_GLINT);
+        putBuffer(map, AMRenderTypes.VOID_WORM_PORTAL_OVERLAY);
+        putBuffer(map, AMRenderTypes.STATIC_PORTAL);
+        putBuffer(map, AMRenderTypes.STATIC_PARTICLE);
+        putBuffer(map, AMRenderTypes.STATIC_ENTITY);
         initializedRainbowBuffers = true;
     }
 

@@ -305,4 +305,9 @@ public class EntitySkelewag extends Monster implements IAnimatedEntity {
             isCharging = false;
         }
     }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.UNDEAD;
+    }
 }

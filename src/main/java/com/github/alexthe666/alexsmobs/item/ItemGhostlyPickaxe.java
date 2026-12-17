@@ -15,8 +15,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,7 +30,7 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
     
 
     public ItemGhostlyPickaxe(Properties props) {
-        super(Tiers.IRON, 1, -2.8F, props);
+        super(Tiers.IRON, 1, -2.8F, props.durability(700));
     }
 
     public static boolean shouldStoreInGhost(LivingEntity player, ItemStack stack){
@@ -56,12 +54,6 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
                     putItemInGhostInventoryOrDrop(user, stack, item);
                 });
                 state.spawnAfterBreak((ServerLevel)level, pos, stack, true);
-                int fortuneLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, stack);
-                int silkTouchLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, stack);
-                int exp = getBlockExperienceDrop(state.getBlock(), state, (ServerLevel)level, pos, fortuneLevel, silkTouchLevel);
-                if(exp > 0){
-                    popExperience((ServerLevel)level, pos, exp, state.getBlock());
-                }
             }
         }
         return super.mineBlock(stack, level, state, pos, user);
@@ -96,12 +88,6 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
         player.causeFoodExhaustion(0.005F);
         Block.getDrops(state, level, pos, blockEntity, player, pickaxe).forEach(item -> putItemInGhostInventoryOrDrop(player, pickaxe, item));
         state.spawnAfterBreak(level, pos, pickaxe, true);
-        int fortuneLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, pickaxe);
-        int silkTouchLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, pickaxe);
-        int exp = getBlockExperienceDrop(state.getBlock(), state, level, pos, fortuneLevel, silkTouchLevel);
-        if (exp > 0) {
-            popExperience(level, pos, exp, state.getBlock());
-        }
         level.removeBlock(pos, false);
     }
 
@@ -206,27 +192,5 @@ public class ItemGhostlyPickaxe extends PickaxeItem {
             stack.setDamageValue(i);
         }
         return amount;
-    }
-
-    /** Fabric 1.20.1: Block.getExperienceDrop/popExperience are protected; use reflection for 1:1 behavior. */
-    private static int getBlockExperienceDrop(Block block, BlockState state, ServerLevel level, BlockPos pos, int fortune, int silkTouch) {
-        try {
-            java.lang.reflect.Method m = Block.class.getDeclaredMethod("getExperienceDrop", BlockState.class, ServerLevel.class, net.minecraft.util.RandomSource.class, BlockPos.class, int.class, int.class);
-            m.setAccessible(true);
-            return (Integer) m.invoke(block, state, level, level.random, pos, fortune, silkTouch);
-        } catch (Exception e) {
-            return 0;
-        }
-    }
-    private static void popExperience(ServerLevel level, BlockPos pos, int amount, Block block) {
-        try {
-            java.lang.reflect.Method m = Block.class.getDeclaredMethod("popExperience", ServerLevel.class, BlockPos.class, int.class);
-            m.setAccessible(true);
-            m.invoke(block, level, pos, amount);
-        } catch (Exception ignored) {}
-    }
-
-    public int getMaxDamage(ItemStack stack) {
-        return 700;
     }
 }
