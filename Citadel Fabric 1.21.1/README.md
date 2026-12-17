@@ -6,7 +6,7 @@ Citadel library.
 
 **Author:** Astryxion
 
-**Credits:** Alexthe666
+**Credits:** Alexthe666, Sxilverrr
 
 ## License
 

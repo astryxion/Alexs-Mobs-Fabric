@@ -6,7 +6,7 @@ New, original, engaging, and aesthetic mobs for Minecraft.
 
 **Author:** Astryxion
 
-**Credits:** Alexthe666, Carro1001, Paint_Ninja
+**Credits:** Alexthe666, Carro1001, Paint_Ninja, Sxilverrr
 
 ## License
 
