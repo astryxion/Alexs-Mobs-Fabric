@@ -47,7 +47,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -109,26 +108,6 @@ public class ServerEvents {
 
     private static void enqueueAfterDamage(LivingEntity entity, DamageSource source, float amount) {
         DEFERRED_AFTER_DAMAGE.add(new AfterDamageEntry(entity, source, amount));
-    }
-
-    /** Fabric 1.20.1: Mob.goalSelector/targetSelector are protected; use reflection for 1:1 behavior. */
-    private static GoalSelector getMobGoalSelector(Mob mob) {
-        try {
-            java.lang.reflect.Field f = Mob.class.getDeclaredField("goalSelector");
-            f.setAccessible(true);
-            return (GoalSelector) f.get(mob);
-        } catch (Exception ex) {
-            return null;
-        }
-    }
-    private static GoalSelector getMobTargetSelector(Mob mob) {
-        try {
-            java.lang.reflect.Field f = Mob.class.getDeclaredField("targetSelector");
-            f.setAccessible(true);
-            return (GoalSelector) f.get(mob);
-        } catch (Exception ex) {
-            return null;
-        }
     }
 
     private static void runDeferredAfterDamage() {
@@ -213,11 +192,7 @@ public class ServerEvents {
             }
             if (entity instanceof EntityEmu emu && source.getDirectEntity() instanceof Projectile projectile && !entity.level().isClientSide) {
                 if (projectile instanceof AbstractArrow arrow) {
-                    try {
-                        java.lang.reflect.Method m = AbstractArrow.class.getDeclaredMethod("setPierceLevel", byte.class);
-                        m.setAccessible(true);
-                        m.invoke(arrow, (byte)0);
-                    } catch (Exception ignored) {}
+                    arrow.setPierceLevel((byte) 0);
                 }
                 if ((emu.getAnimation() == EntityEmu.ANIMATION_DODGE_RIGHT || emu.getAnimation() == EntityEmu.ANIMATION_DODGE_LEFT) && emu.getAnimationTick() < 7) {
                     return false;
@@ -310,30 +285,21 @@ public class ServerEvents {
             }
             try {
                 if (AMConfig.spidersAttackFlies && entity instanceof Spider spider) {
-                    GoalSelector ts = getMobTargetSelector(spider);
-                    if (ts != null) ts.addGoal(4, new NearestAttackableTargetGoal<>(spider, EntityFly.class, 1, true, false, null));
+                    spider.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(spider, EntityFly.class, 1, true, false, null));
                 } else if (AMConfig.wolvesAttackMoose && entity instanceof Wolf wolf) {
-                    GoalSelector ts = getMobTargetSelector(wolf);
-                    if (ts != null) ts.addGoal(6, new NonTameRandomTargetGoal<>(wolf, EntityMoose.class, false, null));
+                    wolf.targetSelector.addGoal(6, new NonTameRandomTargetGoal<>(wolf, EntityMoose.class, false, null));
                 } else if (AMConfig.polarBearsAttackSeals && entity instanceof PolarBear bear) {
-                    GoalSelector ts = getMobTargetSelector(bear);
-                    if (ts != null) ts.addGoal(6, new NearestAttackableTargetGoal<>(bear, EntitySeal.class, 15, true, true, null));
+                    bear.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(bear, EntitySeal.class, 15, true, true, null));
                 } else if (entity instanceof Creeper creeper) {
-                    GoalSelector ts = getMobTargetSelector(creeper);
-                    if (ts != null) {
-                        ts.addGoal(3, new AvoidEntityGoal<>(creeper, EntitySnowLeopard.class, 6.0F, 1.0D, 1.2D));
-                        ts.addGoal(3, new AvoidEntityGoal<>(creeper, EntityTiger.class, 6.0F, 1.0D, 1.2D));
-                    }
+                    creeper.targetSelector.addGoal(3, new AvoidEntityGoal<>(creeper, EntitySnowLeopard.class, 6.0F, 1.0D, 1.2D));
+                    creeper.targetSelector.addGoal(3, new AvoidEntityGoal<>(creeper, EntityTiger.class, 6.0F, 1.0D, 1.2D));
                 } else if (AMConfig.catsAndFoxesAttackJerboas && (entity instanceof Fox || entity instanceof Cat || entity instanceof Ocelot)) {
                     Mob mb = (Mob) entity;
-                    GoalSelector ts = getMobTargetSelector(mb);
-                    if (ts != null) ts.addGoal(6, new NearestAttackableTargetGoal<>(mb, EntityJerboa.class, 45, true, true, null));
+                    mb.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(mb, EntityJerboa.class, 45, true, true, null));
                 } else if (AMConfig.bunfungusTransformation && entity instanceof Rabbit rabbit) {
-                    GoalSelector gs = getMobGoalSelector(rabbit);
-                    if (gs != null) gs.addGoal(3, new TemptGoal(rabbit, 1.0D, Ingredient.of(AMItemRegistry.MUNGAL_SPORES), false));
+                    rabbit.goalSelector.addGoal(3, new TemptGoal(rabbit, 1.0D, Ingredient.of(AMItemRegistry.MUNGAL_SPORES), false));
                 } else if (AMConfig.dolphinsAttackFlyingFish && entity instanceof Dolphin dolphin) {
-                    GoalSelector ts = getMobTargetSelector(dolphin);
-                    if (ts != null) ts.addGoal(2, new NearestAttackableTargetGoal<>(dolphin, EntityFlyingFish.class, 70, true, true, null));
+                    dolphin.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(dolphin, EntityFlyingFish.class, 70, true, true, null));
                 }
             } catch (Exception e) {
                 AlexsMobs.LOGGER.warn("Tried to add unique behaviors to vanilla mobs and encountered an error");
@@ -527,7 +493,7 @@ public class ServerEvents {
             }
             if (player.getEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(AMEffectRegistry.CLINGING)) != null && EffectClinging.isUpsideDown(player)) {
                 float minus = player.getBbHeight() - player.getEyeHeight();
-                setLivingEyeHeight(player, minus);
+                player.eyeHeight = minus;
             }
             if (player.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED)) {
                 var attributes = player.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -638,14 +604,6 @@ public class ServerEvents {
         }
     }
 
-    /** Fabric 1.20.1: LivingEntity.setEyeHeight is protected; use reflection for 1:1 behavior. */
-    private static void setLivingEyeHeight(LivingEntity living, float height) {
-        try {
-            java.lang.reflect.Method m = LivingEntity.class.getDeclaredMethod("setEyeHeight", float.class);
-            m.setAccessible(true);
-            m.invoke(living, height);
-        } catch (Exception ignored) {}
-    }
     public static final UUID ALEX_UUID = UUID.fromString("71363abe-fd03-49c9-940d-aae8b8209b7c");
     public static final UUID CARRO_UUID = UUID.fromString("98905d4a-1cbc-41a4-9ded-2300404e2290");
     private static final ResourceLocation SAND_SPEED_BONUS_ID = ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "roadrunner_speed_bonus");

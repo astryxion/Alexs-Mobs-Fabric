@@ -51,7 +51,7 @@ public class ItemFalconryGlove extends Item implements ILeftClick {
                     double d3 = Vector3d.distanceTo(optional.get());
 
                     if (d3 < d1 || d1 == 0.0D) {
-                        if (entity1.getRootVehicle() == playerIn.getRootVehicle() && (playerIn instanceof Player && !getPlayerCanRiderInteract((Player)playerIn))) {
+                        if (entity1.getRootVehicle() == playerIn.getRootVehicle()) {
                             if (d1 == 0.0D) {
                                 pointedEntity = entity1;
                             }
@@ -83,16 +83,5 @@ public class ItemFalconryGlove extends Item implements ILeftClick {
             }
         }
         return false;
-    }
-
-    /** Fabric 1.20.1: Player.canRiderInteract() not in API; use reflection for 1:1 behavior. */
-    private static boolean getPlayerCanRiderInteract(Player player) {
-        try {
-            java.lang.reflect.Method m = Player.class.getDeclaredMethod("canRiderInteract");
-            m.setAccessible(true);
-            return (Boolean) m.invoke(player);
-        } catch (Exception e) {
-            return true;
-        }
     }
 }

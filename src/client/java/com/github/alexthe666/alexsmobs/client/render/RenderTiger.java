@@ -47,7 +47,7 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
         try {
         this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
 
-        boolean shouldSit = entityIn.isPassenger() && (entityIn.getVehicle() != null && RenderUnderminer.getShouldRiderSit(entityIn.getVehicle()));
+        boolean shouldSit = entityIn.isPassenger();
         this.model.riding = shouldSit;
         this.model.young = entityIn.isBaby();
         float f = Mth.rotLerp(partialTicks, entityIn.yBodyRotO, entityIn.yBodyRot);
@@ -218,14 +218,5 @@ public class RenderTiger extends MobRenderer<EntityTiger, ModelTiger> {
         } else {
             return entity.isWhite() ? TEXTURE_WHITE : TEXTURE;
         }
-    }
-
-    /** Fabric 1.20.1: Entity.shouldRiderSit() not in API; use reflection for 1:1. */
-    private static boolean getShouldRiderSit(Entity entity) {
-        try {
-            java.lang.reflect.Method m = Entity.class.getDeclaredMethod("shouldRiderSit");
-            m.setAccessible(true);
-            return (Boolean) m.invoke(entity);
-        } catch (Exception e) { return true; }
     }
 }

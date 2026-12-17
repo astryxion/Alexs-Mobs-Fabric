@@ -3,7 +3,6 @@ package com.github.alexthe666.alexsmobs.client.render;
 import com.github.alexthe666.alexsmobs.client.model.ModelAnaconda;
 import com.github.alexthe666.alexsmobs.entity.EntityAnaconda;
 import com.github.alexthe666.alexsmobs.entity.util.AnacondaPartIndex;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -16,10 +15,6 @@ public class RenderAnaconda extends MobRenderer<EntityAnaconda, ModelAnaconda<En
 
     public RenderAnaconda(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new ModelAnaconda(AnacondaPartIndex.HEAD), 0.3F);
-    }
-
-    protected void scale(EntityAnaconda entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
-        matrixStackIn.scale(entitylivingbaseIn.getScale(), entitylivingbaseIn.getScale(), entitylivingbaseIn.getScale());
     }
 
     public static ResourceLocation getAnacondaTexture(boolean yellow, boolean shedding) {

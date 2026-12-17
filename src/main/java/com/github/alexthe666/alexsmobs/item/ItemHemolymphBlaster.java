@@ -27,7 +27,8 @@ public class ItemHemolymphBlaster extends Item {
         super(properties);
     }
 
-    public int getUseDuration(ItemStack stack) {
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return isUsable(stack) ? Integer.MAX_VALUE : 0;
     }
 

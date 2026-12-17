@@ -1091,16 +1091,10 @@ public class WorldRenderMacros extends UiRenderMacros {
 
         private AlwaysDepthTestStateShard() {
             super("true_always", -1);
-            try {
-                java.lang.reflect.Field f = net.minecraft.client.renderer.RenderStateShard.class.getDeclaredField("setupState");
-                f.setAccessible(true);
-                f.set(this, (Runnable) () -> {
-                    RenderSystem.enableDepthTest();
-                    RenderSystem.depthFunc(GL11.GL_ALWAYS);
-                });
-            } catch (Exception e) {
-                throw new RuntimeException("Citadel: could not set setupState on AlwaysDepthTestStateShard", e);
-            }
+            this.setupState = () -> {
+                RenderSystem.enableDepthTest();
+                RenderSystem.depthFunc(GL11.GL_ALWAYS);
+            };
         }
     }
 }

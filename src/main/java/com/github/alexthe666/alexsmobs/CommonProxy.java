@@ -11,7 +11,7 @@ import static com.github.alexthe666.alexsmobs.AlexsMobs.MODID;
 
 public class CommonProxy {
 
-    private CapsidRecipeManager capsidRecipeManager;
+    private static CapsidRecipeManager capsidRecipeManager;
 
     public void init() {
     }

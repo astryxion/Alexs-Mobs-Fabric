@@ -46,7 +46,8 @@ public class ItemFishOil extends Item {
         }
     }
 
-    public int getUseDuration(ItemStack p_77626_1_) {
+    @Override
+    public int getUseDuration(ItemStack p_77626_1_, LivingEntity entity) {
         return 40;
     }
 

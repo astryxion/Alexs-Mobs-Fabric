@@ -165,7 +165,7 @@ public class AMEntityRegistry {
         GAZELLE = register("gazelle", EntityType.Builder.of(EntityGazelle::new, MobCategory.CREATURE).sized(0.85F, 1.25F).clientTrackingRange(10));
         CROCODILE = register("crocodile", EntityType.Builder.of(EntityCrocodile::new, MobCategory.CREATURE).sized(2.15F, 0.75F).clientTrackingRange(10));
         FLY = register("fly", EntityType.Builder.of(EntityFly::new, MobCategory.AMBIENT).sized(0.35F, 0.35F).clientTrackingRange(4));
-        HUMMINGBIRD = register("hummingbird", EntityType.Builder.of(EntityHummingbird::new, MobCategory.CREATURE).sized(0.45F, 0.45F).clientTrackingRange(5));
+        HUMMINGBIRD = register("hummingbird", EntityType.Builder.of(EntityHummingbird::new, MobCategory.CREATURE).sized(0.45F, 0.45F).eyeHeight(0.225F).clientTrackingRange(5));
         ORCA = register("orca", EntityType.Builder.of(EntityOrca::new, MobCategory.WATER_CREATURE).sized(3.75F, 1.75F).clientTrackingRange(10));
         SUNBIRD = register("sunbird", EntityType.Builder.of(EntitySunbird::new, MobCategory.CREATURE).sized(2.75F, 1.5F).fireImmune().clientTrackingRange(12).updateInterval(1));
         GORILLA = register("gorilla", EntityType.Builder.of(EntityGorilla::new, MobCategory.CREATURE).sized(1.25F, 1.5F).clientTrackingRange(10));
@@ -206,7 +206,7 @@ public class AMEntityRegistry {
         HEMOLYMPH = register("hemolymph", EntityType.Builder.<EntityHemolymph>of(EntityHemolymph::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune());
         STRADDLER = register("straddler", EntityType.Builder.of(EntityStraddler::new, MobCategory.MONSTER).sized(1.65F, 3F).fireImmune().clientTrackingRange(8));
         STRADPOLE = register("stradpole", EntityType.Builder.of(EntityStradpole::new, MobCategory.WATER_AMBIENT).sized(0.5F, 0.5F).fireImmune().clientTrackingRange(4));
-        STRADDLEBOARD = register("straddleboard", EntityType.Builder.<EntityStraddleboard>of(EntityStraddleboard::new, MobCategory.MISC).sized(1.5F, 0.35F).fireImmune().updateInterval(1).clientTrackingRange(10));
+        STRADDLEBOARD = register("straddleboard", EntityType.Builder.<EntityStraddleboard>of(EntityStraddleboard::new, MobCategory.MISC).sized(1.5F, 0.35F).eyeHeight(0.35F).fireImmune().updateInterval(1).clientTrackingRange(10));
         EMU = register("emu", EntityType.Builder.of(EntityEmu::new, MobCategory.CREATURE).sized(1.1F, 1.8F).clientTrackingRange(10));
         EMU_EGG = register("emu_egg", EntityType.Builder.<EntityEmuEgg>of(EntityEmuEgg::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune());
         PLATYPUS = register("platypus", EntityType.Builder.of(EntityPlatypus::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10));

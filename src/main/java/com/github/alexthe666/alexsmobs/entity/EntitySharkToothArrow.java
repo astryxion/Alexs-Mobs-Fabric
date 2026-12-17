@@ -43,11 +43,7 @@ public class EntitySharkToothArrow extends Arrow {
     public void initPotionFromItem(ItemStack stack) {
         PotionContents potionContents = stack.get(DataComponents.POTION_CONTENTS);
         if (potionContents != null) {
-            try {
-                java.lang.reflect.Method m = Arrow.class.getDeclaredMethod("setPotionContents", PotionContents.class);
-                m.setAccessible(true);
-                m.invoke(this, potionContents);
-            } catch (Exception ignored) {}
+            this.setPotionContents(potionContents);
         }
     }
 
