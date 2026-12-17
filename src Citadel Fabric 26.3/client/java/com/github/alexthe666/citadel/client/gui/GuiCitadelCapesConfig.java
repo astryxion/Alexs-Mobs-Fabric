@@ -40,7 +40,7 @@ public class GuiCitadelCapesConfig extends OptionsSubScreen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        guiGraphics.centeredText(this.font, this.title, this.width / 2, 20, 16777215);
+        guiGraphics.centeredText(this.font, this.title, this.width / 2, 20, 0xFFFFFFFF);
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
         int i = this.width / 2;
         int j = this.height / 6;

@@ -117,7 +117,10 @@ public class EntityTendonSegment  extends Entity {
                                         ? targetLiving.hurtServer(serverLevel, src, dmg)
                                         : current.hurtOrSimulate(src, dmg);
                                 if (didHurt) {
-                                    // doEnchantDamageEffects removed in 1.21
+                                    ItemStack whipStack = livingShooter.getMainHandItem().is(AMItemRegistry.TENDON_WHIP) ? livingShooter.getMainHandItem() : livingShooter.getOffhandItem();
+                                    if (whipStack.is(AMItemRegistry.TENDON_WHIP)) {
+                                        EnchantmentHelper.doPostAttackEffectsWithItemSource(serverLevel, current, src, whipStack);
+                                    }
                                 }
                             }
                         }

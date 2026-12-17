@@ -86,7 +86,7 @@ public class RenderEnderiophage extends MobRenderer<EntityEnderiophage, LivingEn
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(matrixStackIn, glowType, (pose, ivertexbuilder) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.getParentModel().renderCitadelToBuffer(scratch, ivertexbuilder, 15728640, overlay, -1))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.getParentModel().renderCitadelToBuffer(state, scratch, ivertexbuilder, 15728640, overlay, -1))
             );
         }
     }

@@ -224,7 +224,8 @@ public class EntityStraddler extends Monster implements IAnimatedEntity {
         return false;
     }
 
-    public boolean canStandOnFluid(Fluid p_230285_1_) {
+    @Override
+    public boolean canStandOnFluid(net.minecraft.world.level.material.FluidState p_230285_1_) {
         return p_230285_1_.is(FluidTags.LAVA);
     }
 

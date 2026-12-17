@@ -2,7 +2,9 @@
   "display": {
     "icon": {
       "id": "alexsmobs:tab_icon",
-      "nbt": "{DisplayEntityType:\"alexsmobs:elephant\", DisplayMobFlags:98}"
+      "components": {
+        "alexsmobs:tab_icon_display": {"display_entity_type": "alexsmobs:elephant", "display_mob_flags": 98}
+      }
     },
     "title": {
       "translate": "advancements.alexsmobs.elephant_swag.title"

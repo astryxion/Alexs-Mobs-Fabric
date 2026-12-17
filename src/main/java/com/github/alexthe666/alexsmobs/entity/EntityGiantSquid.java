@@ -491,7 +491,8 @@ public class EntityGiantSquid extends WaterAnimal implements ICustomCollisions {
         this.walkAnimation.update(f2, 0.4F, 1.0F);
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return AMEntityHooks.isFullyConstructed(this) && this.isAlive();
     }
 

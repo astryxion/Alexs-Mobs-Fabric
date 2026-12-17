@@ -75,7 +75,8 @@ public class BlockReptileEgg extends Block {
         super.stepOn(worldIn, pos, state, entityIn);
     }
 
-    public void fallOn(Level worldIn, BlockState state, BlockPos pos, Entity entityIn, float fallDistance) {
+    @Override
+    public void fallOn(Level worldIn, BlockState state, BlockPos pos, Entity entityIn, double fallDistance) {
         if (!(entityIn instanceof Zombie)) {
             this.tryTrample(worldIn, pos, entityIn, 3);
         }

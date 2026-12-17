@@ -57,10 +57,13 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
         entity.setDeltaMovement(entity.getDeltaMovement().scale(0.8));
         super.entityInside(state, level, pos, entity, insideBlockEffectApplier, bl);
     }
-public boolean propagatesSkylightDown(BlockState p_48740_, BlockGetter p_48741_, BlockPos p_48742_) {
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState p_48740_) {
         return true;
     }
-public void onPlace(BlockState p_56811_, Level p_56812_, BlockPos p_56813_, BlockState p_56814_, boolean p_56815_) {
+
+    public void onPlace(BlockState p_56811_, Level p_56812_, BlockPos p_56813_, BlockState p_56814_, boolean p_56815_) {
         if (!p_56814_.is(p_56811_.getBlock())) {
             this.tryAbsorbWater(p_56812_, p_56813_);
         }

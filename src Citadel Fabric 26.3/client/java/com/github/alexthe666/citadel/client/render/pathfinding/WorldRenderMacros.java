@@ -959,16 +959,16 @@ public class WorldRenderMacros {
                 RenderSetup.builder(RenderPipelines.LINES).createRenderSetup());
         static final RenderType GLINT_LINES = RenderType.create(
                 "citadel_path_glint_lines",
-                RenderSetup.builder(RenderPipelines.LINES_TRANSLUCENT).createRenderSetup());
+                RenderSetup.builder(RenderPipelines.LINES_TRANSLUCENT).setOitPipelines(RenderPipelines.OIT_LINES_TRANSLUCENT).createRenderSetup());
         static final RenderType GLINT_LINES_WITH_WIDTH = RenderType.create(
                 "citadel_path_glint_lines_w",
-                RenderSetup.builder(RenderPipelines.LINES_TRANSLUCENT).createRenderSetup());
+                RenderSetup.builder(RenderPipelines.LINES_TRANSLUCENT).setOitPipelines(RenderPipelines.OIT_LINES_TRANSLUCENT).createRenderSetup());
         static final RenderType COLORED_TRIANGLES = RenderType.create(
                 "citadel_path_tris",
-                RenderSetup.builder(RenderPipelines.DEBUG_QUADS).createRenderSetup());
+                RenderSetup.builder(RenderPipelines.DEBUG_QUADS).setOitPipelines(RenderPipelines.OIT_DEBUG_QUADS).createRenderSetup());
         static final RenderType COLORED_TRIANGLES_NC_ND = RenderType.create(
                 "citadel_path_tris_nc_nd",
-                RenderSetup.builder(RenderPipelines.DEBUG_QUADS).createRenderSetup());
+                RenderSetup.builder(RenderPipelines.DEBUG_QUADS).setOitPipelines(RenderPipelines.OIT_DEBUG_QUADS).createRenderSetup());
 
         private PathDebugRenderTypes() {
         }

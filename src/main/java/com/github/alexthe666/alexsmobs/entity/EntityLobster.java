@@ -154,6 +154,7 @@ public class EntityLobster extends WaterAnimal implements ISemiAquatic, Bucketab
         Bucketable.saveDefaultDataToBucketTag(this, bucket);
         CompoundTag compoundnbt = bucket.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         compoundnbt.putInt("BucketVariantTag", this.getVariant());
+        bucket.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(compoundnbt));
     }
 
     @Override

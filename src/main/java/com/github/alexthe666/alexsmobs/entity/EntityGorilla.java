@@ -98,7 +98,7 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         super(type, worldIn);
         this.setPathfindingMalus(PathType.WATER, -1.0F);
         this.setPathfindingMalus(PathType.LEAVES, 0.0F);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
     }
 
     protected PathNavigation createNavigation(Level worldIn) {
@@ -181,7 +181,8 @@ public class EntityGorilla extends TamableAnimal implements IAnimatedEntity, ITa
         return AMSoundRegistry.GORILLA_HURT;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION) {
             this.setAnimation(ANIMATION_ATTACK);
         }

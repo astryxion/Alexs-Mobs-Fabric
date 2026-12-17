@@ -84,11 +84,15 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     }
 
-    public void kill() {
+    @Override
+    public void kill(net.minecraft.server.level.ServerLevel level) {
         this.remove(RemovalReason.DISCARDED);
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return this.isTail() ? TAIL_SIZE.scale(getScale()) : super.getDefaultDimensions(poseIn);
+    }
 
     public float getWormScale() {
         return entityData.get(WORM_SCALE);
@@ -98,8 +102,9 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         this.entityData.set(WORM_SCALE, scale);
     }
 
-    public float getWormPartScale() {
-        return getWormScale() + 0.5F;
+    @Override
+    protected float sanitizeScale(float scale) {
+        return scale * (getWormScale() + 0.5F);
     }
 
     @Override
@@ -399,7 +404,8 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
         }
     }
 
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 location) {
         Entity parent = getParent();
 
         return parent != null ? parent.interact(player, hand, this.position()) : InteractionResult.PASS;

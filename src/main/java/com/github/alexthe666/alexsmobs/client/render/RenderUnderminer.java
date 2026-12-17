@@ -12,10 +12,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.BlockQuadOutput;
-import net.minecraft.client.renderer.block.ModelBlockRenderer;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
@@ -62,13 +58,11 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
 
     private final ModelUnderminerDwarf dwarfModel;
     private final HumanoidModel<HumanoidRenderState> normalModel;
-    private final ModelBlockRenderer blockRenderer;
 
     public RenderUnderminer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new CitadelEntityModelBridge<>(new ModelUnderminerDwarf()), 0.4F);
         this.dwarfModel = (ModelUnderminerDwarf) this.model.citadel();
         this.normalModel = new HumanoidModel<>(renderManagerIn.bakeLayer(AMModelLayers.UNDERMINER));
-        this.blockRenderer = new ModelBlockRenderer(true, true, Minecraft.getInstance().getBlockColors());
         this.addLayer(new LayerUnderminerItem(this));
     }
 
@@ -214,7 +208,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
                 int modelTint = tint;
                 PoseStack citadelPoseStack = new PoseStack();
                 submitNodeCollector.submitCustomGeometry(poseStack, rendertype, (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.dwarfModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.syncDwarfModelFields(entityIn, state, partialTick); this.model.setupAnim(state); this.dwarfModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint); })
                 );
             } else {
                 this.normalModel.setupAnim(state);
@@ -222,7 +216,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
                 int modelTint = tint;
                 PoseStack citadelPoseStack = new PoseStack();
                 submitNodeCollector.submitCustomGeometry(poseStack, rendertype, (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.normalModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.normalModel.setupAnim(state); this.normalModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint); })
                 );
             }
         }
@@ -254,13 +248,21 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
                 int progress = (int) Math.round((DESTROY_TYPES.size() - 1) * (float) Mth.clamp(entityIn.getMiningProgress(), 0F, 1.0F));
                 RenderType destroyType = DESTROY_TYPES.get(progress);
                 BlockState blockState = entityIn.level().getBlockState(miningPos);
-                BlockStateModel blockModel = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(blockState);
-                long seed = miningPos.asLong();
-                submitNodeCollector.submitCustomGeometry(poseStack, destroyType, (pose, baseConsumer) -> {
-                    PoseStack.Pose posestack$pose = poseStack.last();
-                    VertexConsumer vertexconsumer1 = new SheetedDecalTextureGenerator(baseConsumer, posestack$pose, 1.0F);
-                    BlockQuadOutput quadOutput = (x, y, z, quad, instance) -> vertexconsumer1.putBlockBakedQuad(x, y, z, quad, instance);
-                    RenderUnderminer.this.blockRenderer.tesselateBlock(quadOutput, 0.0F, 0.0F, 0.0F, (BlockAndTintGetter) entityIn.level(), miningPos, blockState, blockModel, seed);
+                java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> parts = new java.util.ArrayList<>();
+                net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
+                random.setSeed(blockState.getSeed(miningPos));
+                Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(blockState).collectParts(random, parts);
+                submitNodeCollector.submitCustomGeometry(poseStack, destroyType, (pose, consumer) -> {
+                    VertexConsumer decal = new SheetedDecalTextureGenerator(consumer, pose, 1.0F);
+                    com.mojang.blaze3d.vertex.QuadInstance quad = new com.mojang.blaze3d.vertex.QuadInstance();
+                    quad.setLightCoords(15728880);
+                    quad.setOverlayCoords(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+                    for (net.minecraft.client.renderer.block.dispatch.BlockStateModelPart part : parts) {
+                        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.values()) {
+                            part.getQuads(direction).forEach(q -> decal.putBakedQuad(pose, q, quad));
+                        }
+                        part.getQuads(null).forEach(q -> decal.putBakedQuad(pose, q, quad));
+                    }
                 });
                 poseStack.popPose();
             }

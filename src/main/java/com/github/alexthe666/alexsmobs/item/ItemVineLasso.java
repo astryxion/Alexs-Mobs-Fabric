@@ -33,10 +33,6 @@ public class ItemVineLasso extends Item {
         return true; // Lasso is always usable
     }
 
-    public void inventoryTick(ItemStack stack, Level world, Entity entity, int i, boolean b) {
-        // No longer need NBT tracking - use duration handles this
-    }
-
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 72000;
     }

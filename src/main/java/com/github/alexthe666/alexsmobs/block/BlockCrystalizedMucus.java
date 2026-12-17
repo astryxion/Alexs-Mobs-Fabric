@@ -59,7 +59,8 @@ public class BlockCrystalizedMucus extends TransparentBlock {
         return 1;
     }
 
-    public BlockState updateShape(BlockState p_54440_, Direction p_54441_, BlockState p_54442_, LevelAccessor p_54443_, BlockPos p_54444_, BlockPos p_54445_) {
+    @Override
+    public BlockState updateShape(BlockState p_54440_, net.minecraft.world.level.LevelReader levelReader, net.minecraft.world.level.ScheduledTickAccess p_54443_, BlockPos p_54444_, Direction p_54441_, BlockPos p_54445_, BlockState p_54442_, net.minecraft.util.RandomSource random) {
         int i = getDistanceAt(p_54442_) + 1;
         if (i != 1 || p_54440_.getValue(DISTANCE) != i) {
             p_54443_.scheduleTick(p_54444_, this, 1);

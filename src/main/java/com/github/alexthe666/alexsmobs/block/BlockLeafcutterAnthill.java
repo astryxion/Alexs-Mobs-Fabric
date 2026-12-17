@@ -34,6 +34,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -51,10 +53,10 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
         super(props);
     }
 
-    public InteractionResult use(BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
+    @Override
+    protected InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
         if (worldIn.getBlockEntity(pos) instanceof TileEntityLeafcutterAnthill) {
             TileEntityLeafcutterAnthill hill = (TileEntityLeafcutterAnthill) worldIn.getBlockEntity(pos);
-            ItemStack heldItem = player.getItemInHand(handIn);
             if (heldItem.getItem() == AMItemRegistry.GONGYLIDIA && hill.hasQueen()) {
                 hill.releaseQueens();
                 if (!player.isCreative()) {
@@ -81,13 +83,7 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
                 if (!flag) {
                     return super.playerWillDestroy(worldIn, pos, state, player);
                 }
-                if (flag) {
-                    CompoundTag compoundnbt = new CompoundTag();
-                    compoundnbt.put("Ants", anthivetileentity.getAnts());
-                    itemstack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(AMTileEntityRegistry.LEAFCUTTER_ANTHILL, compoundnbt));
-                }
-                CompoundTag compoundnbt1 = new CompoundTag();
-                itemstack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(AMTileEntityRegistry.LEAFCUTTER_ANTHILL, compoundnbt1));
+                storeAnts(itemstack, anthivetileentity);
                 ItemEntity itementity = new ItemEntity(worldIn, pos.getX(), pos.getY(), pos.getZ(), itemstack);
                 itementity.setDefaultPickUpDelay();
                 worldIn.addFreshEntity(itementity);
@@ -97,7 +93,23 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
         return super.playerWillDestroy(worldIn, pos, state, player);
     }
 
-    public void fallOn(Level worldIn, BlockState state, BlockPos pos, Entity entityIn, float fallDistance) {
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        List<ItemStack> drops = super.getDrops(state, params);
+        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof TileEntityLeafcutterAnthill anthill && !anthill.hasNoAnts()) {
+            drops.stream().filter(stack -> stack.is(this.asItem())).forEach(stack -> storeAnts(stack, anthill));
+        }
+        return drops;
+    }
+
+    private static void storeAnts(ItemStack stack, TileEntityLeafcutterAnthill anthill) {
+        CompoundTag tag = new CompoundTag();
+        tag.put("Ants", anthill.getAnts());
+        stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(AMTileEntityRegistry.LEAFCUTTER_ANTHILL, tag));
+    }
+
+    @Override
+    public void fallOn(Level worldIn, BlockState state, BlockPos pos, Entity entityIn, double fallDistance) {
         if (entityIn instanceof LivingEntity && !(entityIn instanceof EntityManedWolf)) {
             this.angerNearbyAnts(worldIn, (LivingEntity) entityIn, pos);
             if (!worldIn.isClientSide() && worldIn.getBlockEntity(pos) instanceof TileEntityLeafcutterAnthill) {

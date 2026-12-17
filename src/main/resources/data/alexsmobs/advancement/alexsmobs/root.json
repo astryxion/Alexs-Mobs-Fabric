@@ -9,7 +9,7 @@
     "description": {
       "translate": "advancements.alexsmobs.root.desc"
     },
-    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "background": "alexsmobs:advancement_background",
     "show_toast": true,
     "announce_to_chat": true
   },

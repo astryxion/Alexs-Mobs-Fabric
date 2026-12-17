@@ -75,7 +75,7 @@ public class RenderGuster extends MobRenderer<EntityGuster, LivingEntityRenderSt
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stackPose, ivertexbuilder, 15728640, overlay, -1);
+                this.getParentModel().renderCitadelToBuffer(state, stackPose, ivertexbuilder, 15728640, overlay, -1);
                 stackPose.popPose();
             });
         }

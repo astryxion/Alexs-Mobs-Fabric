@@ -34,7 +34,7 @@ public class LayerSoulVultureGlow extends RenderLayer<LivingEntityRenderState, C
             PoseStack stackPose = new PoseStack();
             stackPose.pushPose();
             stackPose.last().set(pose);
-            this.getParentModel().renderCitadelToBuffer(stackPose, consumer, 240, overlay, -1);
+            this.getParentModel().renderCitadelToBuffer(state, stackPose, consumer, 240, overlay, -1);
             stackPose.popPose();
         });
         if (entitylivingbaseIn.hasSoulHeart()) {
@@ -42,7 +42,7 @@ public class LayerSoulVultureGlow extends RenderLayer<LivingEntityRenderState, C
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stackPose, consumer, 240, overlay, -1);
+                this.getParentModel().renderCitadelToBuffer(state, stackPose, consumer, 240, overlay, -1);
                 stackPose.popPose();
             });
         }

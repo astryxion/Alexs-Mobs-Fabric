@@ -144,7 +144,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
     protected EntityElephant(EntityType type, Level world) {
         super(type, world);
         initElephantInventory();
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {
@@ -441,9 +441,9 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
                     launch(entity, true);
                 }
             }
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(2.0);
         }else{
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.1);
         }
         if (!isTame() && isTrader()) {
             if (!this.level().isClientSide()) {
@@ -520,7 +520,8 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         return true;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION && !this.charging) {
             this.setAnimation(this.getRandom().nextBoolean() ? ANIMATION_FLING : ANIMATION_STOMP);
         }
@@ -601,7 +602,10 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         return type;
     }
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isTusked() && !isBaby() ? TUSKED_SIZE : super.getDefaultDimensions(poseIn);
+    }
 
     @Override
     public Animation getAnimation() {
@@ -974,7 +978,7 @@ public class EntityElephant extends TamableAnimal implements ITargetsDroppedItem
         if(player.zza != 0 || player.xxa != 0){
             this.setRot(player.getYRot(), player.getXRot() * 0.25F);
             this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
             this.getNavigation().stop();
             this.setTarget(null);
             this.setSprinting(true);

@@ -27,14 +27,14 @@ public class RenderFly extends MobRenderer<EntityFly, LivingEntityRenderState, C
     }
 
     @Override
-    protected void setupRotations(LivingEntityRenderState state, PoseStack matrixStackIn, float ageInTicks, float rotationYaw) {
+    protected void setupRotations(LivingEntityRenderState state, PoseStack matrixStackIn, float bodyRot, float entityScale) {
         EntityFly fly = AlexsMobsClientKeys.getLiving(state) instanceof EntityFly ef ? ef : null;
         if (fly != null && this.isShaking(fly)) {
-            rotationYaw += (float) (Math.cos((double) fly.tickCount * 7F) * Math.PI * (double) 0.9F);
+            bodyRot += (float) (Math.cos((double) fly.tickCount * 7F) * Math.PI * (double) 0.9F);
             float vibrate = 0.05F;
             matrixStackIn.translate((fly.getRandom().nextFloat() - 0.5F) * vibrate, (fly.getRandom().nextFloat() - 0.5F) * vibrate, (fly.getRandom().nextFloat() - 0.5F) * vibrate);
         }
-        super.setupRotations(state, matrixStackIn, ageInTicks, rotationYaw);
+        super.setupRotations(state, matrixStackIn, bodyRot, entityScale);
     }
 
     protected boolean isShaking(EntityFly fly) {

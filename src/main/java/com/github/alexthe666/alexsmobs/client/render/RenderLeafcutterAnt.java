@@ -9,9 +9,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -38,10 +40,9 @@ public class RenderLeafcutterAnt extends MobRenderer<EntityLeafcutterAnt, Living
     }
 
     @Override
-    public void extractRenderState(EntityLeafcutterAnt entity, LivingEntityRenderState state, float partialTick) {
-        super.extractRenderState(entity, state, partialTick);
-        this.model = entity.isQueen() ? this.bridgeQueen : this.bridgeAnt;
-        this.getModel().setCitadelYoung(entity.isBaby());
+    public void submit(LivingEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraState) {
+        this.model = AlexsMobsClientKeys.getLiving(state) instanceof EntityLeafcutterAnt ant && ant.isQueen() ? this.bridgeQueen : this.bridgeAnt;
+        super.submit(state, poseStack, submitNodeCollector, cameraState);
     }
 
     @Override

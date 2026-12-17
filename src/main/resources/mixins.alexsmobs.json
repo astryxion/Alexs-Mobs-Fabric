@@ -20,8 +20,10 @@
     "BrewingStandPotionSlotMixin",
     "BrewingStandBlockEntityMixin",
     "LootTableMixin",
+    "NaturalSpawnerMixin",
     "ItemEntityMixin",
-    "PowderSnowBlockMixin"
+    "PowderSnowBlockMixin",
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

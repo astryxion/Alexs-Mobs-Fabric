@@ -100,7 +100,8 @@ public class BlockEndPirateAnchor extends BaseEntityBlock implements AMSpecialRe
         return state.getValue(PIECE) == PieceType.CHAIN;
     }
 
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    @Override
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (entity instanceof LivingEntity && state.getValue(PIECE) == PieceType.CHAIN) {
             LivingEntity livingEntity = (LivingEntity)entity;
             if (livingEntity.horizontalCollision && !livingEntity.isInWater()) {
@@ -119,7 +120,8 @@ public class BlockEndPirateAnchor extends BaseEntityBlock implements AMSpecialRe
     }
 
 
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos p_52780_, boolean p_52781_) {
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @javax.annotation.Nullable net.minecraft.world.level.redstone.Orientation orientation, boolean p_52781_) {
         if (state.getValue(PIECE) == PieceType.ANCHOR_SIDE) {
             for (int i = -2; i <= 2; i++) {
                 for (int j = -3; j <= 3; j++) {
