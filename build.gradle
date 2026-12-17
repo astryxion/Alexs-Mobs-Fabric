@@ -48,19 +48,6 @@ dependencies {
 	compileOnly "maven.modrinth:iris:${project.iris_version}"
 }
 
-tasks.register('copyCitadelJarToLibs', Copy) {
-	dependsOn ':citadel:jar'
-	from(project(':citadel').tasks.named('jar'))
-	into layout.projectDirectory.dir('libs')
-	doFirst {
-		delete fileTree(dir: 'libs', include: 'citadel*.jar')
-	}
-}
-
-tasks.named('build') {
-	dependsOn 'copyCitadelJarToLibs'
-}
-
 tasks.register('copyProductionJars', Copy) {
 	dependsOn 'build', ':citadel:build'
 	from(layout.buildDirectory.dir('libs')) {
