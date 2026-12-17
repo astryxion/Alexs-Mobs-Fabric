@@ -9,7 +9,6 @@ import com.github.alexthe666.alexsmobs.client.render.RenderLeafcutterAnt;
 import com.github.alexthe666.alexsmobs.entity.EntityLeafcutterAnt;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -17,6 +16,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 
 public class LayerLeafcutterAntLeaf extends RenderLayer<LivingEntityRenderState, CitadelEntityModelBridge<EntityLeafcutterAnt>> {
 
@@ -37,7 +37,7 @@ public class LayerLeafcutterAntLeaf extends RenderLayer<LivingEntityRenderState,
         if (!entitylivingbaseIn.hasLeaf() || entitylivingbaseIn.isQueen()) {
             return;
         }
-        if (!(this.getParentModel().citadel() instanceof ModelLeafcutterAnt modelLeaf)) {
+        if (!(this.getParentModel().citadel() instanceof ModelLeafcutterAnt)) {
             return;
         }
         final int leafType = entitylivingbaseIn.getId() % 3;
@@ -50,12 +50,6 @@ public class LayerLeafcutterAntLeaf extends RenderLayer<LivingEntityRenderState,
         if (entitylivingbaseIn.getHarvestedPos() != null && entitylivingbaseIn.getHarvestedState() != null) {
             leafColor = OctopusColorRegistry.getBlockColor(entitylivingbaseIn.getHarvestedState());
         }
-        matrixStackIn.pushPose();
-        ((OrderedSubmitNodeCollector) bufferIn).submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(res), (pose, ivertexbuilder) -> {
-            PoseStack modelStack = new PoseStack();
-            modelStack.last().set(pose);
-            modelLeaf.renderToBuffer(modelStack, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(renderState, 0.0F), -1);
-        });
-        matrixStackIn.popPose();
+        this.getParentModel().submitAnimatedCitadel(matrixStackIn, bufferIn, AMRenderTypes.entityCutoutNoCull(res), renderState, packedLightIn, LivingEntityRenderer.getOverlayCoords(renderState, 0.0F), ARGB.opaque(leafColor), new PoseStack());
     }
 }

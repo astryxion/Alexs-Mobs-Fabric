@@ -33,14 +33,14 @@ public class RenderCentipedeHead extends MobRenderer<EntityCentipedeHead, Living
     }
 
     @Override
-    protected void setupRotations(LivingEntityRenderState state, PoseStack stack, float ageInTicks, float rotationYaw) {
+    protected void setupRotations(LivingEntityRenderState state, PoseStack stack, float bodyRot, float entityScale) {
         EntityCentipedeHead entity = AlexsMobsClientKeys.getLiving(state) instanceof EntityCentipedeHead h ? h : null;
         if (entity == null) {
-            super.setupRotations(state, stack, ageInTicks, rotationYaw);
+            super.setupRotations(state, stack, bodyRot, entityScale);
             return;
         }
-        float yawIn = rotationYaw;
-        float partialTickTime = ageInTicks - (float) entity.tickCount;
+        float yawIn = bodyRot;
+        float partialTickTime = state.ageInTicks - (float) entity.tickCount;
         if (this.isShaking(state)) {
             yawIn += (float) (Math.cos((double) entity.tickCount * 3.25D) * Math.PI * (double) 0.4F);
         }

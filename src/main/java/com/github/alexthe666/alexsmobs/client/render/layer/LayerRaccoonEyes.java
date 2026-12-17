@@ -43,7 +43,7 @@ public class LayerRaccoonEyes extends RenderLayer<LivingEntityRenderState, Citad
             this.getParentModel().setupAnim(state);
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
             collector.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(TEXTURE), (pose, ivertexbuilder) ->
-                this.getParentModel().renderCitadelToBuffer(DeferredPoseStacks.fromCaptured(pose), ivertexbuilder, packedLightIn, overlay, -1)
+                this.getParentModel().renderCitadelToBuffer(state, DeferredPoseStacks.fromCaptured(pose), ivertexbuilder, packedLightIn, overlay, -1)
             );
         }
     }

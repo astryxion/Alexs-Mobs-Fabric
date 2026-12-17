@@ -54,7 +54,7 @@ RenderWarpedMosco extends MobRenderer<EntityWarpedMosco, LivingEntityRenderState
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
-                this.getParentModel().renderCitadelToBuffer(stackPose, ivertexbuilder, 240, overlay, packedColor);
+                this.getParentModel().renderCitadelToBuffer(state, stackPose, ivertexbuilder, 240, overlay, packedColor);
                 stackPose.popPose();
             });
         }

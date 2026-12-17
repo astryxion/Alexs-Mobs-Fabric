@@ -1,11 +1,12 @@
 package com.github.alexthe666.alexsmobs.misc;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
-import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.JsonOps;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -19,30 +20,29 @@ import java.util.List;
 import java.util.Map;
 
 public class CapsidRecipeManager extends SimpleJsonResourceReloadListener<JsonElement> {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(CapsidRecipe.class, new CapsidRecipe.Deserializer()).create();
-
     private final List<CapsidRecipe> capsidRecipes = Lists.newArrayList();
+    private HolderLookup.Provider registries;
 
     public CapsidRecipeManager() {
         super(ExtraCodecs.JSON, FileToIdConverter.json("capsid_recipes"));
     }
 
     @Override
+    public void prepareSharedState(SharedState state) {
+        registries = state.get(ResourceLoader.REGISTRY_LOOKUP_KEY);
+    }
+
+    @Override
     protected void apply(Map<Identifier, JsonElement> jsonMap, ResourceManager resourceManager, ProfilerFiller profile) {
         this.capsidRecipes.clear();
-        ImmutableMap.Builder<Identifier, CapsidRecipe> builder = ImmutableMap.builder();
         AlexsMobs.LOGGER.log(Level.ALL, "Loading in capsid_recipes jsons...");
+        DynamicOps<JsonElement> ops = registries.createSerializationContext(JsonOps.INSTANCE);
         jsonMap.forEach((id, jsonElement) -> {
             try {
-                CapsidRecipe capsidRecipe = GSON.fromJson(jsonElement, CapsidRecipe.class);
-                builder.put(id, capsidRecipe);
+                capsidRecipes.add(CapsidRecipe.fromJson(jsonElement.getAsJsonObject(), ops));
             } catch (Exception exception) {
                 AlexsMobs.LOGGER.error("Couldn't parse capsid recipe {}", id, exception);
             }
-        });
-        ImmutableMap<Identifier, CapsidRecipe> immutablemap = builder.build();
-        immutablemap.forEach((id, capsidRecipe) -> {
-            capsidRecipes.add(capsidRecipe);
         });
     }
 

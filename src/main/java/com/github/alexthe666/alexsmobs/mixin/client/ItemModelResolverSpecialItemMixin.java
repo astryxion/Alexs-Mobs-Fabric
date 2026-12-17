@@ -30,7 +30,7 @@ public abstract class ItemModelResolverSpecialItemMixin {
             Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "stink_ray"),
             Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "transmutation_table"));
 
-    @Inject(method = "updateForTopItem", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "appendItemLayers", at = @At("HEAD"), cancellable = true)
     private void alexsmobs$routeSpecialItemModels(ItemStackRenderState state, ItemStack stack, ItemDisplayContext displayContext, Level level, ItemOwner owner, int seed, CallbackInfo ci) {
         Identifier itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (!ALEXSMOBS_SPECIAL_ITEM_IDS.contains(itemId)) {

@@ -29,10 +29,9 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type_specific": {
-                "type": "player",
+              "type_specific/player": {
                 "looking_at": {
-                  "type": "alexsmobs:laviathan"
+                  "entity_type": "alexsmobs:laviathan"
                 }
               }
             }

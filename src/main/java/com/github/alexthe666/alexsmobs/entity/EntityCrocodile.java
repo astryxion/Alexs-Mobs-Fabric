@@ -457,7 +457,8 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         return worldIn.isUnobstructed(this);
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION && this.getPassengers().isEmpty() && this.getStunTicks() == 0) {
             this.setAnimation(ANIMATION_LUNGE);
         }

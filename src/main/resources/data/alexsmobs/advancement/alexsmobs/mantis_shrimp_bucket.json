@@ -19,7 +19,7 @@
           "id": "minecraft:water_bucket"
         },
         "entity": {
-          "type": "alexsmobs:mantis_shrimp"
+          "entity_type": "alexsmobs:mantis_shrimp"
         },
         "player": {
           "flags":{

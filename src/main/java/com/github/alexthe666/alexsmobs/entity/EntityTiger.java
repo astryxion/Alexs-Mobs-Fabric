@@ -316,7 +316,8 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         this.setRemainingPersistentAngerTime(ANGRY_TIMER.sample(this.random));
     }
 
-    protected void customServerAiStep() {
+    @Override
+    protected void customServerAiStep(net.minecraft.server.level.ServerLevel level) {
         if (!this.level().isClientSide()) {
             this.updatePersistentAnger((ServerLevel) this.level(), false);
         }
@@ -374,13 +375,13 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         if (!this.level().isClientSide()) {
             if (isRunning() && !hasSpedUp) {
                 hasSpedUp = true;
-                // setMaxUpStep removed in 1.21
+                this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
                 this.setSprinting(true);
                 this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.4F);
             }
             if (!isRunning() && hasSpedUp) {
                 hasSpedUp = false;
-                // setMaxUpStep removed in 1.21
+                this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.6);
                 this.setSprinting(false);
                 this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.25F);
             }
@@ -470,7 +471,8 @@ public class EntityTiger extends Animal implements ICustomCollisions, IAnimatedE
         return prev;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

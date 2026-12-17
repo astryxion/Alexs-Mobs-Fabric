@@ -167,7 +167,7 @@ public class RenderSugarGlider extends MobRenderer<EntitySugarGlider, CitadelLiv
             int finalOverlay = overlay;
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
-                    this.sugarModel.renderToBuffer(s, consumer, state.lightCoords, finalOverlay, finalTint))
+                    { this.model.setupAnim(state); this.sugarModel.renderToBuffer(s, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {

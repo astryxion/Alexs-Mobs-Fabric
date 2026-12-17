@@ -63,7 +63,7 @@ public class EntityGuster extends Monster {
 
     protected EntityGuster(EntityType type, Level worldIn) {
         super(type, worldIn);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
         this.setPathfindingMalus(PathType.WATER, -1.0F);
     }
 
@@ -121,7 +121,8 @@ public class EntityGuster extends Monster {
         return new GroundPathNavigatorWide(this, worldIn);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

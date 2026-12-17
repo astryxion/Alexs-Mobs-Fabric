@@ -36,13 +36,13 @@ public class ButtonTransmute extends AbstractButton {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        int color = 8453920;
+        int color = 0xFF80FF20;
         int cost = AMConfig.transmutingExperienceCost;
         if (!canBeTransmuted(cost)) {
-            color = 16736352;
+            color = 0xFFFF6060;
         } else if (this.active && this.isHovered()) {
             guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUITransmutationTable.TEXTURE, this.getX(), this.getY(), 0, 201, 117, 19, 256, 256);
-            color = 0XC7FFD0;
+            color = 0xFFC7FFD0;
         }
         guiGraphics.pose().pushMatrix();
         guiGraphics.text(Minecraft.getInstance().font, Component.translatable("alexsmobs.container.transmutation_table.cost").append(" " + cost), this.getX() + 21, this.getY() + (this.getHeight() - 8) / 2, color, false);

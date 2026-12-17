@@ -1,8 +1,6 @@
 {
   "ingredients": [
-    {
-      "tag": "minecraft:music_discs"
-    }
+    "#c:music_discs"
   ],
   "result": {
     "item": "alexsmobs:music_disc_daze",

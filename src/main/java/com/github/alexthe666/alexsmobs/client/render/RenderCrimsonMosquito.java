@@ -46,14 +46,14 @@ public class RenderCrimsonMosquito extends MobRenderer<EntityCrimsonMosquito, Li
     }
 
     @Override
-    protected void setupRotations(LivingEntityRenderState state, PoseStack matrixStackIn, float ageInTicks, float rotationYaw) {
+    protected void setupRotations(LivingEntityRenderState state, PoseStack matrixStackIn, float bodyRot, float entityScale) {
         EntityCrimsonMosquito entityLiving = AlexsMobsClientKeys.getLiving(state) instanceof EntityCrimsonMosquito m ? m : null;
         if (entityLiving != null && this.isShaking(state)) {
-            rotationYaw += (float) (Math.cos((double) entityLiving.tickCount * 7F) * Math.PI * (double) 0.9F);
+            bodyRot += (float) (Math.cos((double) entityLiving.tickCount * 7F) * Math.PI * (double) 0.9F);
             float vibrate = 0.05F * entityLiving.getMosquitoScale();
             matrixStackIn.translate((entityLiving.getRandom().nextFloat() - 0.5F) * vibrate, (entityLiving.getRandom().nextFloat() - 0.5F) * vibrate, (entityLiving.getRandom().nextFloat() - 0.5F) * vibrate);
         }
-        super.setupRotations(state, matrixStackIn, ageInTicks, rotationYaw);
+        super.setupRotations(state, matrixStackIn, bodyRot, entityScale);
     }
 
     @Override

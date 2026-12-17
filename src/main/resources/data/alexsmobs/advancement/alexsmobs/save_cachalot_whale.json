@@ -2,7 +2,9 @@
   "display": {
     "icon": {
       "id": "alexsmobs:tab_icon",
-      "nbt": "{DisplayEntityType:\"alexsmobs:cachalot_whale\", DisplayMobFlags:99}"
+      "components": {
+        "alexsmobs:tab_icon_display": {"display_entity_type": "alexsmobs:cachalot_whale", "display_mob_flags": 99}
+      }
     },
     "title": {
       "translate": "advancements.alexsmobs.save_cachalot_whale.title"

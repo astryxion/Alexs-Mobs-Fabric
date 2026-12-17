@@ -254,7 +254,7 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, CitadelLivingR
             int finalOverlay = overlay;
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.laviathanModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.model.setupAnim(state); this.laviathanModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {
@@ -304,12 +304,17 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, CitadelLivingR
             PoseStack citadelPoseStack = new PoseStack();
             if (!laviathan.isObsidian()) {
                 collector.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(TEXTURE_GLOW), (pose, ivertexbuilder) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> RenderLaviathan.this.laviathanModel.renderToBuffer(scratch, ivertexbuilder, packedLightIn, overlay, -1))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderLaviathan.this.laviathanModel.renderToBuffer(scratch, ivertexbuilder, packedLightIn, overlay, -1); })
+                );
+            }
+            if (laviathan.hasBodyGear()) {
+                collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_GEAR), (pose, ivertexbuilder) ->
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderLaviathan.this.laviathanModel.renderToBuffer(scratch, ivertexbuilder, packedLightIn, overlay, -1); })
                 );
             }
             if (laviathan.hasHeadGear()) {
                 collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_HELMET), (pose, ivertexbuilder) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> RenderLaviathan.this.laviathanModel.renderToBuffer(scratch, ivertexbuilder, packedLightIn, overlay, -1))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderLaviathan.this.laviathanModel.renderToBuffer(scratch, ivertexbuilder, packedLightIn, overlay, -1); })
                 );
             }
         }

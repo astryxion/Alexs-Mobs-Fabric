@@ -69,14 +69,16 @@ public class EntityGiantSquidPart extends Entity implements IHurtableMultipart {
     protected void collideWithNearbyEntities() {
     }
 
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 location) {
         if (this.level().isClientSide() && this.getParent() != null) {
             AlexsMobs.sendMSGToServer(new MessageInteractMultipart(this.getParent().getId(), hand == InteractionHand.OFF_HAND));
         }
         return this.getParent() == null ? InteractionResult.PASS : this.getParent().mobInteract(player, hand);
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return !collisionOnly;
     }
 

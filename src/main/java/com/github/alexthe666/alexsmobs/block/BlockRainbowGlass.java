@@ -72,7 +72,8 @@ public class BlockRainbowGlass extends TransparentBlock {
         return defaultBlockState().setValue(NORTH, northState.is(this)).setValue(NORTH, northState.is(this)).setValue(EAST, eastState.is(this)).setValue(SOUTH, southState.is(this)).setValue(WEST, westState.is(this)).setValue(UP, upState.is(this)).setValue(DOWN, downState.is(this));
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state2, LevelAccessor levelreader, BlockPos blockpos, BlockPos pos2) {
+    @Override
+    public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader levelreader, net.minecraft.world.level.ScheduledTickAccess scheduledTickAccess, BlockPos blockpos, Direction direction, BlockPos pos2, BlockState state2, net.minecraft.util.RandomSource random) {
         BlockPos n = blockpos.north();
         BlockPos e = blockpos.east();
         BlockPos s = blockpos.south();

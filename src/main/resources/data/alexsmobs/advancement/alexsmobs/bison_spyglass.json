@@ -2,7 +2,10 @@
   "parent": "alexsmobs:alexsmobs/root",
   "display": {
     "icon": {
-      "id": "alexsmobs:tab_icon"
+      "id": "alexsmobs:tab_icon",
+      "components": {
+        "alexsmobs:tab_icon_display": {"display_entity_type": "alexsmobs:bison"}
+      }
     },
     "title": {
       "translate": "advancements.alexsmobs.bison_spyglass.title"
@@ -28,10 +31,9 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type_specific": {
-                "type": "player",
+              "type_specific/player": {
                 "looking_at": {
-                  "type": "alexsmobs:bison"
+                  "entity_type": "alexsmobs:bison"
                 }
               }
             }

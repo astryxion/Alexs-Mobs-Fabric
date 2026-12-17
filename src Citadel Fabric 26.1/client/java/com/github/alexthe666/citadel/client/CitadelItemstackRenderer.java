@@ -9,6 +9,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -20,11 +21,13 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -153,14 +156,15 @@ public final class CitadelItemstackRenderer implements ItemModel {
         }
 
         private void submitEffect(ItemStack stack, PoseStack poseStack, SubmitNodeCollector collector, int packedLight) {
-            if (mobEffectList == null) {
-                mobEffectList = BuiltInRegistries.MOB_EFFECT.listElements().toList();
-            }
-            int size = mobEffectList.size();
-            int time = (int) (Util.getMillis() / 500);
-            Holder<MobEffect> effect = mobEffectList.get(time % size);
-            if (effect == null && !mobEffectList.isEmpty()) {
-                effect = mobEffectList.getFirst();
+            Holder<MobEffect> effect = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString("DisplayEffect")
+                    .flatMap(id -> BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(id)))
+                    .<Holder<MobEffect>>map(h -> h)
+                    .orElse(null);
+            if (effect == null) {
+                if (mobEffectList == null) {
+                    mobEffectList = BuiltInRegistries.MOB_EFFECT.listElements().toList();
+                }
+                effect = mobEffectList.get((int) (Util.getMillis() / 500) % mobEffectList.size());
             }
             TextureAtlasSprite sprite = mobEffectSprite(effect);
             if (sprite == null) {
@@ -198,7 +202,7 @@ public final class CitadelItemstackRenderer implements ItemModel {
                 return null;
             }
             Identifier tex = Identifier.fromNamespaceAndPath(key.getNamespace(), "mob_effect/" + key.getPath());
-            return trySprite(TextureAtlas.LOCATION_ITEMS, tex);
+            return trySprite(Sheets.GUI_SHEET, tex);
         }
 
         private @Nullable TextureAtlasSprite trySprite(Identifier atlas, Identifier texture) {

@@ -75,7 +75,8 @@ public class BlockEndPirateSail extends Block {
         return axisState.setValue(SAIL, getSailTypeFor(axisState, downState, upState));
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state2, LevelAccessor levelreader, BlockPos blockpos, BlockPos pos2) {
+    @Override
+    public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader levelreader, net.minecraft.world.level.ScheduledTickAccess scheduledTickAccess, BlockPos blockpos, Direction direction, BlockPos pos2, BlockState state2, net.minecraft.util.RandomSource random) {
         BlockPos u = blockpos.above();
         BlockPos d = blockpos.below();
         BlockState upState = levelreader.getBlockState(u);

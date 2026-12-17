@@ -311,7 +311,10 @@ public class EntitySkreecher extends Monster {
     }
 
 
-    // getDimensions is now final in 1.21, removed override
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+        return isClinging() ? super.getDefaultDimensions(poseIn) : GROUND_SIZE.scale(this.getScale());
+    }
 
     public boolean isClinging() {
         return this.entityData.get(CLINGING);
@@ -379,7 +382,8 @@ public class EntitySkreecher extends Monster {
         }
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

@@ -233,29 +233,9 @@ public final class AMItemstackRenderer implements SpecialModelRenderer<AMItemsta
         return entity;
     }
 
-    /**
-     * Matches 1.21.1 {@code ItemProperties.register(..., "blocking")}: {@code getUseItem() == stack}.
-     * Also accepts {@link ItemStack#isSameItemSameComponents} when the render stack is not the same instance as the live hand stack.
-     */
     private static boolean isShieldOfTheDeepBlocking(ItemStack stack, @Nullable ItemOwner owner) {
-        if (!stack.is(AMItemRegistry.SHIELD_OF_THE_DEEP)) {
-            return false;
-        }
-        if (owner != null) {
-            LivingEntity living = owner.asLivingEntity();
-            if (living != null && living.isUsingItem()) {
-                ItemStack inUse = living.getUseItem();
-                if (inUse == stack || ItemStack.isSameItemSameComponents(inUse, stack)) {
-                    return true;
-                }
-            }
-        }
-        Player player = Minecraft.getInstance().player;
-        if (player == null || !player.isUsingItem()) {
-            return false;
-        }
-        ItemStack inUse = player.getUseItem();
-        return inUse == stack || ItemStack.isSameItemSameComponents(inUse, stack);
+        LivingEntity living = owner == null ? null : owner.asLivingEntity();
+        return living != null && living.isUsingItem() && (living.getUseItem() == stack || ItemStack.isSameItemSameComponents(living.getUseItem(), stack));
     }
 
     private static float getScaleFor(EntityType<?> type, List<Pair<EntityType<?>, Float>> mobIcons) {
@@ -382,9 +362,9 @@ public final class AMItemstackRenderer implements SpecialModelRenderer<AMItemsta
             } else if (transformType == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
                 matrixStackIn.translate(0.5F, 0.5F, 0.5F);
                 if (blocking) {
-                    SHIELD_OF_THE_DEEP_BLOCKING_THIRD_PERSON_LEFT_HAND.apply(false, matrixStackIn.last());
+                    SHIELD_OF_THE_DEEP_BLOCKING_THIRD_PERSON_LEFT_HAND.apply(true, matrixStackIn.last());
                 } else {
-                    SHIELD_OF_THE_DEEP_IDLE_THIRD_PERSON_LEFT_HAND.apply(false, matrixStackIn.last());
+                    SHIELD_OF_THE_DEEP_IDLE_THIRD_PERSON_LEFT_HAND.apply(true, matrixStackIn.last());
                 }
             } else if (transformType == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
                 matrixStackIn.translate(0.5F, 0.5F, 0.5F);
@@ -396,9 +376,9 @@ public final class AMItemstackRenderer implements SpecialModelRenderer<AMItemsta
             } else if (transformType == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) {
                 matrixStackIn.translate(0.5F, 0.5F, 0.5F);
                 if (blocking) {
-                    SHIELD_OF_THE_DEEP_BLOCKING_FIRST_PERSON_LEFT_HAND.apply(false, matrixStackIn.last());
+                    SHIELD_OF_THE_DEEP_BLOCKING_FIRST_PERSON_LEFT_HAND.apply(true, matrixStackIn.last());
                 } else {
-                    SHIELD_OF_THE_DEEP_FIRST_PERSON_LEFT_HAND.apply(false, matrixStackIn.last());
+                    SHIELD_OF_THE_DEEP_FIRST_PERSON_LEFT_HAND.apply(true, matrixStackIn.last());
                 }
             }
             matrixStackIn.translate(0.4F, -0.75F, 0.5F);

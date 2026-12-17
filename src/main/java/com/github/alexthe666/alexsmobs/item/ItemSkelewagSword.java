@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 public class ItemSkelewagSword extends Item {
 
     public ItemSkelewagSword(Item.Properties props) {
-        super(props.sword(ToolMaterial.IRON, 3.0F, -2.4F));
+        super(props.sword(ToolMaterial.IRON, 1.5F, 0.0F).durability(430).repairable(Items.BONE));
     }
 
     public float getDamage() {
@@ -41,9 +41,5 @@ public class ItemSkelewagSword extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
-    }
-
-    public boolean isValidRepairItem(ItemStack stack, ItemStack repairStack) {
-        return repairStack.is(Items.BONE);
     }
 }
