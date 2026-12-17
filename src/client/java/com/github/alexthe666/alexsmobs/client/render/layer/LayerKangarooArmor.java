@@ -62,7 +62,7 @@ public class LayerKangarooArmor extends RenderLayer<EntityKangaroo, ModelKangaro
                 ItemStack itemstack = roo.getItemBySlot(EquipmentSlot.HEAD);
                 if (itemstack.getItem() instanceof ArmorItem) {
                     ArmorItem armoritem = (ArmorItem) itemstack.getItem();
-                    if (LivingEntity.getEquipmentSlotForItem(itemstack) == EquipmentSlot.HEAD) {
+                    if (canEquipInSlot(itemstack, EquipmentSlot.HEAD, roo)) {
                         HumanoidModel a = defaultBipedModel;
                         a = getArmorModelHook(roo, itemstack, EquipmentSlot.HEAD, a);
                         final boolean notAVanillaModel = a != defaultBipedModel;
@@ -243,5 +243,15 @@ public class LayerKangarooArmor extends RenderLayer<EntityKangaroo, ModelKangaro
     protected HumanoidModel<?> getArmorModelHook(LivingEntity entity, ItemStack itemStack, EquipmentSlot slot, HumanoidModel model) {
          // Fabric: no ForgeHooksClient; use model as-is (1:1 when no other mod overrides)
          return model;
+    }
+
+    /** Fabric 1.20.1: ItemStack.canEquip is Forge-only; use reflection if present, else treat as equippable when in slot (1:1). */
+    private static boolean canEquipInSlot(ItemStack stack, EquipmentSlot slot, LivingEntity entity) {
+        try {
+            java.lang.reflect.Method m = ItemStack.class.getMethod("canEquip", EquipmentSlot.class, LivingEntity.class);
+            return (Boolean) m.invoke(stack, slot, entity);
+        } catch (Exception e) {
+            return stack.getItem() instanceof ArmorItem ai && ai.getEquipmentSlot() == slot;
+        }
     }
 }

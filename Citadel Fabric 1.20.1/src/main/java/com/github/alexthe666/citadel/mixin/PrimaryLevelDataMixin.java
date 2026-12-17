@@ -1,5 +1,6 @@
 package com.github.alexthe666.citadel.mixin;
 
+import com.github.alexthe666.citadel.Citadel;
 import com.github.alexthe666.citadel.CitadelConstants;
 import com.github.alexthe666.citadel.server.generation.NoiseGeneratorSettingsAccessor;
 import net.minecraft.core.Registry;
@@ -39,9 +40,15 @@ public class PrimaryLevelDataMixin {
         if (registry.containsKey(LevelStem.OVERWORLD)) {
             LevelStem levelstem = registry.get(LevelStem.OVERWORLD);
             if (levelstem.generator() instanceof NoiseBasedChunkGenerator noiseBasedChunkGenerator) {
-                net.minecraft.core.Holder<?> holder = noiseBasedChunkGenerator.generatorSettings();
-                if (holder.isBound() && holder.value() instanceof NoiseGeneratorSettingsAccessor accessor) {
-                    accessor.onSaveData(saving);
+                try {
+                    java.lang.reflect.Field settingsField = NoiseBasedChunkGenerator.class.getDeclaredField("settings");
+                    settingsField.setAccessible(true);
+                    Object settingsHolder = settingsField.get(noiseBasedChunkGenerator);
+                    if (settingsHolder instanceof net.minecraft.core.Holder<?> holder && holder.isBound() && holder.value() instanceof NoiseGeneratorSettingsAccessor accessor) {
+                        accessor.onSaveData(saving);
+                    }
+                } catch (Exception e) {
+                    Citadel.LOGGER.debug("Could not access NoiseBasedChunkGenerator.settings for surface rule save", e);
                 }
             }
         }

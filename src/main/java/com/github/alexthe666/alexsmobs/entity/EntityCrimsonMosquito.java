@@ -568,8 +568,7 @@ public class EntityCrimsonMosquito extends Monster {
 
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 
@@ -871,8 +870,4 @@ public class EntityCrimsonMosquito extends Monster {
         return mobtype != null && !AMConfig.warpedMoscoMobTriggers.isEmpty() && AMConfig.warpedMoscoMobTriggers.contains(mobtype.toString());
     }
 
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.ARTHROPOD;
-    }
 }

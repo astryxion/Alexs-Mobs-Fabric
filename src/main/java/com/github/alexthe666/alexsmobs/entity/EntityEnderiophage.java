@@ -192,8 +192,7 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
         this.entityData.define(MISSING_EYE, false);
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 
@@ -362,10 +361,10 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
                             ((NeutralMob) angryEnderman).stopBeingAngry();
                         }
                         try {
-                            GoalSelector gs = ((Mob) angryEnderman).goalSelector;
-                            GoalSelector ts = ((Mob) angryEnderman).targetSelector;
-                            gs.getAvailableGoals().forEach(w -> { if (w.isRunning()) w.getGoal().stop(); });
-                            ts.getAvailableGoals().forEach(w -> { if (w.isRunning()) w.getGoal().stop(); });
+                            GoalSelector gs = getMobGoalSelector((Mob) angryEnderman);
+                            GoalSelector ts = getMobTargetSelector((Mob) angryEnderman);
+                            if (gs != null) gs.getAvailableGoals().forEach(w -> { if (w.isRunning()) w.getGoal().stop(); });
+                            if (ts != null) ts.getAvailableGoals().forEach(w -> { if (w.isRunning()) w.getGoal().stop(); });
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
@@ -776,6 +775,26 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
                     }
                 }
             }
+        }
+    }
+
+    /** Fabric 1.20.1: Mob.goalSelector/targetSelector are protected; use reflection for 1:1 behavior. */
+    private static GoalSelector getMobGoalSelector(Mob mob) {
+        try {
+            java.lang.reflect.Field f = Mob.class.getDeclaredField("goalSelector");
+            f.setAccessible(true);
+            return (GoalSelector) f.get(mob);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+    private static GoalSelector getMobTargetSelector(Mob mob) {
+        try {
+            java.lang.reflect.Field f = Mob.class.getDeclaredField("targetSelector");
+            f.setAccessible(true);
+            return (GoalSelector) f.get(mob);
+        } catch (Exception e) {
+            return null;
         }
     }
 

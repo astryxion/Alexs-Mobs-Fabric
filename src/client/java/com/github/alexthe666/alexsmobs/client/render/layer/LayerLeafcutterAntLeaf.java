@@ -7,12 +7,14 @@ import com.github.alexthe666.alexsmobs.entity.EntityLeafcutterAnt;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.FoliageColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public class LayerLeafcutterAntLeaf extends RenderLayer<EntityLeafcutterAnt, AdvancedEntityModel<EntityLeafcutterAnt>> {
 
@@ -33,7 +35,7 @@ public class LayerLeafcutterAntLeaf extends RenderLayer<EntityLeafcutterAnt, Adv
                 default -> TEXTURE_0;
             };
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(res));
-            int leafColor = FoliageColor.getDefaultColor();
+            int leafColor = getItemColor(new ItemStack(Items.JUNGLE_LEAVES), 0);
             if(entitylivingbaseIn.getHarvestedPos() != null && entitylivingbaseIn.getHarvestedState() != null){
                 leafColor = OctopusColorRegistry.getBlockColor(entitylivingbaseIn.getHarvestedState());
             }
@@ -44,5 +46,15 @@ public class LayerLeafcutterAntLeaf extends RenderLayer<EntityLeafcutterAnt, Adv
 
 
         }
+    }
+
+    /** Fabric 1.20.1: get item tint via reflection (itemColors field on Minecraft). */
+    private static int getItemColor(ItemStack stack, int tint) {
+        try {
+            java.lang.reflect.Field f = Minecraft.class.getDeclaredField("itemColors");
+            f.setAccessible(true);
+            Object itemColors = f.get(Minecraft.getInstance());
+            return (Integer) itemColors.getClass().getMethod("getColor", ItemStack.class, int.class).invoke(itemColors, stack, tint);
+        } catch (Exception e) { return -1; }
     }
 }

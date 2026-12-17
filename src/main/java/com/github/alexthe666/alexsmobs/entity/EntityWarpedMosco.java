@@ -131,8 +131,7 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
         this.entityData.define(HAND_SIDE, true);
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 
@@ -635,10 +634,5 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
             return true;
         }
         return this.getHealth() < this.getHealth() * 0.5F && this.distanceTo(target) > 10;
-    }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.ARTHROPOD;
     }
 }

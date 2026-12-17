@@ -27,18 +27,27 @@ public class VillageHouseManager {
         Citadel.LOGGER.debug("registered addition to pool: " + pool);
     }
 
+    @SuppressWarnings("unchecked")
     public static StructureTemplatePool addToPool(StructureTemplatePool pool, StructurePoolElement element, int weight) {
         if (weight > 0 && pool != null) {
-            ObjectArrayList<StructurePoolElement> templates = new ObjectArrayList<>(pool.templates);
-            if (!templates.contains(element)) {
-                for (int i = 0; i < weight; i++) {
-                    templates.add(element);
+            try {
+                java.lang.reflect.Field templatesField = StructureTemplatePool.class.getDeclaredField("templates");
+                templatesField.setAccessible(true);
+                java.lang.reflect.Field rawTemplatesField = StructureTemplatePool.class.getDeclaredField("rawTemplates");
+                rawTemplatesField.setAccessible(true);
+                ObjectArrayList<StructurePoolElement> templates = new ObjectArrayList<>((List<StructurePoolElement>) templatesField.get(pool));
+                if (!templates.contains(element)) {
+                    for (int i = 0; i < weight; i++) {
+                        templates.add(element);
+                    }
+                    List<Pair<StructurePoolElement, Integer>> rawTemplates = new ArrayList<>((List<Pair<StructurePoolElement, Integer>>) rawTemplatesField.get(pool));
+                    rawTemplates.add(new Pair<>(element, weight));
+                    templatesField.set(pool, templates);
+                    rawTemplatesField.set(pool, rawTemplates);
+                    Citadel.LOGGER.info("Added to village structure pool");
                 }
-                List<Pair<StructurePoolElement, Integer>> rawTemplates = new ArrayList<>(pool.rawTemplates);
-                rawTemplates.add(new Pair<>(element, weight));
-                pool.templates = templates;
-                pool.rawTemplates = rawTemplates;
-                Citadel.LOGGER.info("Added to village structure pool");
+            } catch (Exception e) {
+                Citadel.LOGGER.warn("Could not add to structure pool via reflection", e);
             }
         }
         return pool;

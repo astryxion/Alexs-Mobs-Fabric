@@ -148,13 +148,27 @@ public class ClientProxy extends ServerProxy {
                     if (screen instanceof BackupConfirmScreen confirmBackupScreen) {
                         MutableComponent title = Component.translatable("selectWorld.backupQuestion.experimental");
                         if (confirmBackupScreen.getTitle().equals(title)) {
-                            confirmBackupScreen.listener.proceed(false, true);
+                            try {
+                                java.lang.reflect.Field listenerField = BackupConfirmScreen.class.getDeclaredField("listener");
+                                listenerField.setAccessible(true);
+                                Object listener = listenerField.get(confirmBackupScreen);
+                                listener.getClass().getMethod("proceed", boolean.class, boolean.class).invoke(listener, false, true);
+                            } catch (Exception e) {
+                                Citadel.LOGGER.warn("Citadel: could not invoke BackupConfirmScreen.onProceed.proceed", e);
+                            }
                         }
                     }
                     if (screen instanceof ConfirmScreen confirmScreen) {
                         MutableComponent title = Component.translatable("selectWorld.backupQuestion.experimental");
                         if (confirmScreen.getTitle().equals(title)) {
-                            confirmScreen.callback.accept(true);
+                            try {
+                                java.lang.reflect.Field callbackField = ConfirmScreen.class.getDeclaredField("callback");
+                                callbackField.setAccessible(true);
+                                Object callback = callbackField.get(confirmScreen);
+                                callback.getClass().getMethod("accept", boolean.class).invoke(callback, true);
+                            } catch (Exception e) {
+                                Citadel.LOGGER.warn("Citadel: could not invoke ConfirmScreen.callback.accept", e);
+                            }
                         }
                     }
                 } catch (Exception e) {

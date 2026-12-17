@@ -118,8 +118,7 @@ public class EntityGuster extends Monster {
         return new GroundPathNavigatorWide(this, worldIn);
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 

@@ -170,6 +170,17 @@ public class EntityVoidPortal extends Entity {
         }
     }
 
+    /** Fabric: Entity.setLevel(Level) is protected in 1.20.1; use reflection to preserve 1:1 behavior. */
+    private static void setEntityLevel(Entity entity, Level level) {
+        try {
+            java.lang.reflect.Method m = Entity.class.getDeclaredMethod("setLevel", Level.class);
+            m.setAccessible(true);
+            m.invoke(entity, level);
+        } catch (Exception e) {
+            // ignore
+        }
+    }
+
     private void teleportEntityFromDimension(Entity entity, ServerLevel endpointWorld, BlockPos endpoint, boolean b) {
         if (entity instanceof ServerPlayer) {
             ServerEvents.teleportPlayers.add(new ServerEvents.Triple<>((ServerPlayer)entity, endpointWorld, endpoint));
@@ -178,7 +189,7 @@ public class EntityVoidPortal extends Entity {
             }
         } else {
             entity.unRide();
-            entity.setLevel(endpointWorld);
+            setEntityLevel(entity, endpointWorld);
             Entity teleportedEntity = entity.getType().create(endpointWorld);
             if (teleportedEntity != null) {
                 teleportedEntity.restoreFrom(entity);

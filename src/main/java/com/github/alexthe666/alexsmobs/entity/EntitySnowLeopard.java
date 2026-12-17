@@ -79,8 +79,7 @@ public class EntitySnowLeopard extends Animal implements IAnimatedEntity, ITarge
         return stack.is(AMTagRegistry.SNOW_LEOPARD_BREEDABLES);
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 

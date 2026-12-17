@@ -304,9 +304,4 @@ public class EntityCentipedeHead extends Monster {
         final float d1 = this.ringBuffer[j] - d0;
         return Mth.wrapDegrees(d0 + d1 * partialTicks);
     }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.ARTHROPOD;
-    }
 }

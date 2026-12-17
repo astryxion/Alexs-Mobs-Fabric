@@ -30,7 +30,7 @@ public class ItemTendonWhip extends SwordItem implements ILeftClick {
     private final Multimap<Attribute, AttributeModifier> tendonModifiers;
 
     public ItemTendonWhip(Item.Properties props) {
-        super(Tiers.IRON, 3, 0.0F, props.durability(450));
+        super(Tiers.IRON, 3, 0.0F, props);
         ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", 4.0D, AttributeModifier.Operation.ADDITION));
         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -3.0D, AttributeModifier.Operation.ADDITION));
@@ -109,6 +109,10 @@ public class ItemTendonWhip extends SwordItem implements ILeftClick {
 
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return !ItemStack.isSameItem(oldStack, newStack);
+    }
+
+    public int getMaxDamage(ItemStack stack) {
+        return 450;
     }
 
     public boolean isValidRepairItem(ItemStack pickaxe, ItemStack stack) {

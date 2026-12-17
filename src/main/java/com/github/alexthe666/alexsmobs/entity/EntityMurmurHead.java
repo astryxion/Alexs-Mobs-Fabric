@@ -103,8 +103,7 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 30.0D).add(Attributes.FOLLOW_RANGE, 48.0D).add(Attributes.ATTACK_DAMAGE, 3.0D).add(Attributes.MOVEMENT_SPEED, 0.2F);
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 
@@ -494,10 +493,5 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
                 biteCooldown--;
             }
         }
-    }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.UNDEAD;
     }
 }

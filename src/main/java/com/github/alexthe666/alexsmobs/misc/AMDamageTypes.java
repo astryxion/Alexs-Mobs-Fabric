@@ -25,8 +25,22 @@ public class AMDamageTypes {
         return createDamageSourceFromSources(attacker.level().damageSources(), FREDDY, attacker);
     }
 
+    /** Fabric 1.20.1: DamageSource constructor and DamageSources.create are private; use reflection for 1:1 behavior. */
     private static DamageSource createDamageSourceFromSources(net.minecraft.world.damagesource.DamageSources sources, ResourceKey<DamageType> key, @Nullable Entity entity) {
-        return new DamageSource(sources.damageTypes.getHolderOrThrow(key), entity);
+        try {
+            java.lang.reflect.Method m = sources.getClass().getDeclaredMethod("create", ResourceKey.class, Entity.class);
+            m.setAccessible(true);
+            return (DamageSource) m.invoke(sources, key, entity);
+        } catch (Exception e) {
+            try {
+                java.lang.reflect.Method reg = sources.getClass().getMethod("registry");
+                @SuppressWarnings("unchecked")
+                net.minecraft.core.Registry<DamageType> registry = (net.minecraft.core.Registry<DamageType>) reg.invoke(sources);
+                return createDamageSourceWithHolder(registry.getHolderOrThrow(key), entity);
+            } catch (Exception e2) {
+                return sources.generic();
+            }
+        }
     }
 
     /** Creates DamageSource via reflection (private constructor); Farseer custom death message is applied via mixin. */

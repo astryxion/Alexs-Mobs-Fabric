@@ -306,9 +306,4 @@ public class EntityCentipedeBody extends Mob implements IHurtableMultipart {
             this.hurtTime = parent.hurtTime;
         }
     }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.ARTHROPOD;
-    }
 }

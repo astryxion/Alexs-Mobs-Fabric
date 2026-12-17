@@ -734,9 +734,4 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
             return this.tameable.getRandom().nextInt(p_226327_2_ - p_226327_1_ + 1) + p_226327_1_;
         }
     }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.ARTHROPOD;
-    }
 }

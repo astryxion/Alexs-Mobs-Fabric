@@ -52,7 +52,7 @@ public class OctopusColorRegistry {
         int vMax = image.contents().height();
         for (float i = 0; i < uMax; i++)
             for (float j = 0; j < vMax; j++) {
-                int pixel = image.contents().originalImage.getPixelRGBA((int) i, (int) j);
+                int pixel = getPixelRGBA(image, 0, (int) i, (int) j);
                 int alpha = pixel >> 24 & 0xFF;
                 if (alpha == 0) {
                     continue;
@@ -64,6 +64,20 @@ public class OctopusColorRegistry {
             }
         //Average color
         return new Color((int) (red / count), (int) (green / count), (int) (blue / count));
+    }
+
+    /** Fabric 1.20.1: TextureAtlasSprite.getPixelRGBA not in API; use contents() or reflection. */
+    private static int getPixelRGBA(TextureAtlasSprite image, int frame, int x, int y) {
+        try {
+            Object contents = image.contents();
+            return (Integer) contents.getClass().getMethod("getPixelRGBA", int.class, int.class, int.class).invoke(contents, frame, x, y);
+        } catch (Exception e) {
+            try {
+                java.lang.reflect.Method m = TextureAtlasSprite.class.getDeclaredMethod("getPixelRGBA", int.class, int.class, int.class);
+                m.setAccessible(true);
+                return (Integer) m.invoke(image, frame, x, y);
+            } catch (Exception e2) { return 0; }
+        }
     }
 
     private static TextureAtlasSprite getTextureAtlas(BlockState state) {

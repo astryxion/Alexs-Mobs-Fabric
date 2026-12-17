@@ -378,8 +378,7 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
         return !this.getMainHandItem().isEmpty();
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 

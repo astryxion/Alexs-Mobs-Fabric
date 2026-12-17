@@ -32,7 +32,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -91,14 +90,6 @@ public abstract class GuiBasicBook extends Screen {
         super(title);
         this.bookStack = bookStack;
         this.currentPageJSON = getRootPage();
-    }
-
-    static Entity createPreviewEntity(EntityType<?> type) {
-        Entity entity = type.create(Minecraft.getInstance().level);
-        if (entity instanceof Mob mob) {
-            mob.setNoAi(true);
-        }
-        return entity;
     }
 
     public static void drawTabulaModelOnScreen(GuiGraphics guiGraphics, TabulaModel model, ResourceLocation tex, int posX, int posY, float scale, boolean follow, double xRot, double yRot, double zRot, float mouseX, float mouseY) {
@@ -438,7 +429,7 @@ public abstract class GuiBasicBook extends Screen {
                 Entity model = null;
                 EntityType type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(data.getEntity()));
                 if (type != null) {
-                    model = renderedEntites.computeIfAbsent(data.getEntity(), key -> createPreviewEntity(type));
+                    model = renderedEntites.computeIfAbsent(data.getEntity(), key -> type.create(Minecraft.getInstance().level));
                 }
                 if (model != null) {
                     float scale = (float) data.getScale();

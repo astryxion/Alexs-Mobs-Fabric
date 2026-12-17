@@ -4,6 +4,7 @@ import com.github.alexthe666.alexsmobs.entity.EntityVoidPortal;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -69,10 +70,8 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
             tex = getIdleTexture(entityIn.tickCount % 9, shattered);
         }
         // In 1.21, VertexMultiConsumer does not work with entity rendering — use a single render type
-        renderArc(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getFullBright(tex)));
-        if (shattered) {
-            renderArc(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.STATIC_PORTAL));
-        }
+        VertexConsumer ivertexbuilder = shattered ? bufferIn.getBuffer(RenderType.entityTranslucentEmissive(tex)) : bufferIn.getBuffer(AMRenderTypes.getFullBright(tex));
+        renderArc(matrixStackIn, ivertexbuilder);
     }
     private void renderArc(PoseStack matrixStackIn, VertexConsumer ivertexbuilder) {
         matrixStackIn.pushPose();

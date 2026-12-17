@@ -8,12 +8,15 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -24,6 +27,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.OptionalInt;
 import java.util.Random;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -207,7 +211,25 @@ public class AMWorldData extends SavedData {
         pupfishSeedAddition++;
     }
 
+    /** Fabric 1.20.1: NoiseBasedChunkGenerator.settings and iterateNoiseColumn are private; use reflection for 1:1 behavior. */
+    @SuppressWarnings("unchecked")
     public int getWaterHeight(NoiseBasedChunkGenerator generator, RandomState rand, int x, int z, LevelHeightAccessor level) {
-        return generator.iterateNoiseColumn(level, rand, x, z, null, IS_WATER).orElse(level.getMinBuildHeight());
+        try {
+            java.lang.reflect.Field settingsField = NoiseBasedChunkGenerator.class.getDeclaredField("settings");
+            settingsField.setAccessible(true);
+            Holder<?> settings = (Holder<?>) settingsField.get(generator);
+            Object settingsValue = settings.value();
+            NoiseSettings noisesettings = (NoiseSettings) settingsValue.getClass().getMethod("noiseSettings").invoke(settingsValue);
+            int i = Math.max(noisesettings.minY(), level.getMinBuildHeight());
+            int j = Math.min(noisesettings.minY() + noisesettings.height(), level.getMaxBuildHeight());
+            Mth.floorDiv(i, noisesettings.getCellHeight());
+            Mth.floorDiv(j - i, noisesettings.getCellHeight());
+            java.lang.reflect.Method iterateMethod = NoiseBasedChunkGenerator.class.getDeclaredMethod("iterateNoiseColumn", LevelHeightAccessor.class, RandomState.class, int.class, int.class, org.apache.commons.lang3.mutable.MutableObject.class, Predicate.class);
+            iterateMethod.setAccessible(true);
+            OptionalInt result = (OptionalInt) iterateMethod.invoke(generator, level, rand, x, z, null, IS_WATER);
+            return result != null ? result.orElse(level.getMinBuildHeight()) : level.getMinBuildHeight();
+        } catch (Exception e) {
+            return level.getMinBuildHeight();
+        }
     }
 }

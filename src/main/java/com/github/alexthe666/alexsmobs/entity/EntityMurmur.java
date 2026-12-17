@@ -204,9 +204,4 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
         }
         return false;
     }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.UNDEAD;
-    }
 }

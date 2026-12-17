@@ -6,16 +6,3 @@ mutable field net/minecraft/world/level/chunk/LevelChunkSection biomes Lnet/mine
 
 # Flying fish boots need LivingEntity.jumping
 accessible field net/minecraft/world/entity/LivingEntity jumping Z
-
-accessible field net/minecraft/client/renderer/entity/LivingEntityRenderer model Lnet/minecraft/client/model/EntityModel;
-accessible method net/minecraft/client/renderer/GameRenderer loadEffect (Lnet/minecraft/resources/ResourceLocation;)V
-accessible method net/minecraft/client/Camera move (DDD)V
-accessible field net/minecraft/client/renderer/LevelRenderer viewArea Lnet/minecraft/client/renderer/ViewArea;
-accessible field net/minecraft/client/renderer/texture/SpriteContents originalImage Lcom/mojang/blaze3d/platform/NativeImage;
-accessible field net/minecraft/client/renderer/MultiBufferSource$BufferSource fixedBuffers Ljava/util/Map;
-accessible field net/minecraft/world/entity/Mob goalSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
-accessible field net/minecraft/world/entity/Mob targetSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
-accessible method net/minecraft/world/entity/Entity setLevel (Lnet/minecraft/world/level/Level;)V
-accessible field net/minecraft/world/entity/Entity eyeHeight F
-accessible method net/minecraft/world/entity/boss/enderdragon/EnderDragon reallyHurt (Lnet/minecraft/world/damagesource/DamageSource;F)Z
-accessible method net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator iterateNoiseColumn (Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/world/level/levelgen/RandomState;IILorg/apache/commons/lang3/mutable/MutableObject;Ljava/util/function/Predicate;)Ljava/util/OptionalInt;

@@ -522,8 +522,4 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
         }
     }
 
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.WATER;
-    }
 }

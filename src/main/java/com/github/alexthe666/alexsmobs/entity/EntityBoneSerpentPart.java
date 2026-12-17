@@ -256,9 +256,4 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
     public boolean shouldContinuePersisting() {
         return level() != null || this.isRemoved();
     }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.UNDEAD;
-    }
 }

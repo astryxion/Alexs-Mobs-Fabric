@@ -122,7 +122,6 @@ public class AlexsMobs implements ModInitializer {
         AMRecipeRegistry.init();
         AMLootRegistry.init();
         AMPaintingRegistry.init();
-        AMBannerRegistry.init();
         AMCreativeTabRegistry.init();
         AMSpawnRegistry.register();
 

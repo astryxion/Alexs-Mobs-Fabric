@@ -165,8 +165,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         return false;
     }
 
-    @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
+    public boolean causeFallDamage(float distance, float damageMultiplier) {
         return false;
     }
 
@@ -771,10 +770,5 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             }
 
         }
-    }
-
-    @Override
-    public net.minecraft.world.entity.MobType getMobType() {
-        return net.minecraft.world.entity.MobType.ARTHROPOD;
     }
 }

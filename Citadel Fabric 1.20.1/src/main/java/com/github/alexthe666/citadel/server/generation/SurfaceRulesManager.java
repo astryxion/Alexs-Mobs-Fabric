@@ -66,11 +66,50 @@ public class SurfaceRulesManager {
         return mergeRules(rulesIn, SurfaceRules.sequence(OVERWORLD_REGISTRY.toArray(SurfaceRules.RuleSource[]::new)));
     }
 
+    /*
+        Needed for terrablender compatibility. Uses reflection to avoid referencing private BiomeConditionSource at compile time.
+     */
+    @SuppressWarnings("unchecked")
+    private static Object getBiomesFromBiomeConditionSource(Object biomeRule) {
+        try {
+            Class<?> cls = Class.forName("net.minecraft.world.level.levelgen.SurfaceRules$BiomeConditionSource");
+            java.lang.reflect.Field f = cls.getDeclaredField("biomes");
+            f.setAccessible(true);
+            return f.get(biomeRule);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public static Map<String, SurfaceRules.RuleSource> getOverworldRulesByBiomeForTerrablender(boolean vanilla) {
         Map<String, SurfaceRules.RuleSource> map = new HashMap<>();
         for (SurfaceRules.RuleSource ruleSource : OVERWORLD_REGISTRY) {
-            if (ruleSource instanceof SurfaceRules.TestRuleSource testRuleSource && testRuleSource.ifTrue() instanceof SurfaceRules.BiomeConditionSource biomeRule && !biomeRule.biomes.isEmpty()) {
-                String namespace = biomeRule.biomes.get(0).location().getNamespace();
+            if (ruleSource instanceof SurfaceRules.TestRuleSource testRuleSource && testRuleSource.ifTrue().getClass().getName().equals("net.minecraft.world.level.levelgen.SurfaceRules$BiomeConditionSource")) {
+                Object biomeRule = testRuleSource.ifTrue();
+                Object biomes = getBiomesFromBiomeConditionSource(biomeRule);
+                if (biomes == null) continue;
+                boolean empty = biomes instanceof java.util.Collection && ((java.util.Collection<?>) biomes).isEmpty();
+                if (biomes instanceof java.lang.Iterable) {
+                    if (!((java.lang.Iterable<?>) biomes).iterator().hasNext()) {
+                        empty = true;
+                    } else {
+                        empty = false;
+                    }
+                } else if (biomes instanceof java.util.Collection) {
+                    empty = ((java.util.Collection<?>) biomes).isEmpty();
+                }
+                if (empty) continue;
+                Object first = null;
+                if (biomes instanceof java.util.List) {
+                    first = ((java.util.List<?>) biomes).get(0);
+                } else if (biomes instanceof java.lang.Iterable) {
+                    first = java.util.stream.StreamSupport.stream(((java.lang.Iterable<?>) biomes).spliterator(), false).findFirst().orElse(null);
+                }
+                if (first == null) continue;
+                String namespace = "minecraft";
+                if (first instanceof net.minecraft.core.Holder<?> h && h.unwrapKey().isPresent()) {
+                    namespace = h.unwrapKey().get().location().getNamespace();
+                }
                 boolean vanillaBiome = namespace.equals("minecraft");
 
                 if (vanilla && vanillaBiome) {
