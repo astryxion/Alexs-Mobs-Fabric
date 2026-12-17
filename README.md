@@ -1,12 +1,12 @@
-# Alex's Mobs (Fabric)
+# Citadel (Fabric)
 
-New, original, engaging, and aesthetic mobs for Minecraft.
+Citadel library.
 
 ## Attribution
 
 **Author:** Astryxion
 
-**Credits:** Alexthe666, Carro1001, Paint_Ninja
+**Credits:** Alexthe666, Sxilverrr
 
 ## License
 
