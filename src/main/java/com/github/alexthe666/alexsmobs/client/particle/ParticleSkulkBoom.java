@@ -1,6 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.particle;
 
-import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
+import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -8,10 +8,12 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
@@ -62,7 +64,7 @@ public class ParticleSkulkBoom extends SingleQuadParticle {
         float saveQ = this.quadSize;
         this.alpha = Mth.lerp(partialTick, this.prevAlpha, endAlpha);
         this.quadSize = Mth.lerp(partialTick, this.prevSize, endSize);
-        super.extract(state, camera, partialTick);
+        this.extractRotatedQuad(state, camera, Axis.XP.rotationDegrees(-90F), partialTick);
         this.alpha = saveA;
         this.quadSize = saveQ;
     }
@@ -89,7 +91,12 @@ public class ParticleSkulkBoom extends SingleQuadParticle {
 
     @Override
     public SingleQuadParticle.Layer getLayer() {
-        return new SingleQuadParticle.Layer(true, TEXTURE, AMRenderTypes.getSkulkBoom().pipeline());
+        return new SingleQuadParticle.Layer(true, TEXTURE, RenderPipelines.TRANSLUCENT_PARTICLE);
+    }
+
+    @Override
+    protected int getLightCoords(float partialTick) {
+        return LightCoordsUtil.FULL_BRIGHT;
     }
 
     @Override

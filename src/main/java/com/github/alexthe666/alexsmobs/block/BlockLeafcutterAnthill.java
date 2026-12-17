@@ -60,10 +60,10 @@ public class BlockLeafcutterAnthill extends BaseEntityBlock {
         return CODEC;
     }
 
-    public InteractionResult use(BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
+    @Override
+    protected InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
         if (worldIn.getBlockEntity(pos) instanceof TileEntityLeafcutterAnthill) {
             TileEntityLeafcutterAnthill hill = (TileEntityLeafcutterAnthill) worldIn.getBlockEntity(pos);
-            ItemStack heldItem = player.getItemInHand(handIn);
             if (heldItem.getItem() == AMItemRegistry.GONGYLIDIA && hill.hasQueen()) {
                 hill.releaseQueens();
                 if (!player.isCreative()) {

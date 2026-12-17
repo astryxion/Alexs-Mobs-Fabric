@@ -590,7 +590,6 @@ public class ClientProxy extends CommonProxy {
             return;
         }
         minecraft.getTextureManager().getTexture(ParticleSkulkBoom.TEXTURE);
-        AMRenderTypes.getSkulkBoom();
     }
 
 

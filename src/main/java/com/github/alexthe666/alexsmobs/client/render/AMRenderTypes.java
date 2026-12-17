@@ -188,10 +188,6 @@ public final class AMRenderTypes {
         return glintType("sunbird_shine", Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.GLINT_TEXTURING);
     }
 
-    public static RenderType getSkulkBoom() {
-        return RenderTypes.energySwirl(Identifier.parse("alexsmobs:textures/particle/skulk_boom.png"), 0.0F, 0.0F);
-    }
-
     public static RenderType getUnderminer(Identifier texture) {
         return RenderTypes.entityTranslucent(texture);
     }

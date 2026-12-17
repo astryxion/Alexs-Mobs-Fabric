@@ -153,11 +153,6 @@ public class EntityHummingbird extends Animal {
         return true;
     }
 
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return this.isBaby() ? sizeIn.height() * 0.5F : sizeIn.height() * 0.5F;
-    }
-
-
     public float getWalkTargetValue(BlockPos pos, LevelReader worldIn) {
         return worldIn.getBlockState(pos).isAir() ? 10.0F : 0.0F;
     }
