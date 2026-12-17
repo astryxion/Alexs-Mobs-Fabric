@@ -7,6 +7,7 @@ accessible class net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule
 # GuiBasicBook needs to clear renderables
 accessible field net/minecraft/client/gui/screens/Screen renderables Ljava/util/List;
 # WorldRenderMacros.AlwaysDepthTestStateShard sets setupState
+accessible field net/minecraft/client/renderer/RenderStateShard setupState Ljava/lang/Runnable;
 mutable field net/minecraft/client/renderer/RenderStateShard setupState Ljava/lang/Runnable;
 # TabulaModelBlock/TabulaModelHandler use vanilla model Deserializers (class + constructor)
 accessible class net/minecraft/client/renderer/block/model/BlockElement$Deserializer
@@ -26,10 +27,8 @@ mutable field net/minecraft/client/Minecraft timer Lnet/minecraft/client/DeltaTr
 mutable field net/minecraft/client/DeltaTracker$Timer msPerTick F
 # ClientProxy screen callbacks and confirm screen fields
 accessible method net/minecraft/client/gui/screens/Screen addRenderableWidget (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
-mutable field net/minecraft/client/gui/screens/BackupConfirmScreen onProceed Lnet/minecraft/client/gui/screens/BackupConfirmScreen$Listener;
-mutable field net/minecraft/client/gui/screens/ConfirmScreen callback Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
-# PrimaryLevelDataMixin NoiseBasedChunkGenerator.settings
-mutable field net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator settings Lnet/minecraft/core/Holder;
+accessible field net/minecraft/client/gui/screens/BackupConfirmScreen onProceed Lnet/minecraft/client/gui/screens/BackupConfirmScreen$Listener;
+accessible field net/minecraft/client/gui/screens/ConfirmScreen callback Lit/unimi/dsi/fastutil/booleans/BooleanConsumer;
 # AdvancedPathNavigate NodeEvaluator dimensions
 mutable field net/minecraft/world/level/pathfinder/NodeEvaluator entityWidth I
 mutable field net/minecraft/world/level/pathfinder/NodeEvaluator entityHeight I
@@ -40,5 +39,9 @@ accessible method net/minecraft/server/level/ChunkMap getVisibleChunkIfPresent (
 accessible class net/minecraft/world/level/levelgen/SurfaceRules$TestRuleSource
 accessible class net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource
 accessible class net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource
-# BiomeConditionSource.biomes and StructureTemplatePool.templates/rawTemplates accessed via reflection (1.20.1 field names/descriptors vary)
-# PathingStuckHandler uses MethodHandle for BlockBehaviour.canSurvive (no access widener in 1.21.1)
+
+accessible field net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource biomes Ljava/util/List;
+accessible field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool templates Lit/unimi/dsi/fastutil/objects/ObjectArrayList;
+mutable field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool templates Lit/unimi/dsi/fastutil/objects/ObjectArrayList;
+accessible field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool rawTemplates Ljava/util/List;
+mutable field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool rawTemplates Ljava/util/List;

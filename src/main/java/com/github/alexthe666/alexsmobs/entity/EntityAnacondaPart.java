@@ -443,4 +443,9 @@ public class EntityAnacondaPart extends LivingEntity implements IHurtableMultipa
     public boolean isBaby(){
         return this.entityData.get(BABY);
     }
+
+    @Override
+    public float getScale() {
+        return this.isBaby() ? 0.75F : 1.0F;
+    }
 }

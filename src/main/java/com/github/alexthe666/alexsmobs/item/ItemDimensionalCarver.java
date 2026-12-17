@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -146,12 +146,11 @@ public class ItemDimensionalCarver extends Item {
     public void onPortalOpen(Level worldIn, LivingEntity player, EntityVoidPortal portal, Direction dir) {
         portal.setLifespan(1200);
         ResourceKey<Level> respawnDimension = Level.OVERWORLD;
-        BlockPos respawnPosition = player.getSleepingPos().isPresent() ? player.getSleepingPos().get() : player.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO);
+        BlockPos respawnPosition = worldIn.getSharedSpawnPos();
         if (player instanceof ServerPlayer serverPlayer) {
-            respawnDimension = serverPlayer.getRespawnDimension();
-            if (serverPlayer.getRespawnPosition() != null) {
-                respawnPosition = serverPlayer.getRespawnPosition();
-            }
+            DimensionTransition respawn = serverPlayer.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING);
+            respawnDimension = respawn.newLevel().dimension();
+            respawnPosition = BlockPos.containing(respawn.pos());
         }
         portal.exitDimension = respawnDimension;
         portal.setDestination(respawnPosition.above(2));

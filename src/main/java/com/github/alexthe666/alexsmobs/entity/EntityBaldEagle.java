@@ -626,7 +626,8 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
         return AMEntityRegistry.BALD_EAGLE.create(p_241840_1_);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
@@ -749,19 +750,7 @@ public class EntityBaldEagle extends TamableAnimal implements IFollower, IFalcon
                 return true;
             }
         }
-        return !this.isAlive() || isInsidePortalThisTickReflection() || launchTime > 12000 || this.isRemoved();
-    }
-
-    /** 1.21.1: Entity.portalProcess is not public; use reflection to read isInsidePortalThisTick (1:1 behavior). */
-    private boolean isInsidePortalThisTickReflection() {
-        try {
-            java.lang.reflect.Field f = Entity.class.getDeclaredField("portalProcess");
-            f.setAccessible(true);
-            Object proc = f.get(this);
-            return proc != null && (Boolean) proc.getClass().getMethod("isInsidePortalThisTick").invoke(proc);
-        } catch (Exception e) {
-            return false;
-        }
+        return !this.isAlive() || (this.portalProcess != null && this.portalProcess.isInsidePortalThisTick()) || launchTime > 12000 || this.isRemoved();
     }
 
     public void remove(RemovalReason reason) {

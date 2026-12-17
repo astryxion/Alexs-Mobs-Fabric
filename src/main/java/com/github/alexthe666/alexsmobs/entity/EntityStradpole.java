@@ -45,7 +45,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -379,7 +379,8 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
         return false;
     }
 
-    public boolean canStandOnFluid(Fluid p_230285_1_) {
+    @Override
+    public boolean canStandOnFluid(FluidState p_230285_1_) {
         return p_230285_1_.is(FluidTags.LAVA);
     }
 
@@ -395,6 +396,10 @@ public class EntityStradpole extends WaterAnimal implements Bucketable {
             super.travel(travelVector);
         }
 
+    }
+
+    @Override
+    protected void handleAirSupply(int air) {
     }
 
     public void shoot(double p_70186_1_, double p_70186_3_, double p_70186_5_, float p_70186_7_, float p_70186_8_) {

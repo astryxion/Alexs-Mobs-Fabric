@@ -116,7 +116,7 @@ public class EntityTendonSegment  extends Entity {
                                 LivingEntity livingCreator = (LivingEntity) entity;
                                 ItemStack whipStack = livingCreator.getItemInHand(InteractionHand.MAIN_HAND).is(AMItemRegistry.TENDON_WHIP) ? livingCreator.getItemInHand(InteractionHand.MAIN_HAND) : livingCreator.getItemInHand(InteractionHand.OFF_HAND);
                                 if (this.level() instanceof net.minecraft.server.level.ServerLevel sl && whipStack.is(AMItemRegistry.TENDON_WHIP)) {
-                                    EnchantmentHelper.doPostAttackEffectsWithItemSource(sl, entity, damageSources().mobProjectile(this, (LivingEntity)creator), whipStack);
+                                    EnchantmentHelper.doPostAttackEffectsWithItemSource(sl, current, damageSources().mobProjectile(this, (LivingEntity)creator), whipStack);
                                 }
                             }
                         }

@@ -32,6 +32,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -85,6 +86,14 @@ public abstract class GuiBasicBook extends Screen {
     protected String entityTooltip;
     private int mouseX;
     private int mouseY;
+
+    static Entity createBookPreviewEntity(EntityType<?> type) {
+        Entity entity = type.create(Minecraft.getInstance().level);
+        if (entity instanceof Mob mob) {
+            mob.setNoAi(true);
+        }
+        return entity;
+    }
 
     public GuiBasicBook(ItemStack bookStack, Component title) {
         super(title);
@@ -429,7 +438,7 @@ public abstract class GuiBasicBook extends Screen {
                 Entity model = null;
                 EntityType type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(data.getEntity()));
                 if (type != null) {
-                    model = renderedEntites.computeIfAbsent(data.getEntity(), key -> type.create(Minecraft.getInstance().level));
+                    model = renderedEntites.computeIfAbsent(data.getEntity(), key -> createBookPreviewEntity(type));
                 }
                 if (model != null) {
                     float scale = (float) data.getScale();

@@ -59,7 +59,6 @@ public class RenderAnacondaPart extends LivingEntityRenderer<EntityAnacondaPart,
 
     protected void scale(EntityAnacondaPart entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
         this.model = getModelForType(entitylivingbaseIn.getPartType());
-        matrixStackIn.scale(entitylivingbaseIn.getScale(), entitylivingbaseIn.getScale(), entitylivingbaseIn.getScale());
     }
 
     private AdvancedEntityModel<EntityAnacondaPart> getModelForType(AnacondaPartIndex partType) {

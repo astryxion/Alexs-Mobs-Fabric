@@ -131,7 +131,8 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
         builder.define(HAND_SIDE, true);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         return false;
     }
 

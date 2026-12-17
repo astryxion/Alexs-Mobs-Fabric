@@ -283,11 +283,13 @@ public class EntityVoidWorm extends Monster {
         return null;
     }
 
-    public boolean canBeLeashed(Player player) {
+    @Override
+    public boolean canBeLeashed() {
         return true;
     }
 
-    public int getExperienceReward(){
+    @Override
+    protected int getBaseExperienceReward() {
         return this.isSplitter() ? 8 : 50;
     }
 
@@ -783,13 +785,7 @@ public class EntityVoidWorm extends Monster {
     private boolean wormAttack(Entity entity, DamageSource source, float dmg) {
         dmg *= AMConfig.voidWormDamageModifier;
         if (entity instanceof EnderDragon dragon) {
-            try {
-                java.lang.reflect.Method m = EnderDragon.class.getDeclaredMethod("reallyHurt", DamageSource.class, float.class);
-                m.setAccessible(true);
-                return (Boolean) m.invoke(dragon, source, dmg * 0.5F);
-            } catch (Exception e) {
-                return entity.hurt(source, dmg);
-            }
+            return dragon.reallyHurt(source, dmg * 0.5F);
         }
         return entity.hurt(source, dmg);
     }

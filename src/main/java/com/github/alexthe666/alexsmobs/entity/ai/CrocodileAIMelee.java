@@ -23,7 +23,9 @@ public class CrocodileAIMelee extends MeleeAttackGoal {
         return super.canContinueToUse() && crocodile.getPassengers().isEmpty();
     }
 
-    protected void checkAndPerformAttack(LivingEntity enemy, double distToEnemySqr) {
+    @Override
+    protected void checkAndPerformAttack(LivingEntity enemy) {
+        double distToEnemySqr = this.mob.distanceToSqr(enemy);
         double d0 = (this.mob.getBbWidth() * 2.0F * this.mob.getBbWidth() * 2.0F) + (double)enemy.getBbWidth();
         if (distToEnemySqr <= d0) {
             this.resetAttackCooldown();

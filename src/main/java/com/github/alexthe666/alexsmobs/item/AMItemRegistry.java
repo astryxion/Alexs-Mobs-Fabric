@@ -6,9 +6,11 @@ import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
 import com.github.alexthe666.alexsmobs.entity.*;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.citadel.server.block.LecternBooks;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
@@ -478,7 +480,7 @@ public class AMItemRegistry {
         FISH_BONES = register("fish_bones", new Item(new Item.Properties()));
         SKELEWAG_SWORD_INVENTORY = register("skelewag_sword_inventory", new ItemInventoryOnly(new Item.Properties()));
         SKELEWAG_SWORD_HAND = register("skelewag_sword_hand", new ItemInventoryOnly(new Item.Properties()));
-        SKELEWAG_SWORD = register("skelewag_sword", new ItemSkelewagSword(new Item.Properties().stacksTo(1).durability(430)));
+        SKELEWAG_SWORD = register("skelewag_sword", new ItemSkelewagSword(new Item.Properties()));
         NOVELTY_HAT = register("novelty_hat", new ItemModArmor(NOVELTY_HAT_MATERIAL, ArmorItem.Type.HELMET));
         MUDSKIPPER_BUCKET = register("mudskipper_bucket", new ItemModFishBucket(() -> AMEntityRegistry.MUDSKIPPER, Fluids.WATER, new Item.Properties()));
         FARSEER_ARM = register("farseer_arm", new Item(new Item.Properties().rarity(Rarity.RARE)));
@@ -516,6 +518,11 @@ public class AMItemRegistry {
         KIMONO_MATERIAL.setRepairMaterial(Ingredient.of(ItemTags.WOOL));
         LecternBooks.BOOKS.put(BuiltInRegistries.ITEM.getKey(ANIMAL_DICTIONARY), new LecternBooks.BookData(0x606B26, 0xFDF8ED));
         EntitySugarGlider.initLeafToRares();
+        DefaultItemComponentEvents.MODIFY.register(context -> {
+            context.modify(SKELEWAG_SWORD, builder -> builder.set(DataComponents.MAX_DAMAGE, 430));
+            context.modify(GHOSTLY_PICKAXE, builder -> builder.set(DataComponents.MAX_DAMAGE, 700));
+            context.modify(TENDON_WHIP, builder -> builder.set(DataComponents.MAX_DAMAGE, 450));
+        });
     }
 
     public static void initDispenser(){

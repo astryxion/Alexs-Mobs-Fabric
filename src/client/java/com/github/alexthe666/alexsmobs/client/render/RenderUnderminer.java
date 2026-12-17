@@ -77,7 +77,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
         try {
         this.model.attackTime = this.getAttackAnim(entityIn, partialTicks);
 
-        boolean shouldSit = entityIn.isPassenger() && (entityIn.getVehicle() != null && RenderUnderminer.getShouldRiderSit(entityIn.getVehicle()));
+        boolean shouldSit = entityIn.isPassenger();
         this.model.riding = shouldSit;
         this.model.young = entityIn.isBaby();
         float f = Mth.rotLerp(partialTicks, entityIn.yBodyRotO, entityIn.yBodyRot);
@@ -199,13 +199,5 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, EntityModel<
 
     public ResourceLocation getTextureLocation(EntityUnderminer entity) {
         return entity.isDwarf() ? TEXTURE_DWARF : entity.getVariant() == 0 ? TEXTURE_0 : TEXTURE_1;
-    }
-
-    public static boolean getShouldRiderSit(Entity entity) {
-        try {
-            java.lang.reflect.Method m = Entity.class.getDeclaredMethod("shouldRiderSit");
-            m.setAccessible(true);
-            return (Boolean) m.invoke(entity);
-        } catch (Exception e) { return true; }
     }
 }

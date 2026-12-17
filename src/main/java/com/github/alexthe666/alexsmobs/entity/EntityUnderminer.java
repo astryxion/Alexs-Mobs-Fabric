@@ -366,7 +366,8 @@ public class EntityUnderminer extends PathfinderMob {
         });
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         return false;
     }
 

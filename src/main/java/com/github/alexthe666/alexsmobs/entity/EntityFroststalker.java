@@ -119,7 +119,8 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 24D).add(Attributes.ARMOR, 2.0D).add(Attributes.ATTACK_DAMAGE, 4.5D).add(Attributes.MOVEMENT_SPEED, 0.3F);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
@@ -455,8 +456,8 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
         return 0.52F * this.getBlockJumpFactor();
     }
 
-    /** Custom jump with horizontal impulse; call from frostJump() since jumpFromGround is final in 1.21.1. */
-    private void frostJumpFromGround() {
+    @Override
+    public void jumpFromGround() {
         double d0 = (double) this.getJumpPower() + this.getJumpBoostPower();
         Vec3 vec3 = this.getDeltaMovement();
         this.setDeltaMovement(vec3.x, d0, vec3.z);
@@ -466,7 +467,7 @@ public class EntityFroststalker extends Animal implements IAnimatedEntity, ISemi
     }
 
     public void frostJump() {
-        frostJumpFromGround();
+        jumpFromGround();
     }
 
     @Override

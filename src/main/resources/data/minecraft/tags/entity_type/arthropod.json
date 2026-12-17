@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "alexsmobs:fly",
+    "alexsmobs:crimson_mosquito",
+    "alexsmobs:warped_mosco",
+    "alexsmobs:cockroach",
+    "alexsmobs:leafcutter_ant",
+    "alexsmobs:mantis_shrimp",
+    "alexsmobs:tarantula_hawk",
+    "alexsmobs:triops",
+    "alexsmobs:endergrade",
+    "alexsmobs:centipede_head",
+    "alexsmobs:centipede_body",
+    "alexsmobs:centipede_tail"
+  ]
+}

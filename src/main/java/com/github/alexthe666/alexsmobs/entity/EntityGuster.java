@@ -118,7 +118,8 @@ public class EntityGuster extends Monster {
         return new GroundPathNavigatorWide(this, worldIn);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
@@ -189,9 +190,9 @@ public class EntityGuster extends Monster {
         }
     }
 
-    @Nullable
+    @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType
-            reason, @Nullable SpawnGroupData spawnDataIn, @Nullable CompoundTag dataTag) {
+            reason, @Nullable SpawnGroupData spawnDataIn) {
         if(this.isBiomeNether(worldIn, this.blockPosition())){
             this.setVariant(2);
         }else if(this.isBiomeRed(worldIn, this.blockPosition())){

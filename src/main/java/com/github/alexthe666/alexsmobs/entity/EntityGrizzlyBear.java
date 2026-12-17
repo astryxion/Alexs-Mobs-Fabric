@@ -769,7 +769,9 @@ public class EntityGrizzlyBear extends TamableAnimal implements NeutralMob, IAni
             super(EntityGrizzlyBear.this, 1.25D, true);
         }
 
-        protected void checkAndPerformAttack(LivingEntity enemy, double distToEnemySqr) {
+        @Override
+        protected void checkAndPerformAttack(LivingEntity enemy) {
+            double distToEnemySqr = this.mob.distanceToSqr(enemy);
             double d0 = this.getAttackReachSqr(enemy);
             if (distToEnemySqr <= d0) {
                 if (getAnimation() == NO_ANIMATION || getAnimation() == ANIMATION_SNIFF) {

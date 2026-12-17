@@ -115,10 +115,6 @@ public class ItemTendonWhip extends SwordItem implements ILeftClick {
         return !ItemStack.isSameItem(oldStack, newStack);
     }
 
-    public int getMaxDamage(ItemStack stack) {
-        return 450;
-    }
-
     public boolean isValidRepairItem(ItemStack pickaxe, ItemStack stack) {
         return stack.is(AMItemRegistry.ELASTIC_TENDON);
     }

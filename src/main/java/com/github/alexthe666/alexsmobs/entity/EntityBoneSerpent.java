@@ -117,7 +117,8 @@ public class EntityBoneSerpent extends Monster {
         return false;
     }
 
-    public boolean canBeLeashed(Player player) {
+    @Override
+    public boolean canBeLeashed() {
         return true;
     }
 

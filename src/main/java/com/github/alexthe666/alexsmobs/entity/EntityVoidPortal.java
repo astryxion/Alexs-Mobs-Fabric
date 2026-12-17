@@ -126,7 +126,7 @@ public class EntityVoidPortal extends Entity {
             if (this.getDestination() != null && this.getLifespan() > 20 && tickCount > 20) {
                 BlockPos offsetPos = this.getDestination().relative(this.getAttachmentFacing().getOpposite(), 2);
                 for (Entity e : entities) {
-                    if(e.isOnPortalCooldown() || e.isShiftKeyDown() || e instanceof EntityVoidPortal || e instanceof EnderDragon || e instanceof EntityVoidWormPart || e instanceof EntityBoneSerpentPart || e instanceof EntityGiantSquidPart || e instanceof EntityLaviathanPart || e instanceof EntityCachalotPart || e instanceof EntityVoidWorm || e instanceof EntityGiantSquid || e instanceof EntityLaviathan || e instanceof EntityCachalotWhale || e.getType().is(AMTagRegistry.VOID_PORTAL_IGNORES)){
+                    if(e.isOnPortalCooldown() || e.isShiftKeyDown() || e instanceof EntityVoidPortal || e instanceof EnderDragon || e instanceof EntityBoneSerpentPart || e instanceof EntityGiantSquidPart || e instanceof EntityLaviathanPart || e instanceof EntityCachalotPart || e instanceof EntityGiantSquid || e instanceof EntityLaviathan || e instanceof EntityCachalotWhale || e.getType().is(AMTagRegistry.VOID_PORTAL_IGNORES)){
                         continue;
                     }
                     if (e instanceof EntityVoidWormPart) {
@@ -170,17 +170,6 @@ public class EntityVoidPortal extends Entity {
         }
     }
 
-    /** Fabric: Entity.setLevel(Level) is protected in 1.20.1; use reflection to preserve 1:1 behavior. */
-    private static void setEntityLevel(Entity entity, Level level) {
-        try {
-            java.lang.reflect.Method m = Entity.class.getDeclaredMethod("setLevel", Level.class);
-            m.setAccessible(true);
-            m.invoke(entity, level);
-        } catch (Exception e) {
-            // ignore
-        }
-    }
-
     private void teleportEntityFromDimension(Entity entity, ServerLevel endpointWorld, BlockPos endpoint, boolean b) {
         if (entity instanceof ServerPlayer) {
             ServerEvents.teleportPlayers.add(new ServerEvents.Triple<>((ServerPlayer)entity, endpointWorld, endpoint));
@@ -189,7 +178,7 @@ public class EntityVoidPortal extends Entity {
             }
         } else {
             entity.unRide();
-            setEntityLevel(entity, endpointWorld);
+            entity.setLevel(endpointWorld);
             Entity teleportedEntity = entity.getType().create(endpointWorld);
             if (teleportedEntity != null) {
                 teleportedEntity.restoreFrom(entity);

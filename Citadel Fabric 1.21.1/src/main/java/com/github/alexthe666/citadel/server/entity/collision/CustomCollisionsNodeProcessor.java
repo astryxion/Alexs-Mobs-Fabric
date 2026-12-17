@@ -1,5 +1,6 @@
 package com.github.alexthe666.citadel.server.entity.collision;
 
+import net.minecraft.tags.BlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
@@ -35,29 +36,8 @@ public class CustomCollisionsNodeProcessor extends WalkNodeEvaluator {
         }
     }
 
-    private static final java.lang.reflect.Method BLOCK_STATE_IS_LADDER;
-
-    static {
-        java.lang.reflect.Method m = null;
-        try {
-            m = BlockState.class.getMethod("isLadder", BlockGetter.class, BlockPos.class);
-        } catch (NoSuchMethodException e) {
-            try {
-                m = BlockState.class.getMethod("isLadder", net.minecraft.world.level.LevelReader.class, BlockPos.class);
-            } catch (NoSuchMethodException ignored) {
-            }
-        }
-        BLOCK_STATE_IS_LADDER = m;
-    }
-
-    /** Public for use by pathfinding; uses reflection for 1.20.1 BlockState isLadder API. */
     public static boolean isLadder(BlockState state, BlockGetter level, BlockPos pos) {
-        if (BLOCK_STATE_IS_LADDER == null) return false;
-        try {
-            return Boolean.TRUE.equals(BLOCK_STATE_IS_LADDER.invoke(state, level, pos));
-        } catch (Throwable e) {
-            return false;
-        }
+        return state.is(BlockTags.CLIMBABLE);
     }
 
     public CustomCollisionsNodeProcessor() {

@@ -15,6 +15,8 @@ public class RenderShoebill extends MobRenderer<EntityShoebill, ModelShoebill> {
     }
 
     protected void scale(EntityShoebill entitylivingbaseIn, PoseStack matrixStackIn, float partialTickTime) {
+        float s = entitylivingbaseIn.getAgeScale();
+        matrixStackIn.scale(s, s, s);
     }
 
     public ResourceLocation getTextureLocation(EntityShoebill entity) {

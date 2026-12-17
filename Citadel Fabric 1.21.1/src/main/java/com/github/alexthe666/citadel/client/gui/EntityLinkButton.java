@@ -44,7 +44,7 @@ public class EntityLinkButton extends Button {
         Entity model = null;
         EntityType type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(data.getEntity()));
         if (type != null) {
-            model = renderedEntites.putIfAbsent(data.getEntity(), type.create(Minecraft.getInstance().level));
+            model = renderedEntites.putIfAbsent(data.getEntity(), GuiBasicBook.createBookPreviewEntity(type));
         }
 
         guiGraphics.enableScissor(this.getX() + Math.round(f * 4), this.getY() + Math.round(f * 4), this.getX() + Math.round(f * 20), this.getY() + Math.round(f * 20));
