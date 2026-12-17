@@ -207,7 +207,8 @@ public class EntityFlyingFish extends WaterAnimal implements FlyingAnimal, Bucke
         return SoundEvents.FISH_SWIM;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

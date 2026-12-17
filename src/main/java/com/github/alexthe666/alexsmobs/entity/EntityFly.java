@@ -169,7 +169,8 @@ public class EntityFly extends Animal implements FlyingAnimal {
         return this.isBaby() ? sizeIn.height * 0.5F : sizeIn.height * 0.5F;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -382,5 +383,10 @@ public class EntityFly extends Animal implements FlyingAnimal {
                 return Double.compare(d0, d1);
             }
         }
+    }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.ARTHROPOD;
     }
 }

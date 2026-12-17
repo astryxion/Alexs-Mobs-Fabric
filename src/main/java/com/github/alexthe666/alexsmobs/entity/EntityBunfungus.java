@@ -160,7 +160,8 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
         this.entityData.define(TRANSFORMS_IN, 0);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

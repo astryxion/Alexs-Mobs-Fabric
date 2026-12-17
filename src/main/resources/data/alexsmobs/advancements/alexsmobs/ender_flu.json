@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "alexsmobs:effect_item",
+      "item": "citadel:effect_item",
       "nbt": "{DisplayEffect:\"alexsmobs:ender_flu\"}"
     },
     "title": {

@@ -76,6 +76,7 @@ public class EntityAnteater extends Animal implements NeutralMob, IAnimatedEntit
 
     protected EntityAnteater(EntityType<? extends EntityAnteater> type, Level world) {
         super(type, world);
+        this.setMaxUpStep(1.0F);
     }
 
     public static AttributeSupplier.Builder bakeAttributes() {

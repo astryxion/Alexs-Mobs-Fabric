@@ -319,7 +319,8 @@ public class EntitySoulVulture extends Monster implements FlyingAnimal {
         return this.distanceToSqr(Vec3.atCenterOf(perchPos)) > 13 || landingCooldown == 0;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -574,5 +575,10 @@ public class EntitySoulVulture extends Monster implements FlyingAnimal {
                 }
             }
         }
+    }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.UNDEAD;
     }
 }
