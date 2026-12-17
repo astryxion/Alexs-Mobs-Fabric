@@ -140,7 +140,8 @@ public class EntityHummingbird extends Animal {
         return flyingpathnavigator;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

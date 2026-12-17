@@ -228,7 +228,8 @@ public class EntityEndergrade extends Animal implements FlyingAnimal {
         }
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -441,5 +442,10 @@ public class EntityEndergrade extends Animal implements FlyingAnimal {
 
             return true;
         }
+    }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.ARTHROPOD;
     }
 }

@@ -292,7 +292,8 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
         return super.getMaxFallDistance() * 2;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

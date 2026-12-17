@@ -1,5 +1,8 @@
 package com.github.alexthe666.alexsmobs.client.event;
 
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.ViewArea;
+import net.minecraft.client.renderer.chunk.ChunkRenderDispatcher;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.ClientProxy;
 import com.github.alexthe666.alexsmobs.client.model.ModelRockyChestplateRolling;
@@ -276,9 +279,9 @@ public class ClientEvents {
         }
         if (event.getEntity() instanceof WanderingTrader && event.getEntity().getType() == EntityType.WANDERING_TRADER) {
             if (event.getEntity().getVehicle() instanceof EntityElephant) {
-                Object currentModel = getRendererModel(event.getRenderer());
+                Object currentModel = event.getRenderer().getModel();
                 if (!(currentModel instanceof ModelWanderingVillagerRider)) {
-                    setRendererModel(event.getRenderer(), new ModelWanderingVillagerRider(Minecraft.getInstance().getEntityModels().bakeLayer(AMModelLayers.SITTING_WANDERING_VILLAGER)));
+                    ((LivingEntityRenderer) event.getRenderer()).model = new ModelWanderingVillagerRider(Minecraft.getInstance().getEntityModels().bakeLayer(AMModelLayers.SITTING_WANDERING_VILLAGER));
                 }
             }
         }
@@ -451,7 +454,7 @@ public class ClientEvents {
                 previousLavaVision = Minecraft.getInstance().player.hasEffect(AMEffectRegistry.LAVA_VISION);
                 if (AMConfig.clingingFlipEffect) {
                     if (EffectClinging.isFlippedUpsideDown(Minecraft.getInstance().player)) {
-                        loadShaderEffect(Minecraft.getInstance().gameRenderer, new ResourceLocation("minecraft:shaders/post/flip.json"));
+                        Minecraft.getInstance().gameRenderer.loadEffect(new ResourceLocation("minecraft:shaders/post/flip.json"));
                     } else if (Minecraft.getInstance().gameRenderer.currentEffect() != null && Minecraft.getInstance().gameRenderer.currentEffect().getName().equals("minecraft:shaders/post/flip.json")) {
                         Minecraft.getInstance().gameRenderer.shutdownEffect();
                     }
@@ -489,7 +492,12 @@ public class ClientEvents {
     }
 
     private void updateAllChunks() {
-        setLevelRendererChunksDirty(Minecraft.getInstance().levelRenderer);
+        ViewArea viewArea = Minecraft.getInstance().levelRenderer.viewArea;
+        if (viewArea != null) {
+            for (ChunkRenderDispatcher.RenderChunk chunk : viewArea.chunks) {
+                chunk.setDirty(false);
+            }
+        }
     }
 
     public void onGetFluidRenderType(EventGetFluidRenderType event) {
@@ -510,7 +518,7 @@ public class ClientEvents {
             float f = (Math.min(10, duration) + Minecraft.getInstance().getFrameTime()) * 0.1F;
             double intensity = f * Minecraft.getInstance().options.screenEffectScale().get();
             RandomSource rng = Minecraft.getInstance().player.getRandom();
-            cameraMove(event.getCamera(), rng.nextFloat() * 0.1F * intensity, rng.nextFloat() * 0.2F * intensity, rng.nextFloat() * 0.4F * intensity);
+            event.getCamera().move(rng.nextFloat() * 0.1F * intensity, rng.nextFloat() * 0.2F * intensity, rng.nextFloat() * 0.4F * intensity);
         }
     }
 
@@ -550,56 +558,5 @@ public class ClientEvents {
                 }
                 lastStaticTick = Minecraft.getInstance().level.getGameTime();
         }
-    }
-
-    /** Fabric: reflection for LivingEntityRenderer.model (protected). */
-    private static Object getRendererModel(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> r) {
-        try {
-            java.lang.reflect.Field f = net.minecraft.client.renderer.entity.LivingEntityRenderer.class.getDeclaredField("model");
-            f.setAccessible(true);
-            return f.get(r);
-        } catch (Exception e) { return null; }
-    }
-    private static void setRendererModel(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> r, Object model) {
-        try {
-            java.lang.reflect.Field f = net.minecraft.client.renderer.entity.LivingEntityRenderer.class.getDeclaredField("model");
-            f.setAccessible(true);
-            f.set(r, model);
-        } catch (Exception e) {}
-    }
-    /** Fabric: reflection for GameRenderer.loadEffect (package-private). */
-    private static void loadShaderEffect(net.minecraft.client.renderer.GameRenderer gr, ResourceLocation id) {
-        try {
-            java.lang.reflect.Method m = net.minecraft.client.renderer.GameRenderer.class.getDeclaredMethod("loadEffect", ResourceLocation.class);
-            m.setAccessible(true);
-            m.invoke(gr, id);
-        } catch (Exception e) {}
-    }
-    /** Fabric: reflection for Camera.move (protected). */
-    private static void cameraMove(net.minecraft.client.Camera cam, double x, double y, double z) {
-        try {
-            java.lang.reflect.Method m = net.minecraft.client.Camera.class.getDeclaredMethod("move", double.class, double.class, double.class);
-            m.setAccessible(true);
-            m.invoke(cam, x, y, z);
-        } catch (Exception e) {}
-    }
-    /** Fabric: reflection for LevelRenderer.viewArea and chunk dirty (private). */
-    private static void setLevelRendererChunksDirty(net.minecraft.client.renderer.LevelRenderer lr) {
-        try {
-            java.lang.reflect.Field viewArea = net.minecraft.client.renderer.LevelRenderer.class.getDeclaredField("viewArea");
-            viewArea.setAccessible(true);
-            Object area = viewArea.get(lr);
-            if (area == null) return;
-            java.lang.reflect.Field chunks = area.getClass().getDeclaredField("chunks");
-            chunks.setAccessible(true);
-            Object[] chunkArray = (Object[]) chunks.get(area);
-            java.lang.reflect.Field dirty = chunkArray.length > 0 ? chunkArray[0].getClass().getDeclaredField("dirty") : null;
-            if (dirty != null) {
-                dirty.setAccessible(true);
-                for (Object chunk : chunkArray) {
-                    dirty.set(chunk, true);
-                }
-            }
-        } catch (Exception e) {}
     }
 }

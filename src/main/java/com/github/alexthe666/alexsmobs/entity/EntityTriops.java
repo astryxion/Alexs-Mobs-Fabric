@@ -468,4 +468,9 @@ public class EntityTriops extends WaterAnimal implements ITargetsDroppedItems, B
             }
         }
     }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return net.minecraft.world.entity.MobType.ARTHROPOD;
+    }
 }

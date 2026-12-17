@@ -197,7 +197,8 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
         return 0.5F;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(float distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
