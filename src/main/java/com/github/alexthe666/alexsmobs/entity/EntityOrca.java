@@ -506,7 +506,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                         this.dolphin.setSpeed(f1 * 0.02F);
                         float f2 = -((float) (Mth.atan2(d1, Mth.sqrt((float) (d0 * d0 + d2 * d2))) * (double) Mth.RAD_TO_DEG));
                         f2 = Mth.clamp(Mth.wrapDegrees(f2), -85.0F, 85.0F);
-                        this.dolphin.setXRot(this.rotlerp(this.dolphin.getXRot(), f2, 5.0F));
+                        this.dolphin.setXRot(Mth.wrapDegrees(this.rotlerp(this.dolphin.getXRot(), f2, 5.0F)));
                         final float xRotRad = this.dolphin.getXRot() * Mth.DEG_TO_RAD;
                         final float f3 = Mth.cos(xRotRad);
                         final float f4 = Mth.sin(xRotRad);

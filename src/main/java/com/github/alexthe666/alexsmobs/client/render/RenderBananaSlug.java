@@ -198,7 +198,7 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, CitadelLivin
             int finalOverlay = overlay;
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
-                    this.bananaModel.renderToBuffer(s, consumer, state.lightCoords, finalOverlay, finalTint))
+                    { this.model.setupAnim(state); this.bananaModel.renderToBuffer(s, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {
@@ -234,7 +234,7 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, CitadelLivin
             if (alpha > 0) {
                 collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE_SLIME), (pose, consumer) ->
                     AlexAdvancedEntityModel.withCitadelSubmitPose(pose, RenderBananaSlug.this.citadelPoseScratch, s ->
-                        this.slimeModel.renderToBuffer(s, consumer, packedLight, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1))
+                        { this.getParentModel().setupAnim(state); this.slimeModel.renderToBuffer(s, consumer, packedLight, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1); })
                 );
             }
         }

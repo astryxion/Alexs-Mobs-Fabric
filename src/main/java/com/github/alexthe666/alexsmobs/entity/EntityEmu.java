@@ -242,7 +242,8 @@ public class EntityEmu extends Animal implements IAnimatedEntity, IHerdPanic {
         return emu;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION) {
             this.setAnimation(ANIMATION_SCRATCH);
         }

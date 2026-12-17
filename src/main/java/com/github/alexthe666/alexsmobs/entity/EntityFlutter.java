@@ -150,7 +150,8 @@ public class EntityFlutter extends TamableAnimal implements IFollower {
         }
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 

@@ -114,7 +114,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
     private double lastZ = 0;
     protected EntityLaviathan(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.3);
         this.setPathfindingMalus(PathType.WATER, 0.0F);
         this.setPathfindingMalus(PathType.WATER_BORDER, 0.0F);
         this.setPathfindingMalus(PathType.LAVA, 0.0F);
@@ -169,7 +169,8 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         return Monster.createMonsterAttributes().add(Attributes.TEMPT_RANGE, 10.0D).add(Attributes.MAX_HEALTH, 60D).add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.ARMOR, 10D).add(Attributes.MOVEMENT_SPEED, 0.3F).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return AMEntityHooks.isFullyConstructed(this) && this.isAlive();
     }
 
@@ -457,7 +458,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         super.tickRidden(player, vec3);
         this.setRot(player.getYRot(), player.getXRot() * 0.5F);
         this.setYHeadRot(player.getYHeadRot());
-        // setMaxUpStep removed in 1.21
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.3);
         this.setTarget(null);
     }
 
@@ -880,7 +881,8 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
         return (float) (l + 1);
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -1060,7 +1062,7 @@ public class EntityLaviathan extends Animal implements ISemiAquatic, IHerdPanic 
                         laviathan.setSpeed(speed * 0.03F);
                         float lvt_11_1_ = -((float) (Mth.atan2(lvt_3_1_, Mth.sqrt((float) (lvt_1_1_ * lvt_1_1_ + lvt_5_1_ * lvt_5_1_))) * 57.2957763671875D));
                         lvt_11_1_ = Mth.clamp(Mth.wrapDegrees(lvt_11_1_), -85.0F, 85.0F);
-                        laviathan.setXRot(this.rotlerp(laviathan.getXRot(), lvt_11_1_, 25.0F));
+                        laviathan.setXRot(Mth.wrapDegrees(this.rotlerp(laviathan.getXRot(), lvt_11_1_, 25.0F)));
                         float lvt_12_1_ = Mth.cos(laviathan.getXRot() * 0.017453292F);
                         float lvt_13_1_ = Mth.sin(laviathan.getXRot() * 0.017453292F);
                         laviathan.zza = lvt_12_1_ * speed;

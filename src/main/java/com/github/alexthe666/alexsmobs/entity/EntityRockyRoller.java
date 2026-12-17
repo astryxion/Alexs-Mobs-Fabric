@@ -151,9 +151,9 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
             if (this.rollCounter > 2 && !this.isMoving() || !this.isAlive()) {
                 this.setRolling(false);
             }
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
         } else {
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.66);
             this.rollCounter = 0;
         }
         if (rollCooldown > 0) {
@@ -294,14 +294,16 @@ public class EntityRockyRoller extends Monster implements ICustomCollisions {
         return super.getMaxFallDistance() * 2;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return AMEntityHooks.isFullyConstructed(this) && this.isAlive();
     }
 

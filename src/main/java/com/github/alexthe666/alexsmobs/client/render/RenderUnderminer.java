@@ -214,7 +214,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
                 int modelTint = tint;
                 PoseStack citadelPoseStack = new PoseStack();
                 submitNodeCollector.submitCustomGeometry(poseStack, rendertype, (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.dwarfModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.syncDwarfModelFields(entityIn, state, partialTick); this.model.setupAnim(state); this.dwarfModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint); })
                 );
             } else {
                 this.normalModel.setupAnim(state);
@@ -222,7 +222,7 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
                 int modelTint = tint;
                 PoseStack citadelPoseStack = new PoseStack();
                 submitNodeCollector.submitCustomGeometry(poseStack, rendertype, (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.normalModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint))
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.normalModel.setupAnim(state); this.normalModel.renderToBuffer(scratch, consumer, state.lightCoords, overlay, modelTint); })
                 );
             }
         }
@@ -253,14 +253,22 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
                 poseStack.translate((double) miningPos.getX() - d0, (double) miningPos.getY() - d1, (double) miningPos.getZ() - d2);
                 int progress = Math.round((DESTROY_TYPES.size() - 1) * Mth.clamp(entityIn.getMiningProgress(), 0F, 1.0F));
                 BlockState blockState = entityIn.level().getBlockState(miningPos);
-                try {
-                    java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> parts = new java.util.ArrayList<>();
-                    net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
-                    random.setSeed(blockState.getSeed(miningPos));
-                    Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(blockState).collectParts(random, parts);
-                    submitNodeCollector.submitBreakingBlockModel(poseStack, java.util.List.copyOf(parts), progress);
-                } catch (Throwable ignored) {
-                }
+                java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> parts = new java.util.ArrayList<>();
+                net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
+                random.setSeed(blockState.getSeed(miningPos));
+                Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(blockState).collectParts(random, parts);
+                submitNodeCollector.submitCustomGeometry(poseStack, DESTROY_TYPES.get(progress), (pose, consumer) -> {
+                    VertexConsumer decal = new SheetedDecalTextureGenerator(consumer, pose, 1.0F);
+                    com.mojang.blaze3d.vertex.QuadInstance quad = new com.mojang.blaze3d.vertex.QuadInstance();
+                    quad.setLightCoords(15728880);
+                    quad.setOverlayCoords(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+                    for (net.minecraft.client.renderer.block.dispatch.BlockStateModelPart part : parts) {
+                        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.values()) {
+                            part.getQuads(direction).forEach(q -> decal.putBakedQuad(pose, q, quad));
+                        }
+                        part.getQuads(null).forEach(q -> decal.putBakedQuad(pose, q, quad));
+                    }
+                });
                 poseStack.popPose();
             }
         }

@@ -31,7 +31,7 @@ public class LayerGrizzlyHoney extends RenderLayer<LivingEntityRenderState, Cita
             PoseStack stackPose = new PoseStack();
             stackPose.pushPose();
             stackPose.last().set(pose);
-            this.getParentModel().renderCitadelToBuffer(stackPose, consumer, packedLightIn, overlay, -1);
+            this.getParentModel().renderCitadelToBuffer(state, stackPose, consumer, packedLightIn, overlay, -1);
             stackPose.popPose();
         });
     }

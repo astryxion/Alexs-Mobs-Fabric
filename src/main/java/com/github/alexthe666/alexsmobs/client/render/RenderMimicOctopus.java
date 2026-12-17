@@ -154,7 +154,7 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, LivingEn
             int finalOverlay = overlay;
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, scratch ->
-                    this.octoModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint))
+                    { this.model.setupAnim(state); this.octoModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         if (this.shouldRenderLayers(state) && !this.layers.isEmpty()) {
@@ -275,7 +275,7 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, LivingEn
                 int tintPrev = net.minecraft.util.ARGB.colorFromFloat(alphaPrev * (entitylivingbaseIn.getPrevMimicState() == entitylivingbaseIn.getMimicState() ? a : 1.0F), 1.0F, 1.0F, 1.0F);
                 collector.submitCustomGeometry(matrixStackIn, prevType, (pose, prev) ->
                     AlexAdvancedEntityModel.withCitadelSubmitPose(pose, RenderMimicOctopus.this.citadelPoseScratch, scratch ->
-                        RenderMimicOctopus.this.octoModel.renderToBuffer(scratch, prev, packedLightIn, overlay, tintPrev))
+                        { this.getParentModel().setupAnim(state); RenderMimicOctopus.this.octoModel.renderToBuffer(scratch, prev, packedLightIn, overlay, tintPrev); })
                 );
             }
             float alphaCurrent = transProgress * 0.2F;
@@ -283,13 +283,13 @@ public class RenderMimicOctopus extends MobRenderer<EntityMimicOctopus, LivingEn
             int tintCurrent = net.minecraft.util.ARGB.colorFromFloat(alphaCurrent, r, g, b);
             collector.submitCustomGeometry(matrixStackIn, currentType, (pose, current) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, RenderMimicOctopus.this.citadelPoseScratch, scratch ->
-                    RenderMimicOctopus.this.octoModel.renderToBuffer(scratch, current, packedLightIn, overlay, tintCurrent))
+                    { this.getParentModel().setupAnim(state); RenderMimicOctopus.this.octoModel.renderToBuffer(scratch, current, packedLightIn, overlay, tintCurrent); })
             );
             RenderType eyesType = AMRenderTypes.entityTranslucent(TEXTURE_EYES);
             int tintEyes = net.minecraft.util.ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, 1.0F);
             collector.submitCustomGeometry(matrixStackIn, eyesType, (pose, eyes) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, RenderMimicOctopus.this.citadelPoseScratch, scratch ->
-                    RenderMimicOctopus.this.octoModel.renderToBuffer(scratch, eyes, packedLightIn, overlay, tintEyes))
+                    { this.getParentModel().setupAnim(state); RenderMimicOctopus.this.octoModel.renderToBuffer(scratch, eyes, packedLightIn, overlay, tintEyes); })
             );
         }
 

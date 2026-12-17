@@ -85,7 +85,8 @@ public class BlockEndPirateAnchorWinch extends BaseEntityBlock implements AMSpec
         }
     }
 
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos p_52780_, boolean p_52781_) {
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @javax.annotation.Nullable net.minecraft.world.level.redstone.Orientation orientation, boolean p_52781_) {
         boolean flag = level.hasNeighborSignal(pos);
         if(level.getBlockEntity(pos) instanceof TileEntityEndPirateAnchorWinch winch){
             if(flag != state.getValue(POWERED)){

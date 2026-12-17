@@ -3,13 +3,9 @@ package com.github.alexthe666.alexsmobs.client.render;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import java.util.function.Function;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -136,7 +132,7 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getFullBright(Identifier texture) {
-        return RenderTypes.entityTranslucentEmissive(texture);
+        return RenderTypes.entityTranslucent(texture);
     }
 
     public static RenderType getFreddy(Identifier texture) {
@@ -191,44 +187,6 @@ public final class AMRenderTypes {
     public static RenderType getSunbirdShine() {
         return glintType("sunbird_shine", Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.GLINT_TEXTURING);
     }
-
-    public static RenderType getSkulkBoom() {
-        return RenderTypes.energySwirl(Identifier.parse("alexsmobs:textures/particle/skulk_boom.png"), 0.0F, 0.0F);
-    }
-
-    /**
-     * Same shader path as {@link RenderPipelines#ENERGY_SWIRL} / {@link RenderTypes#energySwirl}, but with
-     * {@link BlendFunction#TRANSLUCENT} like 1.21.1 {@code getUnderminer} ({@code TRANSLUCENT_TRANSPARENCY} + energy swirl
-     * shader). Vanilla {@code energySwirl} uses {@link BlendFunction#ADDITIVE}, which blows out entity skin quads to white.
-     */
-    public static final RenderPipeline UNDERMINER_PIPELINE = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-            .withLocation(Identifier.parse("alexsmobs:pipeline/underminer"))
-            .withVertexShader("core/entity")
-            .withFragmentShader("core/entity")
-            .withShaderDefine("ALPHA_CUTOUT", 0.1F)
-            .withShaderDefine("EMISSIVE")
-            .withShaderDefine("NO_OVERLAY")
-            .withShaderDefine("NO_CARDINAL_LIGHTING")
-            .withShaderDefine("APPLY_TEXTURE_MATRIX")
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-            .withCull(false)
-            .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withDepthStencilState(DepthStencilState.DEFAULT)
-            .build());
-
-    private static final Function<Identifier, RenderType> UNDERMINER_TYPE = Util.memoize(
-            texture -> {
-                RenderSetup state = RenderSetup.builder(UNDERMINER_PIPELINE)
-                        .withTexture("Sampler0", texture)
-                        .setTextureTransform(new TextureTransform.OffsetTextureTransform(0.0F, 0.0F))
-                        .useLightmap()
-                        .useOverlay()
-                        .sortOnUpload()
-                        .createRenderSetup();
-                return RenderType.create("underminer", state);
-            });
 
     public static RenderType getUnderminer(Identifier texture) {
         return RenderTypes.entityTranslucent(texture);

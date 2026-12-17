@@ -96,7 +96,7 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, CitadelLivingRende
             int finalOverlay = overlay;
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.sunbirdModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.model.setupAnim(state); this.sunbirdModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); })
             );
         }
         EntitySunbird entity = state.citadelEntity instanceof EntitySunbird e ? e : null;
@@ -161,7 +161,7 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, CitadelLivingRende
             this.getParentModel().setupAnim(state);
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW), (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.glowModel.renderToBuffer(scratch, consumer, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); this.glowModel.renderToBuffer(scratch, consumer, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1); })
             );
         }
     }

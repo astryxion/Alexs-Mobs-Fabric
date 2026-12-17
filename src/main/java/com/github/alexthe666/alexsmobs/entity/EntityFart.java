@@ -134,7 +134,11 @@ public class EntityFart extends Entity {
         this.setXRot(lerpRotation(this.xRotO, (float) (Mth.atan2(vector3d.y, f) * (double) Mth.RAD_TO_DEG)));
         this.setYRot(lerpRotation(this.yRotO, (float) (Mth.atan2(vector3d.x, vector3d.z) * (double) Mth.RAD_TO_DEG)));
     }
-    public void lerpMotion(double x, double y, double z) {
+    @Override
+    public void lerpMotion(net.minecraft.world.phys.Vec3 motion) {
+        double x = motion.x;
+        double y = motion.y;
+        double z = motion.z;
         this.setDeltaMovement(x, y, z);
         if (this.xRotO == 0.0F && this.yRotO == 0.0F) {
             float f = Mth.sqrt((float) (x * x + z * z));

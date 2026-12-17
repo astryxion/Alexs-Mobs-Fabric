@@ -23,13 +23,6 @@ public interface IHurtableMultipart {
             f = -maximumChange;
         }
 
-        float f1 = sourceAngle + f;
-        if (f1 < 0.0F) {
-            f1 += 360.0F;
-        } else if (f1 > 360.0F) {
-            f1 -= 360.0F;
-        }
-
-        return f1;
+        return Mth.wrapDegrees(sourceAngle + f);
     }
 }

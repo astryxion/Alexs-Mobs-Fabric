@@ -229,7 +229,8 @@ public class EntityEndergrade extends Animal {
         }
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -302,7 +303,7 @@ public class EntityEndergrade extends Animal {
         if(player.zza != 0 || player.xxa != 0){
             this.setRot(player.getYRot(), player.getXRot() * 0.25F);
             this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0);
             this.getNavigation().stop();
             this.setTarget(null);
             this.setSprinting(true);

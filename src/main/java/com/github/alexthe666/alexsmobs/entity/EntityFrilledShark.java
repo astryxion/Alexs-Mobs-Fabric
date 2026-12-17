@@ -332,7 +332,8 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
         animationTick = tick;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION) {
             this.setAnimation(ANIMATION_ATTACK);
         }
@@ -372,7 +373,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
             double speed = 1.0F;
             if (EntityFrilledShark.this.distanceTo(target) < 10) {
                 if (EntityFrilledShark.this.distanceTo(target) < 1.9D) {
-                    EntityFrilledShark.this.doHurtTarget(target);
+                    EntityFrilledShark.this.doHurtTarget((net.minecraft.server.level.ServerLevel) EntityFrilledShark.this.level(), target);
                     speed = 0.8F;
                 } else {
                     speed = 0.6F;

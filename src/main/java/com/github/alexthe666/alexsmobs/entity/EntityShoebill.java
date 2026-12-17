@@ -161,7 +161,8 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         return this.level().clip(new ClipContext(Vector3d, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS;
     }
 
-    public boolean causeFallDamage(float distance, float damageMultiplier) {
+    @Override
+    public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
     }
 
@@ -171,9 +172,9 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
     public void tick() {
         super.tick();
         if(this.isInWater()){
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.2);
         }else{
-            // setMaxUpStep removed in 1.21
+            this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(0.6);
         }
         prevFlyProgress = flyProgress;
 
@@ -253,7 +254,8 @@ public class EntityShoebill extends Animal implements IAnimatedEntity, ITargetsD
         return 0.98F;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    @Override
+    public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, Entity entityIn) {
         if (this.getAnimation() == NO_ANIMATION) {
             this.setAnimation(ANIMATION_ATTACK);
         }

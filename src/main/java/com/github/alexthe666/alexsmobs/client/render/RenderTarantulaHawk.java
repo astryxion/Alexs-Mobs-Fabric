@@ -131,10 +131,11 @@ public class RenderTarantulaHawk extends MobRenderer<
             int finalOverlay = overlay;
             boolean baby = entityFix != null && entityFix.isBaby();
             AlexAdvancedEntityModel<EntityTarantulaHawk> renderModel = baby ? MODEL_BABY : MODEL;
+            var bridge = this.model;
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                    renderModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint)
+                    { bridge.setupAnim(state); renderModel.renderToBuffer(scratch, consumer, state.lightCoords, finalOverlay, finalTint); }
                 )
             );
         }

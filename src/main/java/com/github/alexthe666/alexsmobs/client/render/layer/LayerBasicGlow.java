@@ -26,7 +26,7 @@ public class LayerBasicGlow<E extends Mob> extends RenderLayer<LivingEntityRende
         PoseStack citadelPoseStack = new PoseStack();
         collector.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(this.texture), (pose, consumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                        this.getParentModel().renderCitadelToBuffer(scratch, consumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1)
+                        this.getParentModel().renderCitadelToBuffer(state, scratch, consumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1)
                 )
         );
     }

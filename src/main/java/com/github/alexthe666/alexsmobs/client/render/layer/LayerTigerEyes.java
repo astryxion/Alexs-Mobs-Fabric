@@ -46,7 +46,7 @@ public class LayerTigerEyes extends RenderLayer<LivingEntityRenderState, Citadel
             this.getParentModel().setupAnim(state);
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
             collector.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(texture), (pose, consumer) ->
-                this.getParentModel().renderCitadelToBuffer(DeferredPoseStacks.fromCaptured(pose), consumer, packedLightIn, overlay, -1)
+                this.getParentModel().renderCitadelToBuffer(state, DeferredPoseStacks.fromCaptured(pose), consumer, packedLightIn, overlay, -1)
             );
         }
     }

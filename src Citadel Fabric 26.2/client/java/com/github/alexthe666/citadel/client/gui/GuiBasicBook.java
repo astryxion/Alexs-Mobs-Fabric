@@ -37,6 +37,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -82,6 +83,9 @@ public abstract class GuiBasicBook extends Screen {
         Entity entity = type.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
         if (entity != null) {
             entity.setId(nextBookPreviewEntityId--);
+            if (entity instanceof Mob mob) {
+                mob.setNoAi(true);
+            }
         }
         return entity;
     }

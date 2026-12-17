@@ -69,7 +69,7 @@ public class RenderSpectre extends MobRenderer<EntitySpectre, LivingEntityRender
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(TEXTURE_EYES), (pose, ivertexbuilder) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                    this.getParentModel().renderCitadelToBuffer(scratch, ivertexbuilder, 15728640, overlay, -1))
+                    this.getParentModel().renderCitadelToBuffer(state, scratch, ivertexbuilder, 15728640, overlay, -1))
             );
         }
     }
@@ -95,12 +95,12 @@ public class RenderSpectre extends MobRenderer<EntitySpectre, LivingEntityRender
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getSpectreBones(TEXTURE), (pose, lvt_11_1_) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                    this.getParentModel().renderCitadelToBuffer(scratch, lvt_11_1_, 15728640, overlay, alphaColor))
+                    this.getParentModel().renderCitadelToBuffer(state, scratch, lvt_11_1_, 15728640, overlay, alphaColor))
             );
             if (entitylivingbaseIn.isLeashed()) {
                 collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_LEAD), (pose, lead) ->
                     AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                        this.getParentModel().renderCitadelToBuffer(scratch, lead, 15728640, overlay, -1))
+                        this.getParentModel().renderCitadelToBuffer(state, scratch, lead, 15728640, overlay, -1))
                 );
             }
         }
