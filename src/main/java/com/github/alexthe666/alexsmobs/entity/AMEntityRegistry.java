@@ -429,6 +429,11 @@ public class AMEntityRegistry {
         return entity.isInWater() || entity.level().getBlockState(entity.blockPosition()).is(Blocks.BUBBLE_COLUMN);
     }
 
+    public static boolean isSittingPassenger(Entity entity) {
+        Entity vehicle = entity.getVehicle();
+        return entity.isPassenger() && !(vehicle instanceof EntityStraddleboard || vehicle instanceof EntityCosmaw || vehicle instanceof EntityCrocodile || vehicle instanceof EntityWarpedMosco);
+    }
+
     /**
      * Minecraft 26.1 uses per-dimension {@linkplain net.minecraft.world.clock.WorldClock world clocks} instead of
      * {@code Level#getDayTime()}. When the dimension has a default clock, use its total ticks modulo 24000 for the

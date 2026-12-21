@@ -13,7 +13,9 @@
     "client.CameraMixin",
     "client.ItemInHandRendererMixin",
     "client.WingsLayerMixin",
-    "client.GameRendererAccessor"
+    "client.GameRendererAccessor",
+    "client.HumanoidMobRendererMixin",
+    "client.IllagerRendererMixin"
   ],
   "mixins": [
     "EntityMixin",
@@ -31,7 +33,8 @@
     "ItemEntityMixin",
     "PowderSnowBlockMixin",
     "PlayerMixin",
-    "ServerEntityMixin"
+    "ServerEntityMixin",
+    "EnchantmentMixin"
   ],
   "injectors": {
     "defaultRequire": 1

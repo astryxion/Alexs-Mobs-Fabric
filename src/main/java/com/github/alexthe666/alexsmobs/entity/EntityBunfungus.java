@@ -136,7 +136,7 @@ public class EntityBunfungus extends PathfinderMob implements IAnimatedEntity {
         });
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Mob.class, 5, false, false, AMEntityRegistry.toSelector((mob) -> {
-            return mob instanceof Enemy && !(mob instanceof Creeper) && !(mob.canBreatheUnderwater() && AMEntityRegistry.isInWaterOrBubble(mob)) && !mob.getType().builtInRegistryHolder().is(AMTagRegistry.BUNFUNGUS_IGNORES);
+            return mob instanceof Enemy && !(mob instanceof Creeper) && !(mob.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.AQUATIC) && AMEntityRegistry.isInWaterOrBubble(mob)) && !mob.getType().builtInRegistryHolder().is(AMTagRegistry.BUNFUNGUS_IGNORES);
         })));
     }
 
