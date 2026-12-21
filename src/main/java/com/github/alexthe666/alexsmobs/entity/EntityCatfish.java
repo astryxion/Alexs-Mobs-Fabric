@@ -15,6 +15,8 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -79,8 +81,8 @@ public class EntityCatfish extends WaterAnimal implements Bucketable {
     private static final EntityDimensions SMALL_SIZE = EntityDimensions.scalable(0.9F, 0.6F);
     private static final EntityDimensions MEDIUM_SIZE = EntityDimensions.scalable(1.25F, 0.9F);
     private static final EntityDimensions LARGE_SIZE = EntityDimensions.scalable(1.9F, 0.9F);
-    public static final Identifier MEDIUM_LOOT = Identifier.fromNamespaceAndPath("alexsmobs", "entities/catfish_medium");
-    public static final Identifier LARGE_LOOT = Identifier.fromNamespaceAndPath("alexsmobs", "entities/catfish_large");
+    public static final ResourceKey<LootTable> MEDIUM_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/catfish_medium"));
+    public static final ResourceKey<LootTable> LARGE_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/catfish_large"));
     public SimpleContainer catfishInventory;
     private int eatCooldown = 0;
 
@@ -230,14 +232,15 @@ public class EntityCatfish extends WaterAnimal implements Bucketable {
         }
     }
 
-    // TODO 1.21: getDefaultLootTable now returns ResourceKey<LootTable>
-    // @Nullable
-    // protected Identifier getDefaultLootTable() {
-    //     if (this.getCatfishSize() == 2) {
-    //         return LARGE_LOOT;
-    //     }
-    //     return this.getCatfishSize() == 1 ? MEDIUM_LOOT : super.getDefaultLootTable();
-    // }
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        if (this.getCatfishSize() == 2) {
+            this.dropFromLootTable(level, source, playerKilled, LARGE_LOOT);
+        } else if (this.getCatfishSize() == 1) {
+            this.dropFromLootTable(level, source, playerKilled, MEDIUM_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
+    }
 
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         if (CATFISH_SIZE.equals(accessor)) {

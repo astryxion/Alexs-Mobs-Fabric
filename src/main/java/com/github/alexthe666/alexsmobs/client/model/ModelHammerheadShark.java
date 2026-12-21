@@ -121,7 +121,7 @@ public class ModelHammerheadShark extends AlexAdvancedEntityModel<EntityHammerhe
 		float swimSpeed = 0.4F;
 		float swimDegree = 0.5F;
 		this.chainSwing(tailBoxes, swimSpeed, swimDegree * 0.9F, -2, limbSwing, limbSwingAmount);
-		// TODO 1.21: Citadel API changed - this.bob(main_body);
+		this.bob(main_body, swimSpeed * 0.5F, swimDegree * 5F, false, limbSwing, limbSwingAmount);
 		this.walk(topfin, swimSpeed, swimDegree * 0.1F, true, 1F, 0.2F, limbSwing, limbSwingAmount);
 		this.walk(tail_finL, swimSpeed, swimDegree * 0.2F, true, 2F, 0.2F, limbSwing, limbSwingAmount);
 		this.walk(tail_finR, swimSpeed, swimDegree * 0.2F, true, 2F, 0.2F, limbSwing, limbSwingAmount);

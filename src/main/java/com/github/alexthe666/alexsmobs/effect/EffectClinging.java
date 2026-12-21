@@ -57,6 +57,14 @@ public class EffectClinging extends MobEffect {
         return entity.verticalCollision && !entity.onGround() && isNearCeiling(entity);
     }
 
+    public static boolean isFlippedUpsideDown(LivingEntity entity) {
+        if (!entity.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.CLINGING)) || entity.onGround()) {
+            return false;
+        }
+        BlockPos above = AMBlockPos.fromCoords(entity.getX(), entity.getBoundingBox().maxY + 0.1, entity.getZ());
+        return entity.verticalCollision || !entity.level().getBlockState(above).getCollisionShape(entity.level(), above).isEmpty();
+    }
+
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;

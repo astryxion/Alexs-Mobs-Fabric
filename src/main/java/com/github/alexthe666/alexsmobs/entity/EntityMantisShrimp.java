@@ -739,7 +739,7 @@ public class EntityMantisShrimp extends TamableAnimal implements ISemiAquatic, I
         }
 
         private boolean isTeleportFriendlyBlock(BlockPos p_226329_1_) {
-            PathType lvt_2_1_ = PathType.WALKABLE; // TODO 1.21: WalkNodeEvaluator API changed
+            PathType lvt_2_1_ = net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(this.tameable, p_226329_1_);
             if (world.getFluidState(p_226329_1_).is(FluidTags.WATER) || !world.getFluidState(p_226329_1_).is(FluidTags.WATER) && world.getFluidState(p_226329_1_.below()).is(FluidTags.WATER)) {
                 return true;
             }

@@ -88,7 +88,6 @@ public class ModelMurmurHead extends AlexAdvancedEntityModel<EntityMurmurHead> {
             if (f2 < 0.0F) {
                 f2 = 0.0F;
             }
-            f1 += Mth.sin(entity.walkAnimation.position(partialTicks) * 6.0F) * 32.0F * 1F;
             float hairX = Maths.rad(6.0F + f2 / 2.0F + f1 - 180);
             float hairY = Maths.rad(f3 / 2.0F);
             float hairZ = Maths.rad(180.0F - f3 / 2.0F);

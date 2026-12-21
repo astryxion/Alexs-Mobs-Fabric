@@ -30,7 +30,7 @@ public class LayerRainbow<S extends LivingEntityRenderState, M extends EntityMod
         if (i > 0) {
             ItemRainbowJelly.RainbowType rainbowType = ItemRainbowJelly.RainbowType.values()[Mth.clamp(i - 1, 0, ItemRainbowJelly.RainbowType.values().length - 1)];
             matrixStackIn.pushPose();
-            bufferIn.submitModel(
+            bufferIn.order(1).submitModel(
                     this.getParentModel(),
                     renderState,
                     matrixStackIn,

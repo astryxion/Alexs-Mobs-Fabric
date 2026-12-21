@@ -32,14 +32,12 @@ public class RenderMudBall extends EntityRenderer<EntityMudBall, EntityRenderSta
         poseStack.scale(0.7F, 0.7F, 0.7F);
         poseStack.mulPose(cameraState.orientation);
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-        PoseStack.Pose stackPose = poseStack.last();
-        Matrix4f poseMat = stackPose.pose();
         int packedLight = state.lightCoords;
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TEXTURE), (poseInner, consumer) -> {
-            vertex(consumer, poseMat, packedLight, 0.0F, 0, 0, 1);
-            vertex(consumer, poseMat, packedLight, 1.0F, 0, 1, 1);
-            vertex(consumer, poseMat, packedLight, 1.0F, 1, 1, 0);
-            vertex(consumer, poseMat, packedLight, 0.0F, 1, 0, 0);
+            vertex(consumer, poseInner.pose(), packedLight, 0.0F, 0, 0, 1);
+            vertex(consumer, poseInner.pose(), packedLight, 1.0F, 0, 1, 1);
+            vertex(consumer, poseInner.pose(), packedLight, 1.0F, 1, 1, 0);
+            vertex(consumer, poseInner.pose(), packedLight, 0.0F, 1, 0, 0);
         });
         poseStack.popPose();
         super.submit(state, poseStack, collector, cameraState);

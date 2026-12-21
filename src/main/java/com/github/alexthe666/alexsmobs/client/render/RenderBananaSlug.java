@@ -234,7 +234,7 @@ public class RenderBananaSlug extends MobRenderer<EntityBananaSlug, CitadelLivin
             if (alpha > 0) {
                 collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE_SLIME), (pose, consumer) ->
                     AlexAdvancedEntityModel.withCitadelSubmitPose(pose, RenderBananaSlug.this.citadelPoseScratch, s ->
-                        { this.getParentModel().setupAnim(state); this.slimeModel.renderToBuffer(s, consumer, packedLight, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1); })
+                        { this.getParentModel().setupAnim(state); this.slimeModel.renderToBuffer(s, consumer, packedLight, LivingEntityRenderer.getOverlayCoords(state, 0.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha)); })
                 );
             }
         }

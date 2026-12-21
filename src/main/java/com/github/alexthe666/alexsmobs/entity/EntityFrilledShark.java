@@ -272,7 +272,7 @@ public class EntityFrilledShark extends WaterAnimal implements IAnimatedEntity, 
             this.setDeltaMovement(this.getDeltaMovement().add(-Mth.sin(f1) * 0.06F, 0.0D, Mth.cos(f1) * 0.06F));
             LivingEntity attackTarget = this.getTarget();
             if (attackTarget.hurtServer(serverLevel, this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue())) {
-                attackTarget.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.EXSANGUINATION), 60, 2));
+                attackTarget.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.EXSANGUINATION), 60, 2));
                 if (this.getRandom().nextInt(15) == 0 && attackTarget instanceof Squid) {
                     this.spawnAtLocation(serverLevel, new ItemStack(AMItemRegistry.SERRATED_SHARK_TOOTH));
                 }

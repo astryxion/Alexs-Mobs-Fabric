@@ -170,10 +170,6 @@ public class EntityFly extends Animal {
         return flyingpathnavigator;
     }
 
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return this.isBaby() ? sizeIn.height() * 0.5F : sizeIn.height() * 0.5F;
-    }
-
     @Override
     public boolean causeFallDamage(double distance, float damageMultiplier, net.minecraft.world.damagesource.DamageSource source) {
         return false;
