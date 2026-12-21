@@ -58,9 +58,9 @@ public class AMEntityRegistry {
     public static final EntityType<EntityBoneSerpentPart> BONE_SERPENT_PART = registerEntity(EntityType.Builder.of(EntityBoneSerpentPart::new, MobCategory.MONSTER).sized(1F, 1F).fireImmune().clientTrackingRange(10), "bone_serpent_part");
     public static final EntityType<EntityGazelle> GAZELLE = registerEntity(EntityType.Builder.of(EntityGazelle::new, MobCategory.CREATURE).sized(0.85F, 1.25F).clientTrackingRange(10), "gazelle");
     public static final EntityType<EntityCrocodile> CROCODILE = registerEntity(EntityType.Builder.of(EntityCrocodile::new, MobCategory.CREATURE).sized(2.15F, 0.75F).clientTrackingRange(10), "crocodile");
-    public static final EntityType<EntityFly> FLY = registerEntity(EntityType.Builder.of(EntityFly::new, MobCategory.AMBIENT).sized(0.35F, 0.35F).clientTrackingRange(4), "fly");
+    public static final EntityType<EntityFly> FLY = registerEntity(EntityType.Builder.of(EntityFly::new, MobCategory.AMBIENT).sized(0.35F, 0.35F).eyeHeight(0.175F).clientTrackingRange(4), "fly");
     public static final EntityType<EntityHummingbird> HUMMINGBIRD = registerEntity(EntityType.Builder.of(EntityHummingbird::new, MobCategory.CREATURE).sized(0.45F, 0.45F).eyeHeight(0.225F).clientTrackingRange(5), "hummingbird");
-    public static final EntityType<EntityOrca> ORCA = registerEntity(EntityType.Builder.of(EntityOrca::new, MobCategory.WATER_CREATURE).sized(3.75F, 1.75F).clientTrackingRange(10), "orca");
+    public static final EntityType<EntityOrca> ORCA = registerEntity(EntityType.Builder.of(EntityOrca::new, MobCategory.WATER_CREATURE).sized(3.75F, 1.75F).eyeHeight(1.0F).clientTrackingRange(10), "orca");
     public static final EntityType<EntitySunbird> SUNBIRD = registerEntity(EntityType.Builder.of(EntitySunbird::new, MobCategory.CREATURE).sized(2.75F, 1.5F).fireImmune().clientTrackingRange(12).updateInterval(1), "sunbird");
     public static final EntityType<EntityGorilla> GORILLA = registerEntity(EntityType.Builder.of(EntityGorilla::new, MobCategory.CREATURE).sized(1.15F, 1.35F).clientTrackingRange(10), "gorilla");
     public static final EntityType<EntityCrimsonMosquito> CRIMSON_MOSQUITO = registerEntity(EntityType.Builder.of(EntityCrimsonMosquito::new, MobCategory.MONSTER).sized(1.25F, 1.15F).fireImmune().clientTrackingRange(8), "crimson_mosquito");
@@ -79,8 +79,8 @@ public class AMEntityRegistry {
     public static final EntityType<EntityWarpedToad> WARPED_TOAD = registerEntity(EntityType.Builder.of(EntityWarpedToad::new, MobCategory.CREATURE).sized(0.9F, 1.4F).fireImmune().updateInterval(1).clientTrackingRange(10), "warped_toad");
     public static final EntityType<EntityMoose> MOOSE = registerEntity(EntityType.Builder.of(EntityMoose::new, MobCategory.CREATURE).sized(1.7F, 2.4F).clientTrackingRange(10), "moose");
     public static final EntityType<EntityMimicube> MIMICUBE = registerEntity(EntityType.Builder.of(EntityMimicube::new, MobCategory.MONSTER).sized(0.9F, 0.9F).clientTrackingRange(8), "mimicube");
-    public static final EntityType<EntityRaccoon> RACCOON = registerEntity(EntityType.Builder.of(EntityRaccoon::new, MobCategory.CREATURE).sized(0.8F, 0.9F).clientTrackingRange(10), "raccoon");
-    public static final EntityType<EntityBlobfish> BLOBFISH = registerEntity(EntityType.Builder.of(EntityBlobfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.45F).clientTrackingRange(5), "blobfish");
+    public static final EntityType<EntityRaccoon> RACCOON = registerEntity(EntityType.Builder.of(EntityRaccoon::new, MobCategory.CREATURE).sized(0.8F, 0.9F).passengerAttachments(0.405F).clientTrackingRange(10), "raccoon");
+    public static final EntityType<EntityBlobfish> BLOBFISH = registerEntity(EntityType.Builder.of(EntityBlobfish::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.45F).eyeHeight(0.2925F).clientTrackingRange(5), "blobfish");
     public static final EntityType<EntitySeal> SEAL = registerEntity(EntityType.Builder.of(EntitySeal::new, MobCategory.CREATURE).sized(1.45F, 0.9F).clientTrackingRange(10), "seal");
     public static final EntityType<EntityCockroach> COCKROACH = registerEntity(EntityType.Builder.of(EntityCockroach::new, MobCategory.AMBIENT).sized(0.7F, 0.3F).clientTrackingRange(5), "cockroach");
     public static final EntityType<EntityCockroachEgg> COCKROACH_EGG = registerEntity(EntityType.Builder.<EntityCockroachEgg>of(EntityCockroachEgg::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune(), "cockroach_egg");
@@ -100,18 +100,18 @@ public class AMEntityRegistry {
     public static final EntityType<EntityHemolymph> HEMOLYMPH = registerEntity(EntityType.Builder.of(EntityHemolymph::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune(), "hemolymph");
     public static final EntityType<EntityStraddler> STRADDLER = registerEntity(EntityType.Builder.of(EntityStraddler::new, MobCategory.MONSTER).sized(1.65F, 3F).fireImmune().clientTrackingRange(8), "straddler");
     public static final EntityType<EntityStradpole> STRADPOLE = registerEntity(EntityType.Builder.of(EntityStradpole::new, MobCategory.WATER_AMBIENT).sized(0.5F, 0.5F).fireImmune().clientTrackingRange(4), "stradpole");
-    public static final EntityType<EntityStraddleboard> STRADDLEBOARD = registerEntity(EntityType.Builder.of(EntityStraddleboard::new, MobCategory.MISC).sized(1.5F, 0.35F).eyeHeight(0.35F).fireImmune().updateInterval(1).clientTrackingRange(10), "straddleboard");
+    public static final EntityType<EntityStraddleboard> STRADDLEBOARD = registerEntity(EntityType.Builder.of(EntityStraddleboard::new, MobCategory.MISC).sized(1.5F, 0.35F).eyeHeight(0.35F).passengerAttachments(0.75F).fireImmune().updateInterval(1).clientTrackingRange(10), "straddleboard");
     public static final EntityType<EntityEmu> EMU = registerEntity(EntityType.Builder.of(EntityEmu::new, MobCategory.CREATURE).sized(1.1F, 1.8F).clientTrackingRange(10), "emu");
     public static final EntityType<EntityEmuEgg> EMU_EGG = registerEntity(EntityType.Builder.<EntityEmuEgg>of(EntityEmuEgg::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune(), "emu_egg");
     public static final EntityType<EntityPlatypus> PLATYPUS = registerEntity(EntityType.Builder.of(EntityPlatypus::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(10), "platypus");
     public static final EntityType<EntityDropBear> DROPBEAR = registerEntity(EntityType.Builder.of(EntityDropBear::new, MobCategory.MONSTER).sized(1.65F, 1.5F).fireImmune().clientTrackingRange(8), "dropbear");
     public static final EntityType<EntityTasmanianDevil> TASMANIAN_DEVIL = registerEntity(EntityType.Builder.of(EntityTasmanianDevil::new, MobCategory.CREATURE).sized(0.7F, 0.8F).clientTrackingRange(10), "tasmanian_devil");
-    public static final EntityType<EntityKangaroo> KANGAROO = registerEntity(EntityType.Builder.of(EntityKangaroo::new, MobCategory.CREATURE).sized(1.65F, 1.5F).clientTrackingRange(10), "kangaroo");
+    public static final EntityType<EntityKangaroo> KANGAROO = registerEntity(EntityType.Builder.of(EntityKangaroo::new, MobCategory.CREATURE).sized(1.65F, 1.5F).passengerAttachments(0.525F).clientTrackingRange(10), "kangaroo");
     public static final EntityType<EntityCachalotWhale> CACHALOT_WHALE = registerEntity(EntityType.Builder.of(EntityCachalotWhale::new, MobCategory.WATER_CREATURE).sized(9F, 4.0F).clientTrackingRange(10), "cachalot_whale");
     public static final EntityType<EntityCachalotPart> CACHALOT_PART = registerEntity(EntityType.Builder.<EntityCachalotPart>of(EntityCachalotPart::new, MobCategory.MISC).sized(1F, 1F).fireImmune().clientTrackingRange(10), "cachalot_part");
     public static final EntityType<EntityCachalotEcho> CACHALOT_ECHO = registerEntity(EntityType.Builder.of(EntityCachalotEcho::new, MobCategory.MISC).sized(2F, 2F).fireImmune(), "cachalot_echo");
     public static final EntityType<EntityLeafcutterAnt> LEAFCUTTER_ANT = registerEntity(EntityType.Builder.of(EntityLeafcutterAnt::new, MobCategory.CREATURE).sized(0.8F, 0.5F).clientTrackingRange(5), "leafcutter_ant");
-    public static final EntityType<EntityEnderiophage> ENDERIOPHAGE = registerEntity(EntityType.Builder.of(EntityEnderiophage::new, MobCategory.CREATURE).sized(0.85F, 1.95F).updateInterval(1).clientTrackingRange(8), "enderiophage");
+    public static final EntityType<EntityEnderiophage> ENDERIOPHAGE = registerEntity(EntityType.Builder.of(EntityEnderiophage::new, MobCategory.CREATURE).sized(0.85F, 1.95F).eyeHeight(1.8F).updateInterval(1).clientTrackingRange(8), "enderiophage");
     public static final EntityType<EntityEnderiophageRocket> ENDERIOPHAGE_ROCKET = registerEntity(EntityType.Builder.<EntityEnderiophageRocket>of(EntityEnderiophageRocket::new, MobCategory.MISC).sized(0.5F, 0.5F).fireImmune(), "enderiophage_rocket");
     public static final EntityType<EntityBaldEagle> BALD_EAGLE = registerEntity(EntityType.Builder.of(EntityBaldEagle::new, MobCategory.CREATURE).sized(0.5F, 0.95F).updateInterval(1).clientTrackingRange(14), "bald_eagle");
     public static final EntityType<EntityTiger> TIGER = registerEntity(EntityType.Builder.of(EntityTiger::new, MobCategory.CREATURE).sized(1.45F, 1.2F).clientTrackingRange(10), "tiger");
@@ -131,7 +131,7 @@ public class AMEntityRegistry {
     public static final EntityType<EntityCosmaw> COSMAW = registerEntity(EntityType.Builder.of(EntityCosmaw::new, MobCategory.CREATURE).sized(1.95F, 1.8F).clientTrackingRange(10), "cosmaw");
     public static final EntityType<EntityToucan> TOUCAN = registerEntity(EntityType.Builder.of(EntityToucan::new, MobCategory.CREATURE).sized(0.45F, 0.45F).clientTrackingRange(10), "toucan");
     public static final EntityType<EntityManedWolf> MANED_WOLF = registerEntity(EntityType.Builder.of(EntityManedWolf::new, MobCategory.CREATURE).sized(0.9F, 1.26F).clientTrackingRange(10), "maned_wolf");
-    public static final EntityType<EntityAnaconda> ANACONDA = registerEntity(EntityType.Builder.of(EntityAnaconda::new, MobCategory.CREATURE).sized(0.8F, 0.8F).clientTrackingRange(10), "anaconda");
+    public static final EntityType<EntityAnaconda> ANACONDA = registerEntity(EntityType.Builder.of(EntityAnaconda::new, MobCategory.CREATURE).sized(0.8F, 0.8F).eyeHeight(0.3F).clientTrackingRange(10), "anaconda");
     public static final EntityType<EntityAnacondaPart> ANACONDA_PART = registerEntity(EntityType.Builder.of(EntityAnacondaPart::new, MobCategory.MISC).sized(0.8F, 0.8F).updateInterval(1).clientTrackingRange(10), "anaconda_part");
     public static final EntityType<EntityVineLasso> VINE_LASSO = registerEntity(EntityType.Builder.of(EntityVineLasso::new, MobCategory.MISC).sized(0.85F, 0.2F).fireImmune(), "vine_lasso");
     public static final EntityType<EntityAnteater> ANTEATER = registerEntity(EntityType.Builder.of(EntityAnteater::new, MobCategory.CREATURE).sized(1.3F, 1.1F).clientTrackingRange(10), "anteater");
@@ -159,11 +159,11 @@ public class AMEntityRegistry {
     public static final EntityType<EntityMudBall> MUD_BALL = registerEntity(EntityType.Builder.of(EntityMudBall::new, MobCategory.MISC).sized(0.35F, 0.35F).fireImmune(), "mud_ball");
     public static final EntityType<EntityRhinoceros> RHINOCEROS = registerEntity(EntityType.Builder.of(EntityRhinoceros::new, MobCategory.CREATURE).sized(2.3F, 2.4F).clientTrackingRange(10), "rhinoceros");
     public static final EntityType<EntitySugarGlider> SUGAR_GLIDER = registerEntity(EntityType.Builder.of(EntitySugarGlider::new, MobCategory.CREATURE).sized(0.8F, 0.45F).clientTrackingRange(10), "sugar_glider");
-    public static final EntityType<EntityFarseer> FARSEER = registerEntity(EntityType.Builder.of(EntityFarseer::new, MobCategory.MONSTER).sized(0.99F, 1.5F).updateInterval(1).fireImmune().clientTrackingRange(8), "farseer");
+    public static final EntityType<EntityFarseer> FARSEER = registerEntity(EntityType.Builder.of(EntityFarseer::new, MobCategory.MONSTER).sized(0.99F, 1.5F).eyeHeight(1.05F).updateInterval(1).fireImmune().clientTrackingRange(8), "farseer");
     public static final EntityType<EntitySkreecher> SKREECHER = registerEntity(EntityType.Builder.of(EntitySkreecher::new, MobCategory.CREATURE).sized(0.99F, 0.95F).updateInterval(1).clientTrackingRange(8), "skreecher");
     public static final EntityType<EntityUnderminer> UNDERMINER = registerEntity(EntityType.Builder.of(EntityUnderminer::new, MobCategory.AMBIENT).sized(0.8F, 1.8F).clientTrackingRange(8), "underminer");
-    public static final EntityType<EntityMurmur> MURMUR = registerEntity(EntityType.Builder.of(EntityMurmur::new, MobCategory.MONSTER).sized(0.7F, 1.45F).clientTrackingRange(8), "murmur");
-    public static final EntityType<EntityMurmurHead> MURMUR_HEAD = registerEntity(EntityType.Builder.of(EntityMurmurHead::new, MobCategory.MONSTER).sized(0.55F, 0.55F).clientTrackingRange(8), "murmur_head");
+    public static final EntityType<EntityMurmur> MURMUR = registerEntity(EntityType.Builder.of(EntityMurmur::new, MobCategory.MONSTER).sized(0.7F, 1.45F).eyeHeight(1.74F).clientTrackingRange(8), "murmur");
+    public static final EntityType<EntityMurmurHead> MURMUR_HEAD = registerEntity(EntityType.Builder.of(EntityMurmurHead::new, MobCategory.MONSTER).sized(0.55F, 0.55F).eyeHeight(0.1925F).clientTrackingRange(8), "murmur_head");
     public static final EntityType<EntityTendonSegment> TENDON_SEGMENT = registerEntity(EntityType.Builder.of(EntityTendonSegment::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune(), "tendon_segment");
     public static final EntityType<EntitySkunk> SKUNK = registerEntity(EntityType.Builder.of(EntitySkunk::new, MobCategory.CREATURE).sized(0.85F, 0.65F).clientTrackingRange(10), "skunk");
     public static final EntityType<EntityFart> FART = registerEntity(EntityType.Builder.of(EntityFart::new, MobCategory.MISC).sized(0.7F, 0.3F).fireImmune(), "fart");
@@ -427,6 +427,11 @@ public class AMEntityRegistry {
      */
     public static boolean isInWaterOrBubble(Entity entity) {
         return entity.isInWater() || entity.level().getBlockState(entity.blockPosition()).is(Blocks.BUBBLE_COLUMN);
+    }
+
+    public static boolean isSittingPassenger(Entity entity) {
+        Entity vehicle = entity.getVehicle();
+        return entity.isPassenger() && !(vehicle instanceof EntityStraddleboard || vehicle instanceof EntityCosmaw || vehicle instanceof EntityCrocodile || vehicle instanceof EntityWarpedMosco);
     }
 
     /**

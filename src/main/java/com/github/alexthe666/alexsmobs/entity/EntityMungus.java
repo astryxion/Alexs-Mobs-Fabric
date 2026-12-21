@@ -3,20 +3,19 @@ package com.github.alexthe666.alexsmobs.entity;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.ai.AnimalAIWanderRanged;
 import com.github.alexthe666.alexsmobs.entity.ai.CreatureAITargetItems;
 import com.github.alexthe666.alexsmobs.entity.ai.MungusAIAlertBunfungus;
 import com.github.alexthe666.alexsmobs.entity.ai.MungusAITemptMushroom;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
-import com.github.alexthe666.alexsmobs.network.MessageMungusBiomeChange;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMEntityHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -53,13 +52,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.*;
-import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -67,6 +66,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Optional;
 
 public class EntityMungus extends Animal implements ITargetsDroppedItems, Shearable {
@@ -78,11 +78,6 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
     private static final EntityDataAccessor<Integer> SACK_SWELL = SynchedEntityData.defineId(EntityMungus.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> EXPLOSION_DISABLED = SynchedEntityData.defineId(EntityMungus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Optional<BlockState>> MUSHROOM_STATE = SynchedEntityData.defineId(EntityMungus.class, EntityDataSerializers.OPTIONAL_BLOCK_STATE);
-
-    //biome container constants
-    private static final int WIDTH_BITS = Mth.ceillog2(16) - 2;
-    public static final int MAX_SIZE = 1 << WIDTH_BITS + WIDTH_BITS + DimensionType.BITS_FOR_Y - 2;
-    private static final int HORIZONTAL_MASK = (1 << WIDTH_BITS) - 1;
     private static final HashMap<String, String> MUSHROOM_TO_BIOME = new HashMap<>();
     private static final HashMap<String, String> MUSHROOM_TO_BLOCK = new HashMap<>();
     private static boolean initBiomeData = false;
@@ -256,8 +251,8 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
             BlockState finalTransformState = transformState;
             TagKey<Block> finalTransformReplace = transformMatches;
 
-            if (AMConfig.mungusBiomeTransformationType == 2 && !this.level().isClientSide()) {
-                transformBiome(center, biome);
+            if (AMConfig.mungusBiomeTransformationType == 2) {
+                transformBiome(serverLevel, center, biome);
             }
             this.gameEvent(GameEvent.EXPLODE);
             this.playSound(SoundEvents.GENERIC_EXPLODE.value(), this.getSoundVolume(), this.getVoicePitch());
@@ -300,67 +295,14 @@ public class EntityMungus extends Animal implements ITargetsDroppedItems, Sheara
         return null;
     }
 
-    private PalettedContainerRO<Holder<Biome>> getChunkBiomes(LevelChunk chunk) {
-        Level chunkLevel = chunk.getLevel();
-        int i = QuartPos.fromBlock(chunkLevel.getMinY());
-        int k = QuartPos.fromBlock(chunkLevel.getMaxY() - 1);
-        int l = Mth.clamp(QuartPos.fromBlock((int) this.getY()), i, k);
-        int j = chunk.getSectionIndex(QuartPos.toBlock(l));
-        LevelChunkSection section = chunk.getSection(j);
-        return section == null ? null : section.getBiomes();
-    }
-
-    private void setChunkBiomes(LevelChunk chunk, PalettedContainer<Holder<Biome>> container) {
-        Level chunkLevel = chunk.getLevel();
-        int i = QuartPos.fromBlock(chunkLevel.getMinY());
-        int k = QuartPos.fromBlock(chunkLevel.getMaxY() - 1);
-        int l = Mth.clamp(QuartPos.fromBlock((int) this.getY()), i, k);
-        int j = chunk.getSectionIndex(QuartPos.toBlock(l));
-        LevelChunkSection section = chunk.getSection(j);
-        if(section != null){
-            // TODO 1.21: Cannot set biomes directly - API changed
-        }
-    }
-
-    private void transformBiome(BlockPos pos, Holder<Biome> biome) {
-        LevelChunk chunk = level().getChunkAt(pos);
-        PalettedContainer<Holder<Biome>> container = getChunkBiomes(chunk).recreate();
-        if (this.entityData.get(REVERTING)) {
-            int lvt_4_1_ = chunk.getPos().getMinBlockX() >> 2;
-            int yChunk = (int)this.getY() >> 2;
-            int lvt_5_1_ = chunk.getPos().getMinBlockZ() >> 2;
-            ChunkGenerator chunkgenerator = ((ServerLevel) level()).getChunkSource().getGenerator();
-            for(int k = 0; k < 4; ++k) {
-                for(int l = 0; l < 4; ++l) {
-                    for(int i1 = 0; i1 < 4; ++i1) {
-                        container.getAndSetUnchecked(k, l, i1, ((ServerLevel) level()).getUncachedNoiseBiome(lvt_4_1_ + k, yChunk + l, lvt_5_1_ + i1));
-                    }
-                }
-            }
-            setChunkBiomes(chunk, container);
-            if (!this.level().isClientSide()) {
-                //AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), level().registryAccess().registryOrThrow(Registries.BIOME).getKey(biome.value()).toString()));
-            }
-        } else {
-            if (biome == null) {
-                return;
-            }
-            if (container != null && !this.level().isClientSide()) {
-                for (int biomeX = 0; biomeX < 4; ++biomeX) {
-                    for (int biomeY = 0; biomeY < 4; ++biomeY) {
-                        for (int biomeZ = 0; biomeZ < 4; ++biomeZ) {
-                            container.getAndSetUnchecked(biomeX, biomeY, biomeZ, biome);
-                        }
-                    }
-                }
-                setChunkBiomes(chunk, container);
-                Identifier biomeKey = biome.unwrapKey().map(ResourceKey::identifier).orElse(null);
-                if(biomeKey != null){
-                    AlexsMobs.sendMSGToAll(new MessageMungusBiomeChange(this.getId(), pos.getX(), pos.getZ(), biomeKey.toString()));
-                }
-            }
-        }
-
+    private void transformBiome(ServerLevel serverLevel, BlockPos pos, Holder<Biome> biome) {
+        LevelChunk chunk = serverLevel.getChunkAt(pos);
+        int blockY = Mth.clamp(pos.getY(), serverLevel.getMinY(), serverLevel.getMaxY());
+        BiomeResolver resolver = this.isReverting() ? serverLevel.getChunkSource().getGenerator().getBiomeSource() : (x, y, z, sampler) -> biome;
+        chunk.getSection(chunk.getSectionIndex(blockY)).fillBiomesFromNoise(resolver, serverLevel.getChunkSource().randomState().sampler(),
+                QuartPos.fromBlock(chunk.getPos().getMinBlockX()), QuartPos.fromSection(SectionPos.blockToSectionCoord(blockY)), QuartPos.fromBlock(chunk.getPos().getMinBlockZ()));
+        chunk.markUnsaved();
+        serverLevel.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
     }
 
     public boolean shouldFollowMushroom(ItemStack stack) {

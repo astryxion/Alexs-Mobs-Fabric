@@ -85,7 +85,7 @@ public class ModelCatfishSmall extends AlexAdvancedEntityModel<EntityCatfish> {
 		float swimDegree = 0.75F;
 		AdvancedModelBox[] tailBoxes = new AdvancedModelBox[]{body, tail, tail_fin};
 		this.chainSwing(tailBoxes, swimSpeed, swimDegree * 0.9F, -3, limbSwing, limbSwingAmount);
-		// TODO 1.21: Citadel API changed - this.flap(left_fin);
+		this.flap(left_fin, swimSpeed, swimDegree, false, 4, -0.6F, limbSwing, limbSwingAmount);
 		this.flap(right_fin, swimSpeed, swimDegree, true, 4, -0.6F, limbSwing, limbSwingAmount);
 		this.walk(dorsal_fin, idleSpeed, idleDegree * 0.2F, true, 2, 0.1F, ageInTicks, 1);
 		this.bob(body, idleSpeed, idleDegree, false, ageInTicks, 1);

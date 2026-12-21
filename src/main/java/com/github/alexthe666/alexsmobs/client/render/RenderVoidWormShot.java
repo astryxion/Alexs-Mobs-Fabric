@@ -52,10 +52,10 @@ public class RenderVoidWormShot extends EntityRenderer<EntityVoidWormShot, Entit
         matrixStackIn.pushPose();
         MODEL.animate(entityIn, entityIn.tickCount + partialTicks);
         float home = (entityIn.prevStopHomingProgress + (entityIn.getStopHomingProgress() - entityIn.prevStopHomingProgress) * partialTicks) / EntityVoidWormShot.HOME_FOR;
-        float colorize = home;
+        float c = Math.max(home, 0.2F);
         matrixStackIn.translate(0, -1.5F, 0);
         collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getFullBright(TEXTURE), (pose, ivertexbuilder) ->
-            MODEL.renderToBuffer(DeferredPoseStacks.fromCaptured(pose), ivertexbuilder, 210, NO_OVERLAY, -1)
+            MODEL.renderToBuffer(DeferredPoseStacks.fromCaptured(pose), ivertexbuilder, 210, NO_OVERLAY, AMColorUtil.packColor(c, c, 1.0F, 1.0F))
         );
         matrixStackIn.popPose();
         matrixStackIn.popPose();

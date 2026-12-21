@@ -198,7 +198,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
 
     @Override
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
-        if (source.getEntity() instanceof LivingEntity && ((LivingEntity) source.getEntity()).getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) && ((LivingEntity) source.getEntity()).hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.DEBILITATING_STING))) {
+        if (source.getEntity() instanceof LivingEntity && ((LivingEntity) source.getEntity()).getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) && ((LivingEntity) source.getEntity()).hasEffect(AMEffectRegistry.holder(AMEffectRegistry.DEBILITATING_STING))) {
             return false;
         }
         return super.hurtServer(level, source, amount);
@@ -754,8 +754,8 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
         @Override
         public void tick() {
             LivingEntity target = hawk.getTarget();
-            boolean paralized = target != null && target.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) /* TODO: verify tag */ && !target.noPhysics && target.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.DEBILITATING_STING));
-            boolean paralizedWithChild = paralized && target.getEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.DEBILITATING_STING)).getAmplifier() > 0;
+            boolean paralized = target != null && target.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) /* TODO: verify tag */ && !target.noPhysics && target.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.DEBILITATING_STING));
+            boolean paralizedWithChild = paralized && target.getEffect(AMEffectRegistry.holder(AMEffectRegistry.DEBILITATING_STING)).getAmplifier() > 0;
             if (sandPos == null || !level().getBlockState(sandPos).is(BlockTags.SAND)) {
                 sandPos = hawk.genSandPos(target.blockPosition());
             }
@@ -808,7 +808,7 @@ public class EntityTarantulaHawk extends TamableAnimal implements IFollower {
                                     target.heal(5);
                                 }
                             }
-                            target.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.DEBILITATING_STING), target.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) ? EntityTarantulaHawk.STING_DURATION : 600, hawk.bredBuryFlag ? 1 : 0));
+                            target.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.DEBILITATING_STING), target.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD) ? EntityTarantulaHawk.STING_DURATION : 600, hawk.bredBuryFlag ? 1 : 0));
                             if (!hawk.level().isClientSide() && target.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD)) {
                                 AlexsMobs.sendMSGToAll(new MessageTarantulaHawkSting(hawk.getId(), target.getId()));
                             }

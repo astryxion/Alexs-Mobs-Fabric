@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
@@ -50,29 +51,14 @@ public abstract class LayerVoidWormGlow<M extends EntityModel<LivingEntityRender
         }
         Identifier texture = getGlowTexture(wormLiving);
         boolean special = isSpecialRenderer(texture);
-        float limbSwing = state.walkAnimationPos;
-        float limbSwingAmount = Math.min(1.0F, state.walkAnimationSpeed);
-        float ageInTicks = state.ageInTicks;
-        float netHead = state.yRot;
-        float pitch = state.xRot;
-
         if (!isGlowing(wormLiving) && !special) {
             return;
         }
         if (special) {
             if (wormLiving instanceof EntityVoidWormPart part) {
-                AlexAdvancedEntityModel<EntityVoidWormPart> layerActive = part.isTail() ? tailModel : bodyModel;
-                layerActive.prepareMobModel(part, limbSwing, limbSwingAmount, ageInTicks);
-                layerActive.setupAnim(part, limbSwing, limbSwingAmount, ageInTicks, netHead, pitch);
-                collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(texture), (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> layerActive.renderToBuffer(scratch, consumer, 240, OverlayTexture.NO_OVERLAY, -1))
-                );
+                submitPosed(collector, poseStack, RenderTypes.entityTranslucentEmissive(texture), part.isTail() ? tailModel : bodyModel, part, state, OverlayTexture.NO_OVERLAY);
             } else if (wormLiving instanceof EntityVoidWorm headWorm) {
-                headGlowModel.prepareMobModel(headWorm, limbSwing, limbSwingAmount, ageInTicks);
-                headGlowModel.setupAnim(headWorm, limbSwing, limbSwingAmount, ageInTicks, netHead, pitch);
-                collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(texture), (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> headGlowModel.renderToBuffer(scratch, consumer, 240, OverlayTexture.NO_OVERLAY, -1))
-                );
+                submitPosed(collector, poseStack, RenderTypes.entityTranslucentEmissive(texture), headGlowModel, headWorm, state, OverlayTexture.NO_OVERLAY);
             }
         } else {
             getAlpha(wormLiving);
@@ -80,22 +66,23 @@ public abstract class LayerVoidWormGlow<M extends EntityModel<LivingEntityRender
             if (pm instanceof CitadelEntityModelBridge<?> bridge) {
                 @SuppressWarnings("unchecked")
                 AdvancedEntityModel<LivingEntity> adv = (AdvancedEntityModel<LivingEntity>) bridge.citadel();
-                adv.prepareMobModel(wormLiving, limbSwing, limbSwingAmount, ageInTicks);
-                adv.setupAnim(wormLiving, limbSwing, limbSwingAmount, ageInTicks, netHead, pitch);
-                collector.submitCustomGeometry(poseStack, RenderTypes.eyes(texture), (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> adv.renderToBuffer(scratch, consumer, 240, LivingEntityRenderer.getOverlayCoords(state, 1.0F), -1))
-                );
+                submitPosed(collector, poseStack, RenderTypes.eyes(texture), adv, wormLiving, state, LivingEntityRenderer.getOverlayCoords(state, 1.0F));
             } else {
                 AlexAdvancedEntityModel<EntityVoidWormPart> mesh = RenderVoidWormBody.eyesMeshForLayer(wormLiving, pm);
                 if (mesh != null && wormLiving instanceof EntityVoidWormPart part) {
-                    mesh.prepareMobModel(part, limbSwing, limbSwingAmount, ageInTicks);
-                    mesh.setupAnim(part, limbSwing, limbSwingAmount, ageInTicks, netHead, pitch);
-                    collector.submitCustomGeometry(poseStack, RenderTypes.eyes(texture), (pose, consumer) ->
-                        AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> mesh.renderToBuffer(scratch, consumer, 240, LivingEntityRenderer.getOverlayCoords(state, 1.0F), -1))
-                    );
+                    submitPosed(collector, poseStack, RenderTypes.eyes(texture), mesh, part, state, LivingEntityRenderer.getOverlayCoords(state, 1.0F));
                 }
             }
         }
+    }
+
+    private static <E extends LivingEntity> void submitPosed(SubmitNodeCollector collector, PoseStack poseStack, RenderType renderType, AdvancedEntityModel<E> model, E worm, LivingEntityRenderState state, int overlay) {
+        collector.submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
+            float limbSwingAmount = Math.min(1.0F, state.walkAnimationSpeed);
+            model.prepareMobModel(worm, state.walkAnimationPos, limbSwingAmount, state.ageInTicks);
+            model.setupAnim(worm, state.walkAnimationPos, limbSwingAmount, state.ageInTicks, state.yRot, state.xRot);
+            AlexAdvancedEntityModel.withCitadelSubmitPose(pose, new PoseStack(), scratch -> model.renderToBuffer(scratch, consumer, 240, overlay, -1));
+        });
     }
 
     public abstract Identifier getGlowTexture(LivingEntity worm);

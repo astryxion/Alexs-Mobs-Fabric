@@ -48,6 +48,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.tags.ItemTags;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
@@ -447,7 +448,7 @@ public class EntityKomodoDragon extends TamableAnimal implements ITargetsDropped
 
     @Override
     public boolean canTargetItem(ItemStack stack) {
-        return stack.is(AMTagRegistry.KOMODO_DRAGON_TAMEABLES) || (stack.has(DataComponents.FOOD) && stack.get(DataComponents.FOOD) != null);
+        return stack.is(AMTagRegistry.KOMODO_DRAGON_TAMEABLES) || stack.has(DataComponents.FOOD) && stack.is(ItemTags.MEAT);
     }
 
     public boolean isSaddled() {

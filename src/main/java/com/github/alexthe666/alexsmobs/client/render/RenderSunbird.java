@@ -49,7 +49,7 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, CitadelLivingRende
 
     private static void vertex(VertexConsumer consumer, Matrix4f pose, int packedLight, float x, float y, int u, int v) {
         consumer.addVertex(pose, x, y, 0.0F)
-            .setColor((int) (255 * 255), (int) (255 * 255), (int) (255 * 255), (int) (100 * 255))
+            .setColor(255, 255, 255, 255)
             .setUv((float) u, (float) v)
             .setOverlay(OverlayTexture.NO_OVERLAY)
             .setUv2(packedLight & 0xFFFF, packedLight >> 16)
@@ -112,14 +112,13 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, CitadelLivingRende
                 poseStack.pushPose();
                 poseStack.mulPose(Axis.ZP.rotationDegrees(ageInTicks * 8.0F));
                 poseStack.translate(-scorchScale * 0.5F, -scorchScale * 0.5F, 0.0F);
-                Matrix4f mat = poseStack.last().pose();
                 int light = state.lightCoords;
                 RenderType shineType = AMRenderTypes.getSunbirdShine();
                 collector.submitCustomGeometry(poseStack, shineType, (pose, consumer) -> {
-                    vertex(consumer, mat, light, 0.0F, 0.0F, 0, 1);
-                    vertex(consumer, mat, light, scorchScale, 0.0F, 1, 1);
-                    vertex(consumer, mat, light, scorchScale, scorchScale, 1, 0);
-                    vertex(consumer, mat, light, 0.0F, scorchScale, 0, 0);
+                    vertex(consumer, pose.pose(), light, 0.0F, 0.0F, 0, 1);
+                    vertex(consumer, pose.pose(), light, scorchScale, 0.0F, 1, 1);
+                    vertex(consumer, pose.pose(), light, scorchScale, scorchScale, 1, 0);
+                    vertex(consumer, pose.pose(), light, 0.0F, scorchScale, 0, 0);
                 });
                 poseStack.popPose();
                 poseStack.popPose();
@@ -160,8 +159,8 @@ public class RenderSunbird extends MobRenderer<EntitySunbird, CitadelLivingRende
             }
             this.getParentModel().setupAnim(state);
             PoseStack citadelPoseStack = new PoseStack();
-            collector.submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW), (pose, consumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); this.glowModel.renderToBuffer(scratch, consumer, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1); })
+            collector.order(1).submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW), (pose, consumer) ->
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); this.glowModel.renderToBuffer(scratch, consumer, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha)); })
             );
         }
     }

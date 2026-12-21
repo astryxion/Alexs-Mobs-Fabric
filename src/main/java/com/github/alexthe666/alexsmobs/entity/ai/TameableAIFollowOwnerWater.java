@@ -131,7 +131,7 @@ public class TameableAIFollowOwnerWater extends Goal {
     }
 
     private boolean isTeleportFriendlyBlock(BlockPos pos) {
-        PathType blockPathType = PathType.WALKABLE; // TODO 1.21: WalkNodeEvaluator API changed
+        PathType blockPathType = net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(this.tameable, pos);
         if (world.getFluidState(pos).is(FluidTags.WATER) || !world.getFluidState(pos).is(FluidTags.WATER) && world.getFluidState(pos.below()).is(FluidTags.WATER)) {
             return true;
         }
