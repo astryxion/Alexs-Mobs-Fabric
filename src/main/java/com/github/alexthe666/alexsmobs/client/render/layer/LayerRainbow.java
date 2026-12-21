@@ -31,12 +31,11 @@ public class LayerRainbow<S extends LivingEntityRenderState, M extends EntityMod
         if (i > 0) {
             ItemRainbowJelly.RainbowType rainbowType = ItemRainbowJelly.RainbowType.values()[Mth.clamp(i - 1, 0, ItemRainbowJelly.RainbowType.values().length - 1)];
             if (this.getParentModel() instanceof CitadelEntityModelBridge<?> citadel) {
-                citadel.setupAnim(renderState);
                 bufferIn.order(1).submitCustomGeometry(matrixStackIn, getRenderType(rainbowType), (pose, consumer) -> {
                     PoseStack stack = new PoseStack();
                     stack.pushPose();
                     stack.last().set(pose);
-                    citadel.renderCitadelToBuffer(stack, consumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+                    citadel.renderCitadelToBuffer(renderState, stack, consumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
                     stack.popPose();
                 });
             } else {

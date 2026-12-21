@@ -435,7 +435,7 @@ public class AMItemRegistry {
 
     public static void initDispenser(){
         DispenserBlock.registerBehavior(SHARK_TOOTH_ARROW, projectileDispense((level, position, stack, direction) -> {
-            EntitySharkToothArrow arrow = new EntitySharkToothArrow(AMEntityRegistry.SHARK_TOOTH_ARROW, position.x(), position.y(), position.z(), level, stack, ItemStack.EMPTY);
+            EntitySharkToothArrow arrow = new EntitySharkToothArrow(AMEntityRegistry.SHARK_TOOTH_ARROW, position.x(), position.y(), position.z(), level, stack, null);
             arrow.pickup = AbstractArrow.Pickup.ALLOWED;
             return arrow;
         }));
