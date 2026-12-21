@@ -55,7 +55,7 @@ public class RenderSkreecher extends MobRenderer<EntitySkreecher, LivingEntityRe
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
             int packedColor = AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha);
             PoseStack citadelPoseStack = new PoseStack();
-            collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW), (pose, scorch) ->
+            collector.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW), (pose, scorch) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.getParentModel().renderCitadelToBuffer(state, scratch, scorch, 240, overlay, packedColor))
             );
         }

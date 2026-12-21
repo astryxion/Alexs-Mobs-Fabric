@@ -301,8 +301,8 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
 
             }
         }
-        if (attackTarget != null && attackTarget instanceof Player && attackTarget.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ORCAS_MIGHT))) {
-            attackTarget.removeEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ORCAS_MIGHT));
+        if (attackTarget != null && attackTarget instanceof Player && attackTarget.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.ORCAS_MIGHT))) {
+            attackTarget.removeEffect(AMEffectRegistry.holder(AMEffectRegistry.ORCAS_MIGHT));
         }
         AnimationHandler.INSTANCE.updateAnimations(this);
     }
@@ -333,10 +333,6 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
 
     protected int increaseAirSupply(int currentAir) {
         return this.getMaxAirSupply();
-    }
-
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.0F;
     }
 
     public int getMaxHeadXRot() {
@@ -471,7 +467,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
             }
 
             if (this.targetPlayer.isSwimming() && this.targetPlayer.getRandom().nextInt(6) == 0) {
-                this.targetPlayer.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.ORCAS_MIGHT), 1000));
+                this.targetPlayer.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.ORCAS_MIGHT), 1000));
             }
         }
     }

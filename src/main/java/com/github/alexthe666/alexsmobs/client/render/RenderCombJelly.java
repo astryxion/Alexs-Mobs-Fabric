@@ -3,7 +3,6 @@ package com.github.alexthe666.alexsmobs.client.render;
 import com.github.alexthe666.alexsmobs.client.AlexsMobsClientKeys;
 import com.github.alexthe666.alexsmobs.client.model.ModelCombJelly;
 import com.github.alexthe666.alexsmobs.entity.EntityCombJelly;
-import com.github.alexthe666.alexsmobs.entity.util.RainbowUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.github.alexthe666.alexsmobs.client.model.ModelCombJelly;
 import com.github.alexthe666.alexsmobs.entity.EntityCombJelly;
@@ -90,16 +89,14 @@ public class RenderCombJelly extends MobRenderer<EntityCombJelly, LivingEntityRe
             float wrappedHead = state.yRot;
             STRIPES_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, wrappedHead, state.xRot);
 
-            if (RainbowUtil.getRainbowType(entitylivingbaseIn) > 0) {
-                collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.COMBJELLY_RAINBOW_GLINT, (pose, rainbow) ->
-                {
-                    PoseStack stackPose = new PoseStack();
-                    stackPose.pushPose();
-                    stackPose.last().set(pose);
-                    STRIPES_MODEL.renderToBuffer(stackPose, rainbow, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
-                    stackPose.popPose();
-                });
-            }
+            collector.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.COMBJELLY_RAINBOW_GLINT, (pose, rainbow) ->
+            {
+                PoseStack stackPose = new PoseStack();
+                stackPose.pushPose();
+                stackPose.last().set(pose);
+                STRIPES_MODEL.renderToBuffer(stackPose, rainbow, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+                stackPose.popPose();
+            });
 
             collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_OVERLAY), (pose, overlay) ->
             {

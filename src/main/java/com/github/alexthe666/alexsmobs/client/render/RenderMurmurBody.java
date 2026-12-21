@@ -95,8 +95,9 @@ public class RenderMurmurBody extends MobRenderer<EntityMurmur, LivingEntityRend
             collector.submitCustomGeometry(poseStack, cutout, (pose, headConsumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> HEAD_MODEL.renderToBuffer(scratch, headConsumer, state.lightCoords, headOverlay, -1))
             );
+            poseStack.translate(0.0F, 0.5F, 0.0F);
             collector.submitCustomGeometry(poseStack, cutout, (pose, neckConsumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> NECK_MODEL.renderToBuffer(scratch, neckConsumer, state.lightCoords, headOverlay, -1))
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { NECK_MODEL.setAttributes(0.5F, 0, 0, 0); NECK_MODEL.renderToBuffer(scratch, neckConsumer, state.lightCoords, headOverlay, -1); })
             );
             poseStack.popPose();
         }

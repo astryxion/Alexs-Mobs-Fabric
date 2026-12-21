@@ -145,7 +145,7 @@ public class FlyingAIFollowOwner extends Goal {
             BlockPos blockpos = pos.subtract(this.tameable.blockPosition());
             return this.world.noCollision(this.tameable, this.tameable.getBoundingBox().move(blockpos));
         }
-        PathType pathnodetype = PathType.WALKABLE; // TODO 1.21: WalkNodeEvaluator API changed
+        PathType pathnodetype = net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(this.tameable, pos);
         if (pathnodetype != PathType.WALKABLE) {
             return false;
         } else {

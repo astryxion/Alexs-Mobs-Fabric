@@ -56,7 +56,7 @@ public class BlossomLootModifier  {
                     return generatedLoot;
                 }
             }
-            int bonusLevel = !ctxTool.isEmpty() ? 0 /* TODO 1.21: Enchantments are data-driven */ : 0;
+            int bonusLevel = !ctxTool.isEmpty() ? EnchantmentHelper.getItemEnchantmentLevel(context.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), ctxTool) : 0;
             int blossomStep = (int) Math.floor(AMConfig.acaciaBlossomChance * 0.1F);
             int blossomRarity = AMConfig.acaciaBlossomChance - (bonusLevel * blossomStep);
             if (blossomRarity < 1 || random.nextInt(blossomRarity) == 0) {

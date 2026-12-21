@@ -15,6 +15,6 @@ public class LootTableMixin {
 
     @Inject(method = "getRandomItems(Lnet/minecraft/world/level/storage/loot/LootContext;)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;", at = @At("RETURN"))
     private void alexsmobs$applyExtraDrops(LootContext context, CallbackInfoReturnable<ObjectArrayList<ItemStack>> cir) {
-        AMLootModifiers.apply(context, cir.getReturnValue());
+        AMLootModifiers.apply((LootTable) (Object) this, context, cir.getReturnValue());
     }
 }

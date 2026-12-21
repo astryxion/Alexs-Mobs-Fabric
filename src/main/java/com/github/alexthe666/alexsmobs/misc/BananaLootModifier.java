@@ -56,7 +56,7 @@ public class BananaLootModifier  {
                     return generatedLoot;
                 }
             }
-            int bonusLevel = !ctxTool.isEmpty() ? 0 /* TODO 1.21: Enchantments are data-driven */ : 0;
+            int bonusLevel = !ctxTool.isEmpty() ? EnchantmentHelper.getItemEnchantmentLevel(context.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), ctxTool) : 0;
             int bananaStep = (int)Math.floor(AMConfig.bananaChance * 0.1F);
             int bananaRarity = AMConfig.bananaChance - (bonusLevel * bananaStep);
             if (bananaRarity < 1 || random.nextInt(bananaRarity) == 0) {

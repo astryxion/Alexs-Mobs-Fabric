@@ -85,10 +85,10 @@ public class EntityCrimsonMosquito extends Monster {
     private static final EntityDataAccessor<Integer> FLEEING_ENTITY = SynchedEntityData.defineId(EntityCrimsonMosquito.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LATCHED_ENTITY = SynchedEntityData.defineId(EntityCrimsonMosquito.class, EntityDataSerializers.INT);
     private static final Predicate<LivingEntity> REPELLENT = (mob) -> {
-        return mob.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.MOSQUITO_REPELLENT)) || mob instanceof EntityTriops;
+        return mob.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.MOSQUITO_REPELLENT)) || mob instanceof EntityTriops;
     };
     private static final Predicate<LivingEntity> NO_REPELLENT = (mob) -> {
-        return !mob.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.MOSQUITO_REPELLENT));
+        return !mob.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.MOSQUITO_REPELLENT));
     };
     public float prevFlyProgress;
     public float flyProgress;
