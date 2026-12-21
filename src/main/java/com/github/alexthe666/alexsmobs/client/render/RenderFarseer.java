@@ -27,8 +27,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
 
@@ -234,18 +232,21 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
             matrixStackIn.scale(3.0F, 3.0F, 3.0F);
             matrixStackIn.rotate(camera);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F));
-            PoseStack.Pose posestack$pose = matrixStackIn.last();
-            Matrix4f matrix4f = posestack$pose.pose();
-            Matrix3f matrix3f = posestack$pose.normal();
             int portalTexture = Mth.clamp(entityIn.getPortalFrame(), 0, PORTAL_TEXTURES.length - 1);
             float portalAlpha = entityIn.getPortalOpacity(partialTicks);
-            RenderType portalType = RenderTypes.entityTranslucentEmissive(PORTAL_TEXTURES[portalTexture]);
-            int packedLightIn = state.lightCoords;
-            bufferIn.submitCustomGeometry(matrixStackIn, portalType, (pose, portalConsumer) -> {
-                portalVertex(portalConsumer, matrix4f, matrix3f, packedLightIn, 0.0F, 0, 0, 1, portalAlpha);
-                portalVertex(portalConsumer, matrix4f, matrix3f, packedLightIn, 1.0F, 0, 1, 1, portalAlpha);
-                portalVertex(portalConsumer, matrix4f, matrix3f, packedLightIn, 1.0F, 1, 1, 0, portalAlpha);
-                portalVertex(portalConsumer, matrix4f, matrix3f, packedLightIn, 0.0F, 1, 0, 0, portalAlpha);
+            RenderType portalType = RenderTypes.entityTranslucent(PORTAL_TEXTURES[portalTexture]);
+            SubmitNodeCollector.CustomGeometryRenderer portal = (pose, portalConsumer) -> {
+                portalVertex(portalConsumer, pose, 0.0F, 0, 0, 1, portalAlpha);
+                portalVertex(portalConsumer, pose, 1.0F, 0, 1, 1, portalAlpha);
+                portalVertex(portalConsumer, pose, 1.0F, 1, 1, 0, portalAlpha);
+                portalVertex(portalConsumer, pose, 0.0F, 1, 0, 0, portalAlpha);
+            };
+            bufferIn.submitCustomGeometry(matrixStackIn, portalType, portal);
+            bufferIn.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_PORTAL, (pose, staticConsumer) -> {
+                portalVertex(staticConsumer, pose, 0.0F, 0, 0, 1, 1.0F);
+                portalVertex(staticConsumer, pose, 1.0F, 0, 1, 1, 1.0F);
+                portalVertex(staticConsumer, pose, 1.0F, 1, 1, 0, 1.0F);
+                portalVertex(staticConsumer, pose, 0.0F, 1, 0, 0, 1.0F);
             });
             matrixStackIn.popPose();
         }
@@ -267,19 +268,15 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
             float length = entityIn.getLaserDistance() * laserProgress;
             float width = (1.5F - laserProgress) * 2F;
             float speed = 1F + laserProgress * laserProgress * 5F;
-            PoseStack.Pose posestack$pose = matrixStackIn.last();
-            Matrix4f matrix4f = posestack$pose.pose();
-            Matrix3f matrix3f = posestack$pose.normal();
-            int j = 255;
             long systemTime = Util.getMillis() * 7L;
             float u = (float) (systemTime % 30000L) / 30000.0F;
             float v = (float) Math.floor((systemTime % 3000L) / 3000.0F * 4.0F) * 0.25F + (float) Math.sin(systemTime / 30000F) * 0.05F + ((float) (systemTime % 20000L) / 20000.0F * speed);
             RenderType beamType = AMRenderTypes.getFarseerBeam();
             bufferIn.submitCustomGeometry(matrixStackIn, beamType, (pose, beamStatic) -> {
-                laserOriginVertex(beamStatic, matrix4f, matrix3f, j, u, v);
-                laserLeftCornerVertex(beamStatic, matrix4f, matrix3f, length, width, u, v);
-                laserRightCornerVertex(beamStatic, matrix4f, matrix3f, length, width, u, v);
-                laserLeftCornerVertex(beamStatic, matrix4f, matrix3f, length, width, u, v);
+                laserOriginVertex(beamStatic, pose, u, v);
+                laserLeftCornerVertex(beamStatic, pose, length, width, u, v);
+                laserRightCornerVertex(beamStatic, pose, length, width, u, v);
+                laserLeftCornerVertex(beamStatic, pose, length, width, u, v);
             });
 
             matrixStackIn.popPose();
@@ -296,16 +293,21 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
     private void renderFarseerModel(PoseStack matrixStackIn, SubmitNodeCollector source, RenderType defRenderType, float partialTicks, int packedLightIn, int overlayColors, float alphaIn, EntityFarseer entityIn) {
         PoseStack citadelPoseStack = new PoseStack();
         if (entityIn.hasLaser()) {
-            source.submitCustomGeometry(matrixStackIn, RenderTypes.entityTranslucentEmissive(TEXTURE_EYE), (pose, eyeConsumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> EYE_MODEL.renderToBuffer(scratch, eyeConsumer, packedLightIn, NO_OVERLAY, -1)));
+            SubmitNodeCollector.CustomGeometryRenderer eye = (pose, eyeConsumer) ->
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> EYE_MODEL.renderToBuffer(scratch, eyeConsumer, packedLightIn, NO_OVERLAY, -1));
+            source.submitCustomGeometry(matrixStackIn, RenderTypes.entityTranslucent(TEXTURE_EYE), eye);
+            source.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_ENTITY, eye);
         }
         float hurt = Math.max(entityIn.hurtTime, entityIn.deathTime);
         float defAlpha = alphaIn * 0.2F;
         float afterimageSpeed = 0.3F;
         if (hurt > 0) {
             afterimageSpeed = Math.min(hurt / 20F, 1F) + 0.3F;
-            source.submitCustomGeometry(matrixStackIn, RenderTypes.entityTranslucentEmissive(TEXTURE_SCARS), (pose, scarsConsumer) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> SCARS_MODEL.renderToBuffer(scratch, scarsConsumer, packedLightIn, overlayColors, 0x4DFFFFFF)));
+            SubmitNodeCollector.CustomGeometryRenderer scars = (pose, scarsConsumer) ->
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> SCARS_MODEL.renderToBuffer(scratch, scarsConsumer, packedLightIn, overlayColors, 0x4DFFFFFF));
+            source.submitCustomGeometry(matrixStackIn, RenderTypes.entityTranslucent(TEXTURE_SCARS), scars);
+            source.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_ENTITY, (pose, staticConsumer) ->
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> SCARS_MODEL.renderToBuffer(scratch, staticConsumer, packedLightIn, overlayColors, -1)));
         }
         source.submitCustomGeometry(matrixStackIn, defRenderType, (pose, consumer) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> this.farseerModel.renderToBuffer(scratch, consumer, packedLightIn, overlayColors, ARGB.white(alphaIn))));
@@ -338,20 +340,20 @@ public class RenderFarseer extends MobRenderer<EntityFarseer, LivingEntityRender
         matrixStackIn.popPose();
     }
 
-    private static void laserOriginVertex(VertexConsumer p_114220_, Matrix4f p_114221_, Matrix3f p_114092_, int p_114222_, float xOffset, float yOffset) {
-        p_114220_.addVertex(0.0F, 0.0F, 0.0F).setColor((int) (255 * 255), (int) (255 * 255), (int) (255 * 255), (int) (255 * 255)).setUv(xOffset + 0.5F, yOffset).setOverlay(NO_OVERLAY).setUv2(240 & 0xFFFF, 240 >> 16).setNormal(0.0F, 1.0F, 0.0F);
+    private static void laserOriginVertex(VertexConsumer consumer, PoseStack.Pose pose, float xOffset, float yOffset) {
+        consumer.addVertex(pose, 0.0F, 0.0F, 0.0F).setColor(255, 255, 255, 255).setUv(xOffset + 0.5F, yOffset).setOverlay(NO_OVERLAY).setLight(240).setNormal(pose, 0.0F, 1.0F, 0.0F);
     }
 
-    private static void laserLeftCornerVertex(VertexConsumer p_114215_, Matrix4f p_114216_, Matrix3f p_114092_, float p_114217_, float p_114218_, float xOffset, float yOffset) {
-        p_114215_.addVertex(0, 0.0F, 0.0F).setColor((int) (255 * 255), (int) (255 * 255), (int) (255 * 255), (int) (0 * 255)).setUv(xOffset, yOffset + 1).setOverlay(NO_OVERLAY).setUv2(240 & 0xFFFF, 240 >> 16).setNormal(0.0F, -1.0F, 0.0F);
+    private static void laserLeftCornerVertex(VertexConsumer consumer, PoseStack.Pose pose, float length, float width, float xOffset, float yOffset) {
+        consumer.addVertex(pose, -HALF_SQRT_3 * width, length, 0.0F).setColor(255, 255, 255, 0).setUv(xOffset, yOffset + 1).setOverlay(NO_OVERLAY).setLight(240).setNormal(pose, 0.0F, -1.0F, 0.0F);
     }
 
-    private static void laserRightCornerVertex(VertexConsumer p_114224_, Matrix4f p_114225_, Matrix3f p_114092_, float p_114226_, float p_114227_, float xOffset, float yOffset) {
-        p_114224_.addVertex(0, 0.0F, 0.0F).setColor((int) (255 * 255), (int) (255 * 255), (int) (255 * 255), (int) (0 * 255)).setUv(xOffset + 1, yOffset + 1).setOverlay(NO_OVERLAY).setUv2(240 & 0xFFFF, 240 >> 16).setNormal(0.0F, -1.0F, 0.0F);
+    private static void laserRightCornerVertex(VertexConsumer consumer, PoseStack.Pose pose, float length, float width, float xOffset, float yOffset) {
+        consumer.addVertex(pose, HALF_SQRT_3 * width, length, 0.0F).setColor(255, 255, 255, 0).setUv(xOffset + 1, yOffset + 1).setOverlay(NO_OVERLAY).setLight(240).setNormal(pose, 0.0F, -1.0F, 0.0F);
     }
 
-    private static void portalVertex(VertexConsumer p_114090_, Matrix4f p_114091_, Matrix3f p_114092_, int p_114093_, float p_114094_, int p_114095_, int p_114096_, int p_114097_, float alpha) {
-        p_114090_.addVertex(0.0F, 0.0F, 0.0F).setColor((int) (1F * 255), (int) (1F * 255), (int) (1F * 255), (int) (alpha * 255)).setUv((float) p_114096_, (float) p_114097_).setOverlay(NO_OVERLAY).setUv2(240 & 0xFFFF, 240 >> 16).setNormal(0.0F, -1.0F, 0.0F);
+    private static void portalVertex(VertexConsumer consumer, PoseStack.Pose pose, float x, int y, int u, int v, float alpha) {
+        consumer.addVertex(pose, x - 0.5F, y - 0.25F, 0.0F).setColor(255, 255, 255, (int) (alpha * 255)).setUv(u, v).setOverlay(NO_OVERLAY).setLight(240).setNormal(pose, 0.0F, -1.0F, 0.0F);
     }
 
     private void farseerSetupRotations(EntityFarseer farseer, LivingEntityRenderState state, PoseStack matrixStackIn, float f1, float f2, float f3) {

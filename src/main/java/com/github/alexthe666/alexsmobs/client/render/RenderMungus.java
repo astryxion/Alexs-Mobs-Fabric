@@ -228,9 +228,8 @@ public class RenderMungus extends MobRenderer<EntityMungus, CitadelLivingRenderS
             float f26 = Mth.sin(0 + (Mth.PI * 1.5F)) * 0.4F;
             float f29 = -1.0F + f2;
             float f30 = f4 * 0.5F + f29;
-            PoseStack.Pose matrixstack$entry = poseStack.last();
-            Matrix4f matrix4f = matrixstack$entry.pose();
             collector.submitCustomGeometry(poseStack, beamType, (pose, ivertexbuilder) -> {
+                Matrix4f matrix4f = pose.pose();
                 vertex(ivertexbuilder, matrix4f, f19, f4, f20, j, k, l, 0.4999F, f30);
                 vertex(ivertexbuilder, matrix4f, f19, 0.0F, f20, j, k, l, 0.4999F, f29);
                 vertex(ivertexbuilder, matrix4f, f21, 0.0F, f22, j, k, l, 0.0F, f29);
@@ -275,11 +274,11 @@ public class RenderMungus extends MobRenderer<EntityMungus, CitadelLivingRenderS
             this.getParentModel().setupAnim(state);
             PoseStack citadelPoseStack = new PoseStack();
             collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getEyesFlickering(TEXTURE_SACK_OVERLAY, 0), (pose, lead) ->
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, lead, 240, OverlayTexture.NO_OVERLAY, -1); })
+                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, lead, 240, OverlayTexture.NO_OVERLAY, AMColorUtil.packColor(1.0F, 1.0F, 1.0F, 0.75F + (Mth.cos(state.ageInTicks * 0.2F) + 1F) * 0.125F)); })
             );
             if (entitylivingbaseIn.getBeamTarget() != null) {
                 collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getGhost(TEXTURE_BEAM_OVERLAY), (pose, beam) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, beam, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1); })
+                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch -> { this.getParentModel().setupAnim(state); RenderMungus.this.mungusModel.renderToBuffer(scratch, beam, 240, LivingEntityRenderer.getOverlayCoords(state, 0.0F), AMColorUtil.packColor(1.0F, 1.0F, 1.0F, 0.75F + (Mth.cos(state.ageInTicks) + 1F) * 0.125F)); })
                 );
             }
             String s = ChatFormatting.stripFormatting(entitylivingbaseIn.getName().getString());

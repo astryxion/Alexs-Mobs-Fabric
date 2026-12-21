@@ -8,10 +8,18 @@
     "client.ItemModelResolverSpecialItemMixin",
     "client.EntityRenderDispatcherStateCaptureMixin",
     "client.LivingEntityRendererMixin",
-    "client.LavaFogEnvironmentMixin"
+    "client.LavaFogEnvironmentMixin",
+    "client.FogRendererMixin",
+    "client.CameraMixin",
+    "client.ItemInHandRendererMixin",
+    "client.WingsLayerMixin",
+    "client.GameRendererMixin",
+    "client.HumanoidMobRendererMixin",
+    "client.IllagerRendererMixin"
   ],
   "mixins": [
     "EntityMixin",
+    "EnchantmentMixin",
     "LivingEntityMixin",
     "LivingEntityJumpingAccessor",
     "LivingEntityBreathingMixin",
@@ -23,7 +31,8 @@
     "NaturalSpawnerMixin",
     "ItemEntityMixin",
     "PowderSnowBlockMixin",
-    "PlayerMixin"
+    "PlayerMixin",
+    "ServerEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

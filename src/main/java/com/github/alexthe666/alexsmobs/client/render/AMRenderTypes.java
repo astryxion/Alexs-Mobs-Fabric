@@ -1,21 +1,15 @@
 package com.github.alexthe666.alexsmobs.client.render;
 
-import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexSorting;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.util.Util;
@@ -37,7 +31,6 @@ public final class AMRenderTypes {
 
     public static final Identifier STATIC_TEXTURE = Identifier.parse("alexsmobs:textures/static.png");
 
-    private static boolean encounteredMultiConsumerError = false;
 
     private static Matrix4f rainbowMatrix1(float in, long time) {
         long i = Util.getMillis() * time;
@@ -132,6 +125,101 @@ public final class AMRenderTypes {
             .withAccumulateModifier(accumulate -> accumulate.withBindGroupLayout(BindGroupLayouts.SAMPLER1).withBindGroupLayout(BindGroupLayouts.SAMPLER2))
             .build();
 
+    private static final DepthStencilState EQUAL_DEPTH = new DepthStencilState(CompareOp.EQUAL, false);
+
+    private static RenderPipeline emissivePipeline(String name, ColorTargetState color, DepthStencilState depth, boolean alphaCutout) {
+        RenderPipeline.Builder builder = RenderPipeline.builder(RenderPipelines.ENTITY_NO_LIGHTMAP_SNIPPET, RenderPipelines.EYES_SNIPPET)
+                .withLocation(Identifier.parse("alexsmobs:pipeline/" + name))
+                .withShaderDefine("APPLY_TEXTURE_MATRIX")
+                .withColorTargetState(color)
+                .withCull(false)
+                .withDepthStencilState(depth);
+        if (alphaCutout) {
+            builder.withShaderDefine("ALPHA_CUTOUT", 0.1F);
+        }
+        return builder.build();
+    }
+
+    private static OitPipelineSet emissiveOit(String name, boolean additive, boolean equalDepth) {
+        RenderPipeline.Builder base = RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET, RenderPipelines.EYES_SNIPPET)
+                .withShaderDefine("APPLY_TEXTURE_MATRIX")
+                .withCull(false);
+        if (additive) {
+            base.withShaderDefine("OIT_ADDITIVE");
+        }
+        OitPipelineSet.Builder builder = OitPipelineSet.builder("alexsmobs_" + name, base);
+        if (equalDepth) {
+            builder.withDepthBoundsModifier(stage -> stage.withDepthStencilState(EQUAL_DEPTH))
+                    .withTransmittanceModifier(stage -> stage.withDepthStencilState(EQUAL_DEPTH))
+                    .withAccumulateModifier(stage -> stage.withDepthStencilState(EQUAL_DEPTH));
+        }
+        return builder.build();
+    }
+
+    private static RenderType emissiveType(String name, RenderPipeline pipeline, OitPipelineSet oit, Identifier texture, TextureTransform transform) {
+        return RenderType.create(name, RenderSetup.builder(pipeline)
+                .setOitPipelines(oit)
+                .withTexture("Sampler0", texture)
+                .setTextureTransform(transform)
+                .sortOnUpload()
+                .createRenderSetup());
+    }
+
+    public static final RenderPipeline STATIC_PIPELINE = emissivePipeline("static", new ColorTargetState(BlendFunction.TRANSLUCENT), EQUAL_DEPTH, true);
+    public static final RenderPipeline COMB_JELLY_PIPELINE = emissivePipeline("comb_jelly_rainbow", new ColorTargetState(BlendFunction.TRANSLUCENT), EQUAL_DEPTH, true);
+    public static final RenderPipeline SUNBIRD_SHINE_PIPELINE = emissivePipeline("sunbird_shine", new ColorTargetState(BlendFunction.TRANSLUCENT), DepthStencilState.DEFAULT, true);
+    public static final RenderPipeline GHOST_PIPELINE = emissivePipeline("ghost", new ColorTargetState(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA), DepthStencilState.DEFAULT, false);
+    public static final RenderPipeline GHOST_CRUMBLING_PIPELINE = emissivePipeline("ghost_crumbling", new ColorTargetState(BlendFunction.LIGHTNING), DepthStencilState.DEFAULT, true);
+    public static final RenderPipeline EYES_ALPHA_PIPELINE = emissivePipeline("eyes_alpha", new ColorTargetState(new BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE, BlendFactor.ONE, BlendFactor.ONE_MINUS_SRC_ALPHA)), EQUAL_DEPTH, false);
+    public static final RenderPipeline EYES_NO_FOG_PIPELINE = emissivePipeline("eyes_no_fog", new ColorTargetState(BlendFunction.LIGHTNING), DepthStencilState.DEFAULT, true);
+    public static final RenderPipeline EYES_NO_CULL_PIPELINE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
+            .withLocation(Identifier.parse("alexsmobs:pipeline/eyes_no_cull"))
+            .withShaderDefine("ALPHA_CUTOUT", 0.1F)
+            .withShaderDefine("NO_OVERLAY")
+            .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
+            .withCull(false)
+            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+            .build();
+
+    private static final OitPipelineSet OIT_STATIC = emissiveOit("static", false, true);
+    private static final OitPipelineSet OIT_EMISSIVE = emissiveOit("emissive", false, false);
+    private static final OitPipelineSet OIT_EMISSIVE_ADDITIVE = emissiveOit("emissive_additive", true, false);
+    private static final OitPipelineSet OIT_EYES_ALPHA = emissiveOit("eyes_alpha", true, true);
+    private static final OitPipelineSet OIT_EYES_NO_CULL = OitPipelineSet.builder("alexsmobs_eyes_no_cull", RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET)
+                    .withShaderDefine("OIT_ADDITIVE")
+                    .withShaderDefine("NO_OVERLAY")
+                    .withCull(false))
+            .withAccumulateModifier(accumulate -> accumulate.withBindGroupLayout(BindGroupLayouts.SAMPLER2))
+            .build();
+
+    private static final Function<Identifier, RenderType> GHOST = Util.memoize(texture -> RenderType.create("ghost_am",
+            RenderSetup.builder(GHOST_PIPELINE).setOitPipelines(OIT_EMISSIVE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> FREDDY = Util.memoize(texture -> RenderType.create("freddy",
+            RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT).setOitPipelines(RenderPipelines.OIT_ENTITY).withTexture("Sampler0", texture).useOverlay().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> EYES_ALPHA_ENABLED = Util.memoize(texture -> RenderType.create("eye_alpha",
+            RenderSetup.builder(EYES_ALPHA_PIPELINE).setOitPipelines(OIT_EYES_ALPHA).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> EYES_NO_CULL = Util.memoize(texture -> RenderType.create("eyes_no_cull",
+            RenderSetup.builder(EYES_NO_CULL_PIPELINE).setOitPipelines(OIT_EYES_NO_CULL).withTexture("Sampler0", texture).useLightmap().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> EYES_NO_FOG = Util.memoize(texture -> RenderType.create("eyes_nofog",
+            RenderSetup.builder(EYES_NO_FOG_PIPELINE).setOitPipelines(OIT_EMISSIVE_ADDITIVE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> GHOST_CRUMBLING = Util.memoize(texture -> RenderType.create("ghost_crumbling_am",
+            RenderSetup.builder(GHOST_CRUMBLING_PIPELINE).setOitPipelines(OIT_EMISSIVE_ADDITIVE).withTexture("Sampler0", texture).setLayeringTransform(net.minecraft.client.renderer.rendertype.LayeringTransform.VIEW_OFFSET_Z_LAYERING).sortOnUpload().createRenderSetup()));
+
+    private static final RenderType SUNBIRD_SHINE = emissiveType("sunbird_shine", SUNBIRD_SHINE_PIPELINE, OIT_EMISSIVE, Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.DEFAULT_TEXTURING);
+
+    private static final RenderType FARSEER_BEAM = RenderType.create("farseer_beam", RenderSetup.builder(RenderPipelines.ENERGY_SWIRL)
+            .setOitPipelines(RenderPipelines.OIT_ENERGY_SWIRL)
+            .withTexture("Sampler0", STATIC_TEXTURE)
+            .useLightmap()
+            .useOverlay()
+            .setLayeringTransform(net.minecraft.client.renderer.rendertype.LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+            .createRenderSetup());
+
     private static RenderType glintType(String name, Identifier texture, TextureTransform transform) {
         RenderSetup setup = RenderSetup.builder(RAINBOW_OVERLAY_PIPELINE)
                 .setOitPipelines(OIT_RAINBOW_OVERLAY)
@@ -143,10 +231,7 @@ public final class AMRenderTypes {
         return RenderType.create(name, setup);
     }
 
-    public static final RenderType COMBJELLY_RAINBOW_GLINT = glintType(
-            "cj_rainbow_glint",
-            Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_rainbow.png"),
-            COMB_JELLY_TEXTURING);
+    public static final RenderType COMBJELLY_RAINBOW_GLINT = emissiveType("cj_rainbow_glint", COMB_JELLY_PIPELINE, OIT_STATIC, Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_rainbow.png"), COMB_JELLY_TEXTURING);
 
     public static final RenderType RAINBOW_GLINT = glintType("rainbow_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_rainbow.png"), RAINBOW_TEXTURING);
     public static final RenderType TRANS_GLINT = glintType("trans_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_trans.png"), RAINBOW_TEXTURING);
@@ -156,20 +241,14 @@ public final class AMRenderTypes {
     public static final RenderType BRAZIL_GLINT = glintType("brazil_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_brazil.png"), RAINBOW_TEXTURING_LARGE);
     public static final RenderType WEEZER_GLINT = glintType("weezer_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_weezer.png"), WEEZER_TEXTURING);
 
-    public static final RenderType STATIC_PORTAL = glintType("static_portal", STATIC_TEXTURE, STATIC_PORTAL_TEXTURING);
-    public static final RenderType STATIC_PARTICLE = glintType("static_particle", STATIC_TEXTURE, STATIC_PARTICLE_TEXTURING);
-    public static final RenderType STATIC_ENTITY = glintType("static_entity", STATIC_TEXTURE, STATIC_ENTITY_TEXTURING);
+    public static final RenderType STATIC_PORTAL = emissiveType("static_portal", STATIC_PIPELINE, OIT_STATIC, STATIC_TEXTURE, STATIC_PORTAL_TEXTURING);
+    public static final RenderType STATIC_PARTICLE = emissiveType("static_particle", STATIC_PIPELINE, OIT_STATIC, STATIC_TEXTURE, STATIC_PARTICLE_TEXTURING);
+    public static final RenderType STATIC_ENTITY = emissiveType("static_entity", STATIC_PIPELINE, OIT_STATIC, STATIC_TEXTURE, STATIC_ENTITY_TEXTURING);
 
     /** Same layered end portal as vanilla {@link RenderTypes#endPortal()}. */
     public static final RenderType VOID_WORM_PORTAL_OVERLAY = RenderTypes.endPortal();
 
-    private static final RenderPipeline EYES_SHADER = RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE;
-
-    private static final TextureTransform WORM_TRANSPARENCY = new TextureTransform("worm_translucent", () -> new Matrix4f());
-
     protected static final TextureTransform MIMICUBE_TRANSPARENCY = new TextureTransform("mimicube_transparency", () -> new Matrix4f());
-
-    private static final TextureTransform GHOST_TRANSPARENCY = new TextureTransform("ghost_transparency", () -> new Matrix4f());
 
     /**
      * 26.1 {@link net.minecraft.client.renderer.RenderPipelines#ENTITY_CUTOUT} already uses {@code withCull(false)};
@@ -196,12 +275,7 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getFreddy(Identifier texture) {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT)
-                .setOitPipelines(RenderPipelines.OIT_ENTITY)
-                .withTexture("Sampler0", texture)
-                .useOverlay()
-                .createRenderSetup();
-        return RenderType.create("freddy", setup);
+        return FREDDY.apply(texture);
     }
 
     public static RenderType getFrilledSharkTeeth(Identifier texture) {
@@ -209,47 +283,23 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getEyesNoCull(Identifier texture) {
-        return RenderTypes.eyes(texture);
-    }
-
-    public static RenderType getSpectreBones(Identifier texture) {
-        RenderSetup setup = RenderSetup.builder(EYES_SHADER)
-                .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
-                .withTexture("Sampler0", texture)
-                .useOverlay()
-                .setTextureTransform(GHOST_TRANSPARENCY)
-                .createRenderSetup();
-        return RenderType.create("spectre_bones", setup);
+        return EYES_NO_CULL.apply(texture);
     }
 
     public static RenderType getGhost(Identifier texture) {
-        RenderSetup setup = RenderSetup.builder(EYES_SHADER)
-                .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
-                .withTexture("Sampler0", texture)
-                .useOverlay()
-                .setTextureTransform(GHOST_TRANSPARENCY)
-                .createRenderSetup();
-        return RenderType.create("ghost_am", setup);
+        return GHOST.apply(texture);
     }
 
     public static RenderType getEyesAlphaEnabled(Identifier locationIn) {
-        RenderSetup setup = RenderSetup.builder(EYES_SHADER)
-                .setOitPipelines(RenderPipelines.OIT_ENTITY_EMISSIVE)
-                .withTexture("Sampler0", locationIn)
-                .useLightmap()
-                .useOverlay()
-                .setTextureTransform(WORM_TRANSPARENCY)
-                .createRenderSetup();
-        return RenderType.create("eye_alpha", setup);
+        return EYES_ALPHA_ENABLED.apply(locationIn);
     }
 
-    /** Glowing eyes / beams visible through fog; matches vanilla {@link RenderTypes#eyes(Identifier)}. */
     public static RenderType getEyesNoFog(Identifier locationIn) {
-        return RenderTypes.eyes(locationIn);
+        return EYES_NO_FOG.apply(locationIn);
     }
 
     public static RenderType getSunbirdShine() {
-        return glintType("sunbird_shine", Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.GLINT_TEXTURING);
+        return SUNBIRD_SHINE;
     }
 
     private static final Function<Identifier, RenderType> UNDERMINER_TYPE = Util.memoize(
@@ -303,151 +353,10 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getGhostCrumbling(Identifier texture) {
-        return RenderTypes.crumbling(texture);
+        return GHOST_CRUMBLING.apply(texture);
     }
 
     public static RenderType getFarseerBeam() {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.ENERGY_SWIRL)
-                .setOitPipelines(RenderPipelines.OIT_ENERGY_SWIRL)
-                .withTexture("Sampler0", STATIC_TEXTURE)
-                .useLightmap()
-                .useOverlay()
-                .setLayeringTransform(net.minecraft.client.renderer.rendertype.LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-                .createRenderSetup();
-        return RenderType.create("farseer_beam", setup);
-    }
-
-    public static class BufferSource {
-        private final StagedVertexBuffer stagedVertexBuffer;
-        private final Map<RenderType, StagedVertexBuffer.Draw> draws = new HashMap<>();
-
-        public BufferSource(StagedVertexBuffer stagedVertexBuffer) {
-            this.stagedVertexBuffer = stagedVertexBuffer;
-        }
-
-        public VertexConsumer getBuffer(RenderType renderType) {
-            StagedVertexBuffer.Draw draw = draws.computeIfAbsent(renderType, rt -> {
-                VertexSorting sorting = rt.sortOnUpload() ? VertexSorting.byDistance(0.0F, 0.0F, 0.0F) : null;
-                return stagedVertexBuffer.appendDraw(rt.format(), rt.primitiveTopology(), sorting);
-            });
-            return stagedVertexBuffer.getVertexBuilder(draw);
-        }
-
-        public void endBatch(com.mojang.renderpearl.api.commands.RenderPass renderPass) {
-            if (draws.isEmpty()) {
-                return;
-            }
-            stagedVertexBuffer.upload();
-            for (Map.Entry<RenderType, StagedVertexBuffer.Draw> entry : draws.entrySet()) {
-                StagedVertexBuffer.ExecuteInfo info = stagedVertexBuffer.getExecuteInfo(entry.getValue());
-                if (info != null) {
-                    entry.getKey().prepare().drawFromBuffer(info, renderPass);
-                }
-            }
-            stagedVertexBuffer.endDraw();
-            draws.clear();
-        }
-    }
-
-    private static final class MergedVertexConsumer implements VertexConsumer {
-        private final VertexConsumer first;
-        private final VertexConsumer second;
-
-        private MergedVertexConsumer(VertexConsumer first, VertexConsumer second) {
-            this.first = first;
-            this.second = second;
-        }
-
-        @Override
-        public VertexConsumer addVertex(float x, float y, float z) {
-            this.first.addVertex(x, y, z);
-            this.second.addVertex(x, y, z);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setColor(int r, int g, int b, int a) {
-            this.first.setColor(r, g, b, a);
-            this.second.setColor(r, g, b, a);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setColor(int color) {
-            this.first.setColor(color);
-            this.second.setColor(color);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv(float u, float v) {
-            this.first.setUv(u, v);
-            this.second.setUv(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv1(int u, int v) {
-            this.first.setUv1(u, v);
-            this.second.setUv1(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv2(int u, int v) {
-            this.first.setUv2(u, v);
-            this.second.setUv2(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv3(float u, float v) {
-            this.first.setUv3(u, v);
-            this.second.setUv3(u, v);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setNormal(float x, float y, float z) {
-            this.first.setNormal(x, y, z);
-            this.second.setNormal(x, y, z);
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setLineWidth(float width) {
-            this.first.setLineWidth(width);
-            this.second.setLineWidth(width);
-            return this;
-        }
-    }
-
-    public static VertexConsumer createMergedVertexConsumer(VertexConsumer consumer1, VertexConsumer consumer2) {
-        VertexConsumer vertexConsumer = consumer2;
-        if (!encounteredMultiConsumerError) {
-            try {
-                vertexConsumer = new MergedVertexConsumer(consumer1, consumer2);
-            } catch (Exception e) {
-                AlexsMobs.LOGGER.warn("Encountered issue mixing two render types together. Likely an issue with Optifine or other rendering mod. This warning will only display once.");
-                encounteredMultiConsumerError = true;
-            }
-        }
-        return vertexConsumer;
-    }
-
-    /** Replaces removed {@code ItemRenderer#getFoilBuffer} for entity cutouts (e.g. kangaroo armor). */
-    public static VertexConsumer entityFoilBuffer(BufferSource buffer, RenderType base, boolean foil) {
-        if (!foil) {
-            return buffer.getBuffer(base);
-        }
-        return createMergedVertexConsumer(buffer.getBuffer(base), buffer.getBuffer(RenderTypes.entitySolidGlint(net.minecraft.client.renderer.feature.ItemFeatureRenderer.ENCHANTED_GLINT_ITEM)));
-    }
-
-    /** Replaces removed {@code ItemRenderer#getArmorFoilBuffer} for armor cutouts. */
-    public static VertexConsumer armorFoilBuffer(BufferSource buffer, RenderType base, boolean foil) {
-        if (!foil) {
-            return buffer.getBuffer(base);
-        }
-        return createMergedVertexConsumer(buffer.getBuffer(base), buffer.getBuffer(RenderTypes.trimmedArmorGlint()));
+        return FARSEER_BEAM;
     }
 }

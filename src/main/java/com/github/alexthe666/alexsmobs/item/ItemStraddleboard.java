@@ -38,10 +38,6 @@ public class ItemStraddleboard extends Item {
         return stack.has(DataComponents.DYED_COLOR);
     }
 
-    public int getEnchantmentValue() {
-        return 1;
-    }
-
     public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
         ItemStack itemstack = playerIn.getItemInHand(handIn);
         HitResult raytraceresult = getPlayerPOVHitResult(worldIn, playerIn, ClipContext.Fluid.ANY);

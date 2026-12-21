@@ -64,7 +64,7 @@ public class EntityEnderiophage extends Animal implements Enemy {
     private static final EntityDataAccessor<Float> PHAGE_SCALE = SynchedEntityData.defineId(EntityEnderiophage.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(EntityEnderiophage.class, EntityDataSerializers.INT);
     private static final Predicate<LivingEntity> ENDERGRADE_OR_INFECTED = (entity) -> {
-        return entity instanceof EntityEndergrade || entity.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU));
+        return entity instanceof EntityEndergrade || entity.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU));
     };
     public float prevPhagePitch;
     public float tentacleAngle;
@@ -253,18 +253,18 @@ public class EntityEnderiophage extends Animal implements Enemy {
                             } else {
                                 if (random.nextInt(3) == 0) {
                                     if (!this.isMissingEye()) {
-                                        if (target.getEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU)) == null) {
-                                            target.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU), 12000));
+                                        if (target.getEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU)) == null) {
+                                            target.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU), 12000));
                                         } else {
-                                            MobEffectInstance inst = target.getEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU));
+                                            MobEffectInstance inst = target.getEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU));
                                             int duration = 12000;
                                             int level = 0;
                                             if (inst != null) {
                                                 duration = inst.getDuration();
                                                 level = inst.getAmplifier();
                                             }
-                                            target.removeEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU));
-                                            target.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU), duration, Math.min(level + 1, 4)));
+                                            target.removeEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU));
+                                            target.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU), duration, Math.min(level + 1, 4)));
                                         }
                                         this.heal(5);
                                         this.gameEvent(GameEvent.ENTITY_INTERACT);
@@ -539,10 +539,6 @@ public class EntityEnderiophage extends Animal implements Enemy {
 
     public void decrementPhagePitch(float pitch) {
         entityData.set(PHAGE_PITCH, getPhagePitch() - pitch);
-    }
-
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.8F;
     }
 
     @Nullable

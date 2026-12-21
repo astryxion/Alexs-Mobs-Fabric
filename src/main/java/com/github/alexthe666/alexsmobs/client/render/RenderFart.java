@@ -47,7 +47,7 @@ public class RenderFart extends EntityRenderer<EntityFart, EntityRenderState> {
         int packedLightIn = state.lightCoords;
         collector.submitCustomGeometry(matrixStackIn, RenderTypes.entityTranslucent(FART_TEXTURE), (pose, ivertexbuilder) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
-                MODEL.renderToBuffer(s, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, -1))
+                MODEL.renderToBuffer(s, ivertexbuilder, packedLightIn, OverlayTexture.NO_OVERLAY, AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha)))
         );
         matrixStackIn.popPose();
         super.submit(state, matrixStackIn, collector, cameraState);

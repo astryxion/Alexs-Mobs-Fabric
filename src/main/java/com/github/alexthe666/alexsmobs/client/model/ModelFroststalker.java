@@ -244,10 +244,10 @@ public class ModelFroststalker extends AlexAdvancedEntityModel<EntityFroststalke
         float spikeProgress = entityIn.prevSpikeShakeProgress + (entityIn.spikeShakeProgress - entityIn.prevSpikeShakeProgress) * partialTick;
         AdvancedModelBox[] tailBoxes = new AdvancedModelBox[]{tail1, tail2};
         this.chainSwing(tailBoxes, idleSpeed, idleDegree * 0.3F, -2F, ageInTicks, 1.0F);
-        // TODO 1.21: Citadel API changed - this.walk(neck);
+        this.walk(neck, idleSpeed * 0.4F, idleDegree * 0.2F, false, 1F, -0.01F, ageInTicks, 1);
         this.walk(head, idleSpeed * 0.4F, idleDegree * 0.2F, true, 1F, -0.01F, ageInTicks, 1);
         this.chainSwing(tailBoxes, walkSpeed, walkDegree, -3, limbSwing, limbSwingAmount);
-        // TODO 1.21: Citadel API changed - this.walk(body);
+        this.walk(body, walkSpeed, walkDegree * 0.1F, false, -1F, 0F, limbSwing, limbSwingAmount * bipedProgress * 0.2F);
         this.walk(legleft, walkSpeed, walkDegree * 1.85F, false, 3F, 0F, limbSwing, limbSwingAmount);
         this.walk(legright, walkSpeed, walkDegree * 1.85F, true, 3F, 0F, limbSwing, limbSwingAmount);
         this.walk(armleft, walkSpeed, walkDegree * 1.85F, true, 2F, 0F, limbSwing, limbSwingAmount * quadProgress * 0.2F);
@@ -288,7 +288,7 @@ public class ModelFroststalker extends AlexAdvancedEntityModel<EntityFroststalke
         progressRotationPrev(tail1, tackleProgress, Maths.rad(30), 0, 0, 5F);
         progressRotationPrev(jaw, tackleProgress, Maths.rad(20), 0, 0, 5F);
         this.chainSwing(tailBoxes, spikeSpeed, spikeDegree, 0, ageInTicks, spikeProgress * 0.2F);
-        // TODO 1.21: Citadel API changed - this.flap(body);
+        this.flap(body, spikeSpeed, spikeDegree, false, 0F, 0F, ageInTicks, spikeProgress * 0.2F);
         this.flap(neck, spikeSpeed, spikeDegree, false, 1F, 0F, ageInTicks, spikeProgress * 0.2F);
         this.flap(head, spikeSpeed, spikeDegree, true, 2F, 0F, ageInTicks, spikeProgress * 0.2F);
         this.swing(body, spikeSpeed, spikeDegree * 0.5F, false, 1F, 0F, ageInTicks, spikeProgress * 0.2F);

@@ -62,9 +62,9 @@ public class RenderAlligatorSnappingTurtle
             }
             float mossAlpha = 0.15F * Mth.clamp(entity.getMoss(), 0, 10);
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
-            int color = ARGB.colorFromFloat(1.0F, 1.0F, 1.0F, Math.min(1.0F, mossAlpha));
+            int color = ARGB.colorFromFloat(Math.min(1.0F, mossAlpha), 1.0F, 1.0F, 1.0F);
             this.getParentModel().setupAnim(state);
-            bufferIn.submitCustomGeometry(matrixStackIn, AMRenderTypes.getEyesNoFog(TEXTURE_MOSS), (pose, mossbuffer) -> {
+            bufferIn.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityTranslucent(TEXTURE_MOSS), (pose, mossbuffer) -> {
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);

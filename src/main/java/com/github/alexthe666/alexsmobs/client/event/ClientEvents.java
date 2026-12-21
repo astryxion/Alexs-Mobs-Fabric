@@ -29,17 +29,23 @@ import com.github.alexthe666.citadel.client.event.EventGetOutlineColor;
 import com.github.alexthe666.citadel.client.event.EventGetStarBrightness;
 import com.github.alexthe666.citadel.client.event.EventPosePlayerHand;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionHand;
@@ -54,6 +60,9 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.EntityHitResult;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 public class ClientEvents {
 
     private static final ClientEvents INSTANCE = new ClientEvents();
@@ -68,11 +77,13 @@ public class ClientEvents {
         EventPosePlayerHand.EVENT.register(this::onPoseHand);
         EventGetFluidRenderType.EVENT.register(this::onGetFluidRenderType);
         ClientTickEvents.START_CLIENT_TICK.register(client -> this.clientTick());
+        HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "farseer_static"), this::renderStaticOverlay);
     }
 
 
     private static final Identifier ROCKY_CHESTPLATE_TEXTURE = Identifier.parse("alexsmobs:textures/armor/rocky_chestplate.png");
     private static final ModelRockyChestplateRolling ROCKY_CHESTPLATE_MODEL = new ModelRockyChestplateRolling();
+    private static final Map<LivingEntity, double[]> ROLL_DISTANCE = new WeakHashMap<>();
 
     private boolean previousLavaVision = false;
     public long lastStaticTick = -1;
@@ -158,7 +169,7 @@ public class ClientEvents {
             float limbSwing = state.walkAnimationPos - state.walkAnimationSpeed * (1.0F - partialTick);
             float limbSwingAmount = state.walkAnimationSpeed;
             float yRot = state.bodyRot;
-            float roll = state.walkAnimationPos;
+            float roll = rollDistance(entity, partialTick);
             int packedLight = state.lightCoords;
             boolean foil = entity.getItemBySlot(EquipmentSlot.CHEST).hasFoil();
             poseStack.translate(0.0D, entity.getBbHeight() - entity.getBbHeight() * 0.5F, 0.0D);
@@ -166,25 +177,37 @@ public class ClientEvents {
             poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
             poseStack.rotate(Axis.XP.rotationDegrees(100F * roll));
             ROCKY_CHESTPLATE_MODEL.setupAnim(entity, limbSwing, limbSwingAmount, entity.tickCount + partialTick, 0, 0);
-            collector.submitCustomGeometry(poseStack, RenderTypes.armorCutoutNoCull(ROCKY_CHESTPLATE_TEXTURE), (pose, vertexConsumer) -> {
+            collector.submitCustomGeometry(poseStack, foil ? RenderTypes.armorCutoutNoCullGlint(ROCKY_CHESTPLATE_TEXTURE) : RenderTypes.armorCutoutNoCull(ROCKY_CHESTPLATE_TEXTURE), (pose, vertexConsumer) -> {
                 PoseStack local = new PoseStack();
                 local.pushPose();
                 local.last().set(pose);
                 ROCKY_CHESTPLATE_MODEL.renderToBuffer(local, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -1);
                 local.popPose();
             });
-            if (foil) {
-                collector.submitCustomGeometry(poseStack, RenderTypes.trimmedArmorGlint(), (pose, vertexConsumer) -> {
-                    PoseStack local = new PoseStack();
-                    local.pushPose();
-                    local.last().set(pose);
-                    ROCKY_CHESTPLATE_MODEL.renderToBuffer(local, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -1);
-                    local.popPose();
-                });
-            }
         } finally {
             poseStack.popPose();
         }
+    }
+
+    private static float rollDistance(LivingEntity entity, float partialTick) {
+        double x = Mth.lerp(partialTick, entity.xo, entity.getX());
+        double z = Mth.lerp(partialTick, entity.zo, entity.getZ());
+        double[] last = ROLL_DISTANCE.computeIfAbsent(entity, e -> new double[]{x, z, 0.0D});
+        last[2] += Math.hypot(x - last[0], z - last[1]) * 0.6D;
+        last[0] = x;
+        last[1] = z;
+        return (float) last[2];
+    }
+
+    public void renderStaticOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+        Minecraft mc = Minecraft.getInstance();
+        if (renderStaticScreenFor <= 0 || mc.level == null) {
+            return;
+        }
+        float ageInTicks = mc.level.getGameTime() + deltaTracker.getGameTimeDeltaPartialTick(true);
+        float staticIndexX = (float) Math.sin(ageInTicks * 0.2F) * 2;
+        float staticIndexY = (float) Math.cos(ageInTicks * 0.2F + 3F) * 2;
+        graphics.blit(RenderPipelines.GUI_TEXTURED, AMRenderTypes.STATIC_TEXTURE, 0, 0, 10 * staticIndexX, 10 * staticIndexY, graphics.guiWidth(), graphics.guiHeight(), 40, 10, 8, 8, ARGB.white(renderStaticScreenFor / 60F));
     }
 
     private static void tickClinging() {
@@ -253,14 +276,6 @@ public class ClientEvents {
 
     private void updateAllChunks() {
     }
-
-    //     // public void onRenderNameplate(RenderNameTagEvent event) {
-    //     if (Minecraft.getInstance().getCameraEntity() instanceof EntityBaldEagle && event.getEntity() == Minecraft.getInstance().player) {
-    //         if (Minecraft.getInstance().hasSingleplayerServer()) {
-    //             event.setResult(net.neoforged.neoforge.common.util.TriState.FALSE);
-    //         }
-    //     }
-    // }
 
 
         public void onGetFluidRenderType(EventGetFluidRenderType event) {

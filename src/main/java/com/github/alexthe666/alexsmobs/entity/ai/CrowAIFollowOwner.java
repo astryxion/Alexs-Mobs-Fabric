@@ -173,7 +173,7 @@ public class CrowAIFollowOwner extends Goal {
     }
 
     private boolean isTeleportFriendlyBlock(BlockPos p_226329_1_) {
-        PathType lvt_2_1_ = PathType.WALKABLE; // TODO 1.21: WalkNodeEvaluator API changed
+        PathType lvt_2_1_ = net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(this.crow, p_226329_1_);
         if (lvt_2_1_ != PathType.WALKABLE) {
             return false;
         } else {

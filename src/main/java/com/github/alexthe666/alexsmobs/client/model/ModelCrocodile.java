@@ -267,7 +267,7 @@ public class ModelCrocodile extends AlexAdvancedEntityModel<EntityCrocodile> {
             this.swing(head, swimSpeed, swimDegree * 0.3F, true, 2F, 0F, limbSwing, limbSwingAmount);
             this.chainSwing(tailBoxes, swimSpeed, swimDegree * 2F, -2.5F, limbSwing, limbSwingAmount);
         } else {
-            // TODO 1.21: Citadel API changed - this.walk(right_arm);
+            this.walk(right_arm, walkSpeed, walkDegree, false, 0F, 0.25F, limbSwing, limbSwingAmount);
             this.walk(left_arm, walkSpeed, walkDegree, true, 0F, -0.25F, limbSwing, limbSwingAmount);
             this.walk(right_leg, walkSpeed, walkDegree, true, 0F, 0.25F, limbSwing, limbSwingAmount);
             this.walk(left_leg, walkSpeed, walkDegree, false, 0F, -0.25F, limbSwing, limbSwingAmount);
@@ -276,7 +276,7 @@ public class ModelCrocodile extends AlexAdvancedEntityModel<EntityCrocodile> {
             this.chainSwing(tailBoxes, walkSpeed, walkDegree * 0.3F, -2.5F, limbSwing, limbSwingAmount);
         }
         if (baskProgress > 0) {
-            // TODO 1.21: Citadel API changed - this.walk(head);
+            this.walk(head, 0.1F, 0.1F, false, 1F, 0.1F, ageInTicks, 1);
             this.jaw.rotateAngleX = -head.rotateAngleX;
 
         }

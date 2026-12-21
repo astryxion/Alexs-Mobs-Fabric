@@ -39,22 +39,13 @@ public class LayerTusklinGear extends RenderLayer<LivingEntityRenderState, Citad
         }
         if (!entity.getShoeStack().isEmpty()) {
             boolean foil = entity.getShoeStack().hasFoil();
-            collector.submitCustomGeometry(matrixStackIn, RenderTypes.armorCutoutNoCull(TEXTURE_SHOES), (pose, vc) -> {
+            collector.submitCustomGeometry(matrixStackIn, foil ? RenderTypes.armorCutoutNoCullGlint(TEXTURE_SHOES) : RenderTypes.armorCutoutNoCull(TEXTURE_SHOES), (pose, vc) -> {
                 PoseStack stack = new PoseStack();
                 stack.pushPose();
                 stack.last().set(pose);
                 this.getParentModel().renderCitadelToBuffer(state, stack, vc, packedLightIn, overlay, -1);
                 stack.popPose();
             });
-            if (foil) {
-                collector.submitCustomGeometry(matrixStackIn, RenderTypes.trimmedArmorGlint(), (pose, vc) -> {
-                    PoseStack stack = new PoseStack();
-                    stack.pushPose();
-                    stack.last().set(pose);
-                    this.getParentModel().renderCitadelToBuffer(state, stack, vc, packedLightIn, overlay, -1);
-                    stack.popPose();
-                });
-            }
         }
     }
 }

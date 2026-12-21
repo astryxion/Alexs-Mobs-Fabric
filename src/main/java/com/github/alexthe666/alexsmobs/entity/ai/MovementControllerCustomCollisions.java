@@ -86,7 +86,7 @@ public class MovementControllerCustomCollisions extends MoveControl {
         PathNavigation pathnavigator = this.mob.getNavigation();
         if (pathnavigator != null) {
             NodeEvaluator nodeprocessor = pathnavigator.getNodeEvaluator();
-            if (nodeprocessor != null && PathType.WALKABLE /* TODO: getBlockPathType API changed in 1.21 */ != PathType.WALKABLE) {
+            if (nodeprocessor != null && nodeprocessor.getPathType(this.mob, net.minecraft.core.BlockPos.containing(this.mob.getX() + p_234024_1_, this.mob.getBlockY(), this.mob.getZ() + p_234024_2_)) != PathType.WALKABLE) {
                 return false;
             }
         }

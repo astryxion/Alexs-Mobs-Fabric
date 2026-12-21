@@ -91,7 +91,7 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     @Override
     protected EntityDimensions getDefaultDimensions(Pose poseIn) {
-        return this.isTail() ? TAIL_SIZE.scale(getScale()) : super.getDefaultDimensions(poseIn);
+        return (this.isTail() ? TAIL_SIZE : super.getDefaultDimensions(poseIn)).scale(getWormScale() + 0.5F);
     }
 
     public float getWormScale() {
@@ -100,11 +100,6 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     public void setWormScale(float scale) {
         this.entityData.set(WORM_SCALE, scale);
-    }
-
-    @Override
-    protected float sanitizeScale(float scale) {
-        return scale * (getWormScale() + 0.5F);
     }
 
     @Override
@@ -202,7 +197,7 @@ public class EntityVoidWormPart extends LivingEntity implements IHurtableMultipa
 
     @Override
     public void tick() {
-        // isInsidePortal removed in 1.21
+        this.portalProcess = null;
         prevWormAngle = this.getWormAngle();
         prevWormYaw = this.entityData.get(WORM_YAW);
         this.setDeltaMovement(Vec3.ZERO);

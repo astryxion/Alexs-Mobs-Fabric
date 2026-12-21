@@ -111,13 +111,16 @@ public class EntityTendonSegment  extends Entity {
                         Entity entity = getCreatorEntity();
                         if (entity instanceof LivingEntity livingShooter) {
                             if (current != creator && this.level() instanceof ServerLevel serverLevel) {
-                                float dmg = (float) getDamageFor((LivingEntity) creator, (LivingEntity) entity);
                                 DamageSource src = damageSources().mobProjectile(this, livingShooter);
+                                ItemStack whipStack = livingShooter.getMainHandItem().is(AMItemRegistry.TENDON_WHIP) ? livingShooter.getMainHandItem() : livingShooter.getOffhandItem();
+                                float dmg = (float) this.getBaseDamage();
+                                if (whipStack.is(AMItemRegistry.TENDON_WHIP)) {
+                                    dmg = EnchantmentHelper.modifyDamage(serverLevel, whipStack, current, src, dmg);
+                                }
                                 boolean didHurt = current instanceof LivingEntity targetLiving
                                         ? targetLiving.hurtServer(serverLevel, src, dmg)
                                         : current.hurtOrSimulate(src, dmg);
                                 if (didHurt) {
-                                    ItemStack whipStack = livingShooter.getMainHandItem().is(AMItemRegistry.TENDON_WHIP) ? livingShooter.getMainHandItem() : livingShooter.getOffhandItem();
                                     if (whipStack.is(AMItemRegistry.TENDON_WHIP)) {
                                         EnchantmentHelper.doPostAttackEffectsWithItemSource(serverLevel, current, src, whipStack);
                                     }
@@ -163,15 +166,6 @@ public class EntityTendonSegment  extends Entity {
             return true;
         }
         return creator.getLastHurtMob() != null && creator.getLastHurtMob().getUUID().equals(entity.getUUID()) || creator.getLastHurtByMob() != null && creator.getLastHurtByMob().getUUID().equals(entity.getUUID());
-    }
-
-    private double getDamageFor(LivingEntity creator, LivingEntity entity) {
-        ItemStack stack = creator.getItemInHand(InteractionHand.MAIN_HAND).is(AMItemRegistry.TENDON_WHIP) ? creator.getItemInHand(InteractionHand.MAIN_HAND) : creator.getItemInHand(InteractionHand.OFF_HAND);
-        double dmg = this.getBaseDamage();
-        if(stack.is(AMItemRegistry.TENDON_WHIP)){
-            // getDamageBonus API changed in 1.21 - using base damage only
-        }
-        return dmg;
     }
 
     private double getDamageForItem(ItemStack itemStack) {

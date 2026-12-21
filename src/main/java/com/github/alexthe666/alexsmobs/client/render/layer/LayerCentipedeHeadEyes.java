@@ -26,12 +26,11 @@ public class LayerCentipedeHeadEyes extends RenderLayer<LivingEntityRenderState,
             return;
         }
         int overlay = LivingEntityRenderer.getOverlayCoords(renderState, 0.0F);
-        this.getParentModel().setupAnim(renderState);
         bufferIn.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(TEXTURE), (pose, consumer) -> {
             PoseStack stack = new PoseStack();
             stack.pushPose();
             stack.last().set(pose);
-            this.getParentModel().renderCitadelToBuffer(stack, consumer, packedLightIn, overlay, -1);
+            this.getParentModel().renderCitadelToBuffer(renderState, stack, consumer, packedLightIn, overlay, -1);
             stack.popPose();
         });
     }

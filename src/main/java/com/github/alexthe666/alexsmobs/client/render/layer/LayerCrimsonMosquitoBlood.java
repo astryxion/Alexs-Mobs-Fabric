@@ -27,12 +27,11 @@ public class LayerCrimsonMosquitoBlood extends RenderLayer<LivingEntityRenderSta
             return;
         }
         int overlay = LivingEntityRenderer.getOverlayCoords(renderState, 0.0F);
-        this.getParentModel().setupAnim(renderState);
         bufferIn.submitCustomGeometry(matrixStackIn, RenderTypes.eyes(entitylivingbaseIn.isSick() ? TEXTURE_SICK : TEXTURE), (pose, consumer) -> {
             PoseStack stack = new PoseStack();
             stack.pushPose();
             stack.last().set(pose);
-            this.getParentModel().renderCitadelToBuffer(stack, consumer, packedLightIn, overlay, -1);
+            this.getParentModel().renderCitadelToBuffer(renderState, stack, consumer, packedLightIn, overlay, -1);
             stack.popPose();
         });
     }

@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -79,13 +80,16 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
         collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE), (pose, consumer) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
                 MODEL.renderToBuffer(s, consumer, finalLight, combinedOverlayIn, -1)));
-        collector.submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE), (pose, consumer) ->
+        int glowColor = ARGB.white(0.5F + (float) Math.sin((partialTicks + tileEntityIn.ticksExisted) * 0.05F) * 0.25F);
+        collector.order(1).submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE), (pose, consumer) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
-                MODEL.renderToBuffer(s, consumer, 240, combinedOverlayIn, -1)));
+                MODEL.renderToBuffer(s, consumer, 240, combinedOverlayIn, glowColor)));
         OVERLAY_MODEL.animate(tileEntityIn, partialTicks);
-        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(OVERLAY), (pose, staticyOverlay) ->
+        SubmitNodeCollector.CustomGeometryRenderer overlayGeometry = (pose, staticyOverlay) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
-                OVERLAY_MODEL.renderToBuffer(s, staticyOverlay, finalLight, OverlayTexture.NO_OVERLAY, -1)));
+                OVERLAY_MODEL.renderToBuffer(s, staticyOverlay, finalLight, OverlayTexture.NO_OVERLAY, -1));
+        collector.submitCustomGeometry(poseStack, AMRenderTypes.entityCutoutNoCull(OVERLAY), overlayGeometry);
+        collector.order(1).submitCustomGeometry(poseStack, AMRenderTypes.STATIC_PORTAL, overlayGeometry);
         poseStack.popPose();
         poseStack.popPose();
     }

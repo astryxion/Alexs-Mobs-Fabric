@@ -22,6 +22,8 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -71,7 +73,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
 
     public static final Animation ANIMATION_BITE = Animation.create(13);
     protected static final EntityDimensions QUEEN_SIZE = EntityDimensions.fixed(1.25F, 0.98F);
-    public static final Identifier QUEEN_LOOT = Identifier.fromNamespaceAndPath("alexsmobs", "entities/leafcutter_ant_queen");
+    public static final ResourceKey<LootTable> QUEEN_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/leafcutter_ant_queen"));
     private static final EntityDataAccessor<Optional<BlockPos>> LEAF_HARVESTED_POS = SynchedEntityData.defineId(EntityLeafcutterAnt.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final EntityDataAccessor<Optional<BlockState>> LEAF_HARVESTED_STATE = SynchedEntityData.defineId(EntityLeafcutterAnt.class, EntityDataSerializers.OPTIONAL_BLOCK_STATE);
     private static final EntityDataAccessor<Boolean> HAS_LEAF = SynchedEntityData.defineId(EntityLeafcutterAnt.class, EntityDataSerializers.BOOLEAN);
@@ -111,11 +113,13 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
         super.setTarget(entitylivingbaseIn);
     }
 
-    // TODO 1.21: getDefaultLootTable now returns ResourceKey<LootTable>
-    // @Nullable
-    //     protected Identifier getDefaultLootTable() {
-    //         return this.isQueen() ? QUEEN_LOOT : super.getDefaultLootTable();
-    //     }
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        if (this.isQueen()) {
+            this.dropFromLootTable(level, source, playerKilled, QUEEN_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
+    }
 
     private void switchNavigator(boolean rightsideUp) {
         if (rightsideUp) {
@@ -458,7 +462,7 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
 
     @Override
     protected float sanitizeScale(float scale) {
-        return scale * this.getAntScale() * (this.isBaby() ? 0.5F : 1.0F);
+        return scale * this.getAntScale();
     }
 
     public void setAntScale(float scale) {

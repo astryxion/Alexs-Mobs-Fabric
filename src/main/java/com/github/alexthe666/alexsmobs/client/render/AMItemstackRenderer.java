@@ -383,15 +383,10 @@ public final class AMItemstackRenderer implements SpecialModelRenderer<AMItemsta
             }
             matrixStackIn.translate(0.4F, -0.75F, 0.5F);
             matrixStackIn.rotate(Axis.YP.rotationDegrees(-180));
-            RenderType cutout = AMRenderTypes.entityCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE);
+            RenderType cutout = stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(SHIELD_OF_THE_DEEP_TEXTURE) : AMRenderTypes.entityCutoutNoCull(SHIELD_OF_THE_DEEP_TEXTURE);
             bufferIn.submitCustomGeometry(matrixStackIn, cutout, (pose, consumer) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
                     SHIELD_OF_THE_DEEP_MODEL.renderToBuffer(s, consumer, combinedLightIn, combinedOverlayIn, -1)));
-            if (stack.hasFoil()) {
-                bufferIn.submitCustomGeometry(matrixStackIn, RenderTypes.entitySolidGlint(net.minecraft.client.renderer.feature.ItemFeatureRenderer.ENCHANTED_GLINT_ITEM), (pose, consumer) ->
-                    AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
-                        SHIELD_OF_THE_DEEP_MODEL.renderToBuffer(s, consumer, combinedLightIn, combinedOverlayIn, -1)));
-            }
             matrixStackIn.popPose();
         }
         if (stack.getItem() == AMItemRegistry.MYSTERIOUS_WORM) {

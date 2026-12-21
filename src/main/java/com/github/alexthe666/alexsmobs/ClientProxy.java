@@ -63,7 +63,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleGroupRegistry;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -341,22 +343,13 @@ public class ClientProxy extends CommonProxy {
             if (texture == null) {
                 return;
             }
-            vertexConsumers.submitCustomGeometry(matrices, RenderTypes.armorCutoutNoCull(texture), (pose, vc) -> {
+            vertexConsumers.submitCustomGeometry(matrices, stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.armorCutoutNoCull(texture), (pose, vc) -> {
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
                 renderHumanoidArmorPart(stackPose, vc, light, humanoidModel, slot, stack);
                 stackPose.popPose();
             });
-            if (stack.hasFoil()) {
-                vertexConsumers.submitCustomGeometry(matrices, RenderTypes.trimmedArmorGlint(), (pose, vc) -> {
-                    PoseStack stackPose = new PoseStack();
-                    stackPose.pushPose();
-                    stackPose.last().set(pose);
-                    renderHumanoidArmorPart(stackPose, vc, light, humanoidModel, slot, stack);
-                    stackPose.popPose();
-                });
-            }
         }, AMItemRegistry.ROADDRUNNER_BOOTS,
                 AMItemRegistry.CROCODILE_CHESTPLATE,
                 AMItemRegistry.CENTIPEDE_LEGGINGS,
@@ -549,13 +542,6 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
-    public void updateBiomeVisuals(int x, int z) {
-        var client = Minecraft.getInstance();
-        if (client.level != null && client.levelRenderer != null) {
-            client.levelRenderer.invalidateCompiledGeometry(client.level, client.options, client.gameRenderer.mainCamera(), client.getBlockColors());
-        }
-    }
-
     private static void setupParticles() {
         ParticleProviderRegistry registry = ParticleProviderRegistry.getInstance();
         AlexsMobs.LOGGER.debug("Registered particle factories");
@@ -579,6 +565,8 @@ public class ClientProxy extends CommonProxy {
         registry.register(AMParticleRegistry.BEAR_FREDDY, new ParticleBearFreddy.Factory());
         registry.register(AMParticleRegistry.SUNBIRD_FEATHER, ParticleSunbirdFeather.Factory::new);
         registry.register(AMParticleRegistry.STATIC_SPARK, new ParticleStaticSpark.Factory());
+        ParticleGroupRegistry.register(ParticleStaticSpark.GROUP, ParticleStaticSpark.Group::new);
+        ParticleGroupRegistry.registerOrdering(ParticleRenderType.SINGLE_QUADS, ParticleStaticSpark.GROUP);
         registry.register(AMParticleRegistry.SKULK_BOOM, new ParticleSkulkBoom.Factory());
         registry.register(AMParticleRegistry.BIRD_SONG, ParticleBirdSong.Factory::new);
     }
@@ -590,6 +578,9 @@ public class ClientProxy extends CommonProxy {
             return;
         }
         minecraft.getTextureManager().getTexture(ParticleSkulkBoom.TEXTURE);
+        for (Identifier texture : ParticleStaticSpark.TEXTURES) {
+            minecraft.getTextureManager().getTexture(texture);
+        }
     }
 
 

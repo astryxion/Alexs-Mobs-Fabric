@@ -1,5 +1,6 @@
 package com.github.alexthe666.alexsmobs.client.render.layer;
 
+import com.github.alexthe666.alexsmobs.client.render.AMColorUtil;
 import com.github.alexthe666.alexsmobs.client.AlexsMobsClientKeys;
 import com.github.alexthe666.alexsmobs.client.render.AMRenderTypes;
 import com.github.alexthe666.alexsmobs.client.model.AlexAdvancedEntityModel;
@@ -34,7 +35,7 @@ public class LayerWarpedToadGlow extends RenderLayer<LivingEntityRenderState, Ci
         PoseStack citadelPoseStack = new PoseStack();
         collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getEyesFlickering(entitylivingbaseIn.isBlinking() ? TEXTURE_BLINKING : TEXTURE, 0), (pose, ivertexbuilder) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                        this.getParentModel().renderCitadelToBuffer(state, scratch, ivertexbuilder, 240, overlay, -1)
+                        this.getParentModel().renderCitadelToBuffer(state, scratch, ivertexbuilder, 240, overlay, AMColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha))
                 )
         );
     }

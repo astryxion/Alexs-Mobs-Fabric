@@ -18,7 +18,6 @@ public final class AMNetworking {
         PayloadTypeRegistry.clientboundPlay().register(MessageMosquitoMountPlayer.ID, MessageMosquitoMountPlayer.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(MessageCrowMountPlayer.ID, MessageCrowMountPlayer.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(MessageCrowDismount.ID, MessageCrowDismount.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(MessageMungusBiomeChange.ID, MessageMungusBiomeChange.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(MessageUpdateCapsid.ID, MessageUpdateCapsid.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(MessageKangarooInventorySync.ID, MessageKangarooInventorySync.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(MessageKangarooEat.ID, MessageKangarooEat.CODEC);
