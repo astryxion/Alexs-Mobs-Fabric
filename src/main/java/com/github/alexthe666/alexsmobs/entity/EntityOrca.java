@@ -336,10 +336,6 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
         return this.getMaxAirSupply();
     }
 
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.0F;
-    }
-
     public int getMaxHeadXRot() {
         return 1;
     }

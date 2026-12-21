@@ -6,6 +6,7 @@
   "client": [
     "LivingEntityRendererMixin",
     "LivingEntityRendererAccessor",
+    "client.CameraMixin",
     "client.FogRendererMixin",
     "client.MinecraftAttackMixin",
     "client.ItemInHandRendererMixin"

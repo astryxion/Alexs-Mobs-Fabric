@@ -204,7 +204,7 @@ public class AlexsMobs implements ModInitializer {
     }
 
     private static final int ID_MOSQUITO_MOUNT = 0, ID_MOSQUITO_DISMOUNT = 1, ID_HURT_MULTIPART = 2, ID_CROW_MOUNT = 3, ID_CROW_DISMOUNT = 4;
-    private static final int ID_MUNGUS_BIOME = 5, ID_KANGAROO_SYNC = 6, ID_KANGAROO_EAT = 7, ID_UPDATE_CAPSID = 8, ID_SWING_ARM = 9;
+    private static final int ID_KANGAROO_SYNC = 6, ID_KANGAROO_EAT = 7, ID_UPDATE_CAPSID = 8, ID_SWING_ARM = 9;
     private static final int ID_EAGLE_CONTROLS = 10, ID_SYNC_ENTITY_POS = 11, ID_TARANTULA_STING = 12, ID_START_DANCING = 13, ID_INTERACT_MULTIPART = 14;
     private static final int ID_VISUAL_FLAG = 15, ID_PUPFISH_CHUNK = 16, ID_TRANSMUTABLES = 17, ID_TRANSMUTE_MENU = 18, ID_SYNC_ENTITY_DATA = 19;
 
@@ -222,7 +222,6 @@ public class AlexsMobs implements ModInitializer {
                     case ID_HURT_MULTIPART -> MessageHurtMultipart.Handler.handle(MessageHurtMultipart.read(buf), sup);
                     case ID_CROW_MOUNT -> MessageCrowMountPlayer.Handler.handle(MessageCrowMountPlayer.read(buf), sup);
                     case ID_CROW_DISMOUNT -> MessageCrowDismount.Handler.handle(MessageCrowDismount.read(buf), sup);
-                    case ID_MUNGUS_BIOME -> MessageMungusBiomeChange.Handler.handle(MessageMungusBiomeChange.read(buf), sup);
                     case ID_KANGAROO_SYNC -> MessageKangarooInventorySync.Handler.handle(MessageKangarooInventorySync.read(buf, reg), sup);
                     case ID_KANGAROO_EAT -> MessageKangarooEat.Handler.handle(MessageKangarooEat.read(buf, reg), sup);
                     case ID_UPDATE_CAPSID -> MessageUpdateCapsid.Handler.handle(MessageUpdateCapsid.read(buf, reg), sup);
@@ -251,7 +250,6 @@ public class AlexsMobs implements ModInitializer {
             case ID_HURT_MULTIPART -> MessageHurtMultipart.Handler.handle(MessageHurtMultipart.read(buf), sup);
             case ID_CROW_MOUNT -> MessageCrowMountPlayer.Handler.handle(MessageCrowMountPlayer.read(buf), sup);
             case ID_CROW_DISMOUNT -> MessageCrowDismount.Handler.handle(MessageCrowDismount.read(buf), sup);
-            case ID_MUNGUS_BIOME -> MessageMungusBiomeChange.Handler.handle(MessageMungusBiomeChange.read(buf), sup);
             case ID_KANGAROO_SYNC -> MessageKangarooInventorySync.Handler.handle(MessageKangarooInventorySync.read(buf, registryAccess), sup);
             case ID_KANGAROO_EAT -> MessageKangarooEat.Handler.handle(MessageKangarooEat.read(buf, registryAccess), sup);
             case ID_UPDATE_CAPSID -> MessageUpdateCapsid.Handler.handle(MessageUpdateCapsid.read(buf, registryAccess), sup);
@@ -273,7 +271,6 @@ public class AlexsMobs implements ModInitializer {
         else if (message instanceof MessageHurtMultipart m) { buf.writeVarInt(ID_HURT_MULTIPART); MessageHurtMultipart.write(m, buf); }
         else if (message instanceof MessageCrowMountPlayer m) { buf.writeVarInt(ID_CROW_MOUNT); MessageCrowMountPlayer.write(m, buf); }
         else if (message instanceof MessageCrowDismount m) { buf.writeVarInt(ID_CROW_DISMOUNT); MessageCrowDismount.write(m, buf); }
-        else if (message instanceof MessageMungusBiomeChange m) { buf.writeVarInt(ID_MUNGUS_BIOME); MessageMungusBiomeChange.write(m, buf); }
         else if (message instanceof MessageKangarooInventorySync m) { buf.writeVarInt(ID_KANGAROO_SYNC); MessageKangarooInventorySync.write(m, buf, registryAccess); }
         else if (message instanceof MessageKangarooEat m) { buf.writeVarInt(ID_KANGAROO_EAT); MessageKangarooEat.write(m, buf, registryAccess); }
         else if (message instanceof MessageUpdateCapsid m) { buf.writeVarInt(ID_UPDATE_CAPSID); MessageUpdateCapsid.write(m, buf, registryAccess); }

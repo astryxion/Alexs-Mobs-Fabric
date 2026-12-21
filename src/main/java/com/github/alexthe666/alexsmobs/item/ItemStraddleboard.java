@@ -11,8 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -46,13 +44,6 @@ public class ItemStraddleboard extends Item {
 
     public void removeCustomColor(ItemStack stack) {
         stack.remove(DataComponents.DYED_COLOR);
-    }
-
-    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-        var reg = net.minecraft.core.RegistryAccess.EMPTY.registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
-        return enchantment.isSupportedItem(stack)
-                && !enchantment.equals(reg.getHolderOrThrow(Enchantments.UNBREAKING).value())
-                && !enchantment.equals(reg.getHolderOrThrow(Enchantments.MENDING).value());
     }
 
     public int getEnchantmentValue() {

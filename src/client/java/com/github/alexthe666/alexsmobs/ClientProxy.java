@@ -427,10 +427,6 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
-    public void updateBiomeVisuals(int x, int z) {
-        Minecraft.getInstance().levelRenderer.setBlocksDirty(x - 32, 0, z - 32, x + 32, 255, z + 32);
-    }
-
     private static void setupParticles() {
         AlexsMobs.LOGGER.debug("Registered particle factories");
         net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(AMParticleRegistry.GUSTER_SAND_SPIN, ParticleGusterSandSpin.Factory::new);

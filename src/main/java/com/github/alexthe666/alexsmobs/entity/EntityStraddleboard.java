@@ -100,10 +100,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         return canVehicleCollide(this, entity);
     }
 
-    public double getPassengersRidingOffset() {
-        return 0.5D;
-    }
-
     public float getBoardRot(){
         return this.entityData.get(BOARD_ROT);
     }

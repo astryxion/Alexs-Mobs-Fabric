@@ -430,8 +430,8 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
     }
 
     @Override
-    public float getScale() {
-        return this.getAntScale() * (this.isBaby() ? 0.5F : 1.0F);
+    protected float sanitizeScale(float scale) {
+        return scale * this.getAntScale();
     }
 
     public void setAntScale(float scale) {

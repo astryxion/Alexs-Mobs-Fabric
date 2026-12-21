@@ -111,8 +111,7 @@ public class EntityEmu extends Animal implements IAnimatedEntity, IHerdPanic {
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.3D, true){
             @Override
             protected boolean canPerformAttack(LivingEntity target) {
-                double reach = (this.mob.getBbWidth() + target.getBbWidth() + 2.5) * (this.mob.getBbWidth() + target.getBbWidth() + 2.5);
-                return this.mob.distanceToSqr(target) <= reach;
+                return this.isTimeToAttack() && this.mob.distanceToSqr(target) <= (EntityEmu.this.getBbWidth() * 2.0F * EntityEmu.this.getBbWidth() * 2.0F + target.getBbWidth()) + 2.5D && this.mob.getSensing().hasLineOfSight(target);
             }
 
             @Override

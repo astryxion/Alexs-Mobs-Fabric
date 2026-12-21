@@ -417,11 +417,6 @@ public class EntityKangaroo extends TamableAnimal implements ContainerListener, 
         return super.canAddPassenger(passenger) && this.entityData.get(POUCH_TICK) == 0;
     }
 
-
-    public double getPassengersRidingOffset() {
-        return (double) this.getBbHeight() * 0.35F;
-    }
-
     public void tick() {
         if (this.tickCount == 1 && !this.level().isClientSide) {
             updateClientInventory();

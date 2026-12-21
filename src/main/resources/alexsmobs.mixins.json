@@ -18,9 +18,9 @@
     "MobTargetMixin",
     "PotionBrewingMixin",
     "PowderSnowBlockMixin",
+    "ServerEntityMixin",
     "StructureSettingsMixin",
-    "StructureAccessor",
-    "LevelChunkSectionBiomesAccessor"
+    "StructureAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
