@@ -240,7 +240,7 @@ public class EntityJerboa extends Animal {
                 this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, itemstack.getItem()), this.getX() + (double) (this.random.nextFloat() * this.getBbWidth()) - (double) this.getBbWidth() * 0.5F, this.getY() + this.getBbHeight() * 0.5F + (double) (this.random.nextFloat() * this.getBbHeight() * 0.5F), this.getZ() + (double) (this.random.nextFloat() * this.getBbWidth()) - (double) this.getBbWidth() * 0.5F, d0, d1, d2);
             }
             if (random.nextFloat() <= 0.3F) {
-                player.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.FLEET_FOOTED), 12000));
+                player.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.FLEET_FOOTED), 12000));
             }
             return InteractionResult.SUCCESS;
         }
@@ -252,8 +252,8 @@ public class EntityJerboa extends Animal {
         boolean prev = super.hurtServer(level, source, amount);
         if (prev) {
             this.setSleeping(false);
-            if (source.getEntity() instanceof LivingEntity hurter && hurter.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.FLEET_FOOTED))) {
-                hurter.removeEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.FLEET_FOOTED));
+            if (source.getEntity() instanceof LivingEntity hurter && hurter.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.FLEET_FOOTED))) {
+                hurter.removeEffect(AMEffectRegistry.holder(AMEffectRegistry.FLEET_FOOTED));
             }
         }
         return prev;

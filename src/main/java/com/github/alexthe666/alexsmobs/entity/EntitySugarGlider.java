@@ -553,7 +553,7 @@ public class EntitySugarGlider extends TamableAnimal implements IFollower {
     protected PathNavigation createNavigation(Level worldIn) {
         return new WallClimberNavigation(this, worldIn) {
             protected boolean canUpdatePath() {
-                return super.canUpdatePath() || ((EntitySugarGlider) mob).isBesideClimbableBlock() || false /* TODO 1.21: jumping is protected */;
+                return super.canUpdatePath() || ((EntitySugarGlider) mob).isBesideClimbableBlock() || mob.isJumping();
             }
         };
     }

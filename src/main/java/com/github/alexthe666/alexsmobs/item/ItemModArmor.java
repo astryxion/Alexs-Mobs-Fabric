@@ -37,7 +37,7 @@ public class ItemModArmor extends Item {
     }
 
     public ItemModArmor(ArmorMaterial material, ArmorType type, Item.Properties properties) {
-        super(applyExtraAttributes(properties.humanoidArmor(material, type).stacksTo(1), material, type));
+        super(applyExtraAttributes(properties.humanoidArmor(material, type).durability(new int[]{13, 15, 16, 11}[type.ordinal()] * material.durability()), material, type));
         this.armorMaterial = material;
         this.armorType = type;
     }
@@ -90,7 +90,7 @@ public class ItemModArmor extends Item {
     }
 
     private static Item.Properties applyExtraAttributes(Item.Properties properties, ArmorMaterial material, ArmorType type) {
-        Item.Properties props = properties.humanoidArmor(material, type).stacksTo(1);
+        Item.Properties props = properties.humanoidArmor(material, type).durability(new int[]{13, 15, 16, 11}[type.ordinal()] * material.durability());
         if (buildExtraAttributeModifiers(material, type) == null) {
             return props;
         }

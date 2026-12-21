@@ -158,12 +158,12 @@ public class EntityEndergrade extends Animal {
             this.setSaddled(true);
             return InteractionResult.SUCCESS;
         }
-        if (itemstack.is(AMTagRegistry.ENDERGRADE_BREEDABLES) && this.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU))) {
+        if (itemstack.is(AMTagRegistry.ENDERGRADE_BREEDABLES) && this.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU))) {
             if (!player.isCreative()) {
                 itemstack.shrink(1);
             }
             this.heal(8);
-            this.removeEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.ENDER_FLU));
+            this.removeEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU));
             return InteractionResult.SUCCESS;
         }
         InteractionResult type = super.mobInteract(player, hand);

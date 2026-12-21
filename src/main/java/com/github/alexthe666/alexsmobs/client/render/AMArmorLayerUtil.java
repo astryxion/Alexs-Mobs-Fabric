@@ -140,16 +140,10 @@ public final class AMArmorLayerUtil {
             BiPoseRenderer renderer
     ) {
         PoseStack scratch = new PoseStack();
-        collector.submitCustomGeometry(poseStack, RenderTypes.armorCutoutNoCull(texture), (pose, vc) -> {
+        collector.submitCustomGeometry(poseStack, glint ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.armorCutoutNoCull(texture), (pose, vc) -> {
             snapshot.apply(model);
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, scratch, stack -> renderer.render(stack, vc));
         });
-        if (glint) {
-            collector.submitCustomGeometry(poseStack, RenderTypes.trimmedArmorGlint(), (pose, vc) -> {
-                snapshot.apply(model);
-                AlexAdvancedEntityModel.withCitadelSubmitPose(pose, scratch, stack -> renderer.render(stack, vc));
-            });
-        }
     }
 
     @FunctionalInterface

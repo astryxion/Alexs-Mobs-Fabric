@@ -32,7 +32,7 @@ public class LayerRainbow<S extends LivingEntityRenderState, M extends EntityMod
             ItemRainbowJelly.RainbowType rainbowType = ItemRainbowJelly.RainbowType.values()[Mth.clamp(i - 1, 0, ItemRainbowJelly.RainbowType.values().length - 1)];
             if (this.getParentModel() instanceof CitadelEntityModelBridge<?> citadel) {
                 citadel.setupAnim(renderState);
-                bufferIn.submitCustomGeometry(matrixStackIn, getRenderType(rainbowType), (pose, consumer) -> {
+                bufferIn.order(1).submitCustomGeometry(matrixStackIn, getRenderType(rainbowType), (pose, consumer) -> {
                     PoseStack stack = new PoseStack();
                     stack.pushPose();
                     stack.last().set(pose);

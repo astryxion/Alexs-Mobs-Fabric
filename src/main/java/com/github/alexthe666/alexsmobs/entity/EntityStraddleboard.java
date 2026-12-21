@@ -46,16 +46,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
     private int extinguishTimer = 0;
 
     private int jumpFor = 0;
-    private int lSteps;
-    private double lx;
-    private double ly;
-    private double lz;
-    private double lyr;
-    private double lxr;
-    private double lxd;
-    private double lyd;
-    private double lzd;
-
     private int rideForTicks = 0;
 
     private float boardForwards = 0.0F;
@@ -98,10 +88,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
 
     public Vec3 getRelativePortalPosition(Direction.Axis axis, BlockUtil.FoundRectangle result) {
         return LivingEntity.resetForwardDirectionOfRelativePortalPosition(super.getRelativePortalPosition(axis, result));
-    }
-
-    public double getPassengersRidingOffset() {
-        return 0.5D;
     }
 
     public float getBoardRot(){
@@ -183,6 +169,11 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         this.entityData.set(COLOR, index);
     }
 
+    @Override
+    protected InterpolationHandler createInterpolationHandler() {
+        return LinearInterpolationHandler.create(this, 3);
+    }
+
     public void tick() {
         super.tick();
         float boardRot = this.getBoardRot();
@@ -213,21 +204,7 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
             }
         }
         Entity controller = getControllingPlayer();
-        if (this.level().isClientSide()) {
-            if (this.lSteps > 0) {
-                double d5 = this.getX() + (this.lx - this.getX()) / (double) this.lSteps;
-                double d6 = this.getY() + (this.ly - this.getY())  / (double) this.lSteps;
-                double d7 = this.getZ() + (this.lz - this.getZ()) / (double) this.lSteps;
-                this.setYRot(Mth.wrapDegrees((float) this.lyr));
-                this.setXRot(this.getXRot() + (float) (this.lxr - (double) this.getXRot()) / (float) this.lSteps);
-                --this.lSteps;
-                this.setPos(d5, d6, d7);
-                this.setRot(this.getYRot(), this.getXRot());
-            } else {
-                this.reapplyPosition();
-                this.setRot(this.getYRot(), this.getXRot());
-            }
-        } else {
+        if (!this.level().isClientSide()) {
             float slowdown = AMEntityRegistry.isInWaterOrBubble(this) || this.onGround() ? 0.05F : 0.98F;
             tickMovement();
             this.move(MoverType.SELF, this.getDeltaMovement());
@@ -314,25 +291,6 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         BlockPos ourPos = BlockPos.containing(this.getX(), this.getY() + 0.4F, this.getZ());
         BlockPos underPos = this.getOnPos();
         return this.level().getFluidState(underPos).is(FluidTags.LAVA) && !this.level().getFluidState(ourPos).is(FluidTags.LAVA);
-    }
-
-    // @Override - lerpTo signature changed in 1.21
-    public void lerpTo(double x, double y, double z, float yr, float xr, int steps, boolean b) {
-        this.lx = x;
-        this.ly = y;
-        this.lz = z;
-        this.lyr = yr;
-        this.lxr = xr;
-        this.lSteps = steps;
-        this.setDeltaMovement(this.lxd, this.lyd, this.lzd);
-    }
-
-    @Override
-    public void lerpMotion(Vec3 movement) {
-        this.lxd = movement.x;
-        this.lyd = movement.y;
-        this.lzd = movement.z;
-        this.setDeltaMovement(movement);
     }
 
     public double getEyeY() {

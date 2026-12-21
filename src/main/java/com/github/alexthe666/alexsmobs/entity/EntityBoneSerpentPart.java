@@ -114,7 +114,7 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
 
     @Override
     public void tick() {
-        // isInsidePortal removed in 1.21 - portal handling is automatic
+        this.portalProcess = null;
         if (this.tickCount > 10) {
             Entity parent = getParent();
             refreshDimensions();

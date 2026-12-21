@@ -78,19 +78,11 @@ public class RenderToucan extends MobRenderer<EntityToucan, LivingEntityRenderSt
             }
             this.getParentModel().setupAnim(state);
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
-            collector.submitCustomGeometry(matrixStackIn, RenderTypes.armorCutoutNoCull(TEXTURE_GOLDEN), (pose, baseVc) ->
+            collector.submitCustomGeometry(matrixStackIn, RenderTypes.armorCutoutNoCullGlint(TEXTURE_GOLDEN), (pose, baseVc) ->
                     {                    PoseStack stackPose = new PoseStack();
                         stackPose.pushPose();
                         stackPose.last().set(pose);
                         this.getParentModel().renderCitadelToBuffer(state, stackPose, baseVc, packedLightIn, overlay, -1);
-                        stackPose.popPose();
-                    }
-            );
-            collector.submitCustomGeometry(matrixStackIn, RenderTypes.trimmedArmorGlint(), (pose, glintVc) ->
-                    {                    PoseStack stackPose = new PoseStack();
-                        stackPose.pushPose();
-                        stackPose.last().set(pose);
-                        this.getParentModel().renderCitadelToBuffer(state, stackPose, glintVc, packedLightIn, overlay, -1);
                         stackPose.popPose();
                     }
             );

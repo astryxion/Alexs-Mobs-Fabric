@@ -50,7 +50,7 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal, EntityRen
         }
         collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getFullBright(tex), this::renderArc);
         if (shattered) {
-            collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_PORTAL, this::renderArc);
+            collector.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_PORTAL, this::renderArc);
         }
     }
 

@@ -155,8 +155,7 @@ public class EntityVoidWorm extends Monster {
         return itementity;
     }
 
-    // dropAllDeathLoot removed in 1.21 - handled in tickDeath instead
-    protected void dropAllDeathLootCustom(DamageSource source) {
+    protected void dropAllDeathLoot(ServerLevel level, DamageSource source) {
 
     }
 

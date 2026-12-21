@@ -50,8 +50,9 @@ public class RenderHemolymph extends EntityRenderer<EntityHemolymph, EntityRende
         p_225623_4_.translate(-4.0D, 0.0D, 0.0D);
         int p_225623_6_ = state.lightCoords;
         collector.submitCustomGeometry(p_225623_4_, RenderTypes.entityCutout(this.getTextureLocation(state)), (pose, lvt_18_2_) -> {
-            Matrix4f lvt_20_1_ = pose.pose();
-            Matrix3f lvt_21_1_ = pose.normal();
+            PoseStack.Pose lvt_19_1_ = pose.copy();
+            Matrix4f lvt_20_1_ = lvt_19_1_.pose();
+            Matrix3f lvt_21_1_ = lvt_19_1_.normal();
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -7, -2, -2, 0.0F, 0.15625F, -1, 0, 0, 240);
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -7, -2, 2, 0.15625F, 0.15625F, -1, 0, 0, 240);
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -7, 2, 2, 0.15625F, 0.3125F, -1, 0, 0, 240);
@@ -62,7 +63,7 @@ public class RenderHemolymph extends EntityRenderer<EntityHemolymph, EntityRende
             this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -7, -2, -2, 0.0F, 0.3125F, 1, 0, 0, 240);
 
             for (int lvt_22_1_ = 0; lvt_22_1_ < 4; ++lvt_22_1_) {
-                p_225623_4_.rotate(Axis.XP.rotationDegrees(90.0F));
+                lvt_19_1_.rotate(Axis.XP.rotationDegrees(90.0F));
                 this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, -8, -2, 0, 0.0F, 0.0F, 0, 1, 0, 240);
                 this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, 8, -2, 0, 0.5F, 0.0F, 0, 1, 0, 240);
                 this.drawVertex(lvt_20_1_, lvt_21_1_, lvt_18_2_, 8, 2, 0, 0.5F, 0.15625F, 0, 1, 0, 240);

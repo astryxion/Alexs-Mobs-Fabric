@@ -42,7 +42,7 @@ public class EntityLinkButton extends Button {
         pose.pushMatrix();
         pose.translate(this.getX(), this.getY());
         pose.scale(f, f);
-        this.drawBtn(false, guiGraphics, 0, 0, 0, v, 24, 24);
+        guiGraphics.blit(RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND, bookGUI.getBookWidgetTexture(), 0, 0, 0.0F, (float) v, 24, 24, 256, 256);
 
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(data.getEntity())).map(Holder.Reference::value).orElse(null);
         Entity model = type != null ? renderedEntites.computeIfAbsent(data.getEntity(), k -> GuiBasicBook.createBookPreviewEntity(type)) : null;
@@ -56,7 +56,7 @@ public class EntityLinkButton extends Button {
             GuiBasicBook.submitBookEntity(guiGraphics, model,
                 this.getX() + Math.round(f * xPos),
                 this.getY() + Math.round(f * yPos),
-                f * renderScale, 0.0F, ENTITY_ROTATION, null);
+                f * renderScale, ENTITY_ROTATION, null);
         }
         guiGraphics.disableScissor();
 

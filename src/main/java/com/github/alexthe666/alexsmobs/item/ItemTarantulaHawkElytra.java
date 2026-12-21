@@ -27,7 +27,7 @@ public class ItemTarantulaHawkElytra extends Item {
                 .component(DataComponents.GLIDER, Unit.INSTANCE)
                 .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST)
                         .setAsset(TARANTULA_HAWK_ELYTRA_ASSET)
-                        .setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA)
+                        .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
                         .setDamageOnHurt(false)
                         .build()));
     }

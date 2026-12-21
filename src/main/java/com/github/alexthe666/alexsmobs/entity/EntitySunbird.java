@@ -140,10 +140,10 @@ public class EntitySunbird extends Animal {
     public boolean hurtServer(net.minecraft.server.level.ServerLevel level, DamageSource source, float amount) {
         boolean prev = super.hurtServer(level, source, amount);
         if (prev && source.getEntity() instanceof LivingEntity hurter) {
-            if (hurter.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_BLESSING))) {
-                hurter.removeEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_BLESSING));
+            if (hurter.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_BLESSING))) {
+                hurter.removeEffect(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_BLESSING));
             }
-            hurter.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_CURSE), 600, 0));
+            hurter.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_CURSE), 600, 0));
         }
         return prev;
     }
@@ -202,8 +202,8 @@ public class EntitySunbird extends Animal {
                 }
                 List<Player> playerList = this.level().getEntitiesOfClass(Player.class, this.getScorchArea(), Predicates.alwaysTrue());
                 for (Player e : playerList) {
-                    if (!e.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_BLESSING)) && !e.hasEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_CURSE))) {
-                        e.addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_BLESSING), 600, 0));
+                    if (!e.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_BLESSING)) && !e.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_CURSE))) {
+                        e.addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_BLESSING), 600, 0));
                     }
                 }
             }
@@ -251,7 +251,7 @@ public class EntitySunbird extends Animal {
                 for (Entity e : getScorchingMobs()) {
                     e.igniteForSeconds(4);
                     if (e instanceof Phantom) {
-                        ((Phantom) e).addEffect(new MobEffectInstance(net.minecraft.core.Holder.direct(AMEffectRegistry.SUNBIRD_CURSE), 200, 0));
+                        ((Phantom) e).addEffect(new MobEffectInstance(AMEffectRegistry.holder(AMEffectRegistry.SUNBIRD_CURSE), 200, 0));
                     }
                 }
             }

@@ -62,6 +62,7 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, CitadelLivingR
     public void extractRenderState(EntityLaviathan entity, CitadelLivingRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.citadelEntity = entity;
+        state.isFullyFrozen = !renderWithoutShaking && entity.isInWaterOrRain() && !entity.isObsidian();
     }
 
     private static void addVertexPairAlex(VertexConsumer p_174308_, Matrix4f p_174309_, float p_174310_, float p_174311_, float p_174312_, int p_174313_, int p_174314_, int p_174315_, int p_174316_, float p_174317_, float p_174318_, float p_174319_, float p_174320_, int p_174321_, boolean p_174322_) {
@@ -105,12 +106,6 @@ public class RenderLaviathan extends MobRenderer<EntityLaviathan, CitadelLivingR
             return;
         }
         this.laviathanModel.young = entitylivingbaseIn.isBaby();
-    }
-
-    @Override
-    protected boolean isShaking(CitadelLivingRenderState state) {
-        EntityLaviathan entity = state.citadelEntity instanceof EntityLaviathan l ? l : null;
-        return entity != null && entity.isInWaterOrRain() && !entity.isObsidian() && !renderWithoutShaking;
     }
 
     @Override

@@ -92,12 +92,12 @@ public class ModelFlyingFish extends AlexAdvancedEntityModel<EntityFlyingFish> {
         progressRotation(right_pectoralFin, landProgress, 0, 0, Maths.rad(-80), 5F);
         this.bob(body, idleSpeed, idleDegree, false, ageInTicks, 1);
         this.chainSwing(tailBoxes, idleSpeed, idleDegree * 0.1F, -2.5F, ageInTicks, 1);
-        // TODO 1.21: Citadel API changed - this.flap(left_pelvicFin);
+        this.flap(left_pelvicFin, idleSpeed, idleDegree, false, 3, 0.05F, ageInTicks, 1);
         this.flap(right_pelvicFin, idleSpeed, idleDegree, true, 3, 0.05F, ageInTicks, 1);
         this.flap(left_pectoralFin, idleSpeed, idleDegree * 0.25F, true, -1, -0.12F, ageInTicks, 1);
         this.flap(right_pectoralFin, idleSpeed, idleDegree * 0.25F, false, -1, -0.12F, ageInTicks, 1);
         this.chainSwing(tailBoxes, swimSpeed, swimDegree * 0.9F, -2, limbSwing, limbSwingAmount * swimProgress);
-        // TODO 1.21: Citadel API changed - this.chainSwing(tailBoxes);
+        this.chainSwing(tailBoxes, swimSpeed, swimDegree * 0.3F, -1, limbSwing, limbSwingAmount * flyProgress * 0.2F);
         this.flap(left_pectoralFin, swimSpeed * 2F, swimDegree * 0.2F, true, 1, 0.1F, ageInTicks, flyProgress * 0.2F);
         this.flap(right_pectoralFin, swimSpeed * 2F, swimDegree * 0.2F, false, 1, 0.1F, ageInTicks, flyProgress * 0.2F);
         this.flap(left_pelvicFin, swimSpeed * 2F, swimDegree * 0.2F, true, 1, 0.3F, ageInTicks, flyProgress * 0.2F);
