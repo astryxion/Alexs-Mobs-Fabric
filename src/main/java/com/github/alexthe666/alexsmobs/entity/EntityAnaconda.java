@@ -151,10 +151,6 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
     }
 
-    protected float getStandingEyeHeight(Pose p_33799_, EntityDimensions p_33800_) {
-        return this.isBaby() ? 0.15F : 0.3F;
-    }
-
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         final ItemStack itemstack = player.getItemInHand(hand);
         if (isFood(itemstack)) {
@@ -484,7 +480,7 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
     private float calcPartRotation(int i) {
         final float f = 1 - (this.strangleProgress * 0.2F);
         final float strangleIntensity = (float) (Mth.clamp(strangleTimer * 3, 0, 100F) * (1.0F + 0.2F * Math.sin(0.15F * strangleTimer)));
-        return (float) (40 * -Math.sin(this.walkAnimation.position() * 3 - (i))) * f + this.strangleProgress * 0.2F * i * strangleIntensity;
+        return (float) (40 * -Math.sin(this.moveDist * 3 - (i))) * f + this.strangleProgress * 0.2F * i * strangleIntensity;
     }
 
     @Nullable

@@ -79,7 +79,7 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
         collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE), (pose, consumer) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
                 MODEL.renderToBuffer(s, consumer, finalLight, combinedOverlayIn, -1)));
-        collector.submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE), (pose, consumer) ->
+        collector.order(1).submitCustomGeometry(poseStack, AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE), (pose, consumer) ->
             AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
                 MODEL.renderToBuffer(s, consumer, 240, combinedOverlayIn, -1)));
         OVERLAY_MODEL.animate(tileEntityIn, partialTicks);

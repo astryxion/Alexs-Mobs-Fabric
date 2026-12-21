@@ -3,6 +3,7 @@ package com.github.alexthe666.alexsmobs.misc;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /**
@@ -18,10 +19,10 @@ public final class AMLootModifiers {
     private AMLootModifiers() {
     }
 
-    public static void apply(LootContext context, ObjectArrayList<ItemStack> generatedLoot) {
+    public static void apply(LootTable table, LootContext context, ObjectArrayList<ItemStack> generatedLoot) {
         BANANA.apply(generatedLoot, context);
         BLOSSOM.apply(generatedLoot, context);
         PIGSHOES.apply(generatedLoot, context);
-        DART.apply(generatedLoot, context);
+        DART.apply(table, generatedLoot, context);
     }
 }

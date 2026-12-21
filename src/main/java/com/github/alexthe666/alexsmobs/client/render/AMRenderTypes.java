@@ -3,7 +3,12 @@ package com.github.alexthe666.alexsmobs.client.render;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.DestFactor;
+import com.mojang.blaze3d.platform.SourceFactor;
+import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -17,6 +22,8 @@ import net.minecraft.client.renderer.rendertype.TextureTransform;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix4f;
+
+import java.util.function.Function;
 
 /**
  * Custom {@link RenderType} factories for Alex's Mobs. Minecraft 26.1 uses {@link RenderSetup} instead of
@@ -64,8 +71,48 @@ public final class AMRenderTypes {
     private static final TextureTransform STATIC_PARTICLE_TEXTURING = new TextureTransform("entity_glint_texturing", () -> staticMatrix(0.1F, 12L));
     private static final TextureTransform STATIC_ENTITY_TEXTURING = new TextureTransform("entity_glint_texturing", () -> staticMatrix(3F, 12L));
 
+    private static RenderPipeline emissivePipeline(String name, BlendFunction blend, DepthStencilState depth, boolean alphaCutout) {
+        RenderPipeline.Builder builder = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+                .withLocation(Identifier.parse("alexsmobs:pipeline/" + name))
+                .withVertexShader("core/entity")
+                .withFragmentShader("core/entity")
+                .withShaderDefine("EMISSIVE")
+                .withShaderDefine("NO_OVERLAY")
+                .withShaderDefine("NO_CARDINAL_LIGHTING")
+                .withSampler("Sampler0")
+                .withColorTargetState(new ColorTargetState(blend))
+                .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
+                .withCull(false)
+                .withDepthStencilState(depth);
+        if (alphaCutout) {
+            builder.withShaderDefine("ALPHA_CUTOUT", 0.1F);
+        }
+        return RenderPipelines.register(builder.build());
+    }
+
+    private static RenderPipeline glintPipeline(String name, ColorTargetState color, DepthStencilState depth) {
+        return RenderPipelines.register(RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.FOG_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+                .withLocation(Identifier.parse("alexsmobs:pipeline/" + name))
+                .withVertexShader("core/glint")
+                .withFragmentShader("core/glint")
+                .withSampler("Sampler0")
+                .withCull(false)
+                .withColorTargetState(color)
+                .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
+                .withDepthStencilState(depth)
+                .build());
+    }
+
+    static final RenderPipeline STATIC_PIPELINE = glintPipeline("static", new ColorTargetState(BlendFunction.TRANSLUCENT), new DepthStencilState(CompareOp.EQUAL, false));
+    static final RenderPipeline COMB_JELLY_PIPELINE = glintPipeline("comb_jelly_rainbow", new ColorTargetState(BlendFunction.TRANSLUCENT), new DepthStencilState(CompareOp.EQUAL, false));
+    static final RenderPipeline SUNBIRD_SHINE_PIPELINE = glintPipeline("sunbird_shine", new ColorTargetState(BlendFunction.TRANSLUCENT), DepthStencilState.DEFAULT);
+
     private static RenderType glintType(String name, Identifier texture, TextureTransform transform) {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.GLINT)
+        return glintType(name, RenderPipelines.GLINT, texture, transform);
+    }
+
+    private static RenderType glintType(String name, RenderPipeline pipeline, Identifier texture, TextureTransform transform) {
+        RenderSetup setup = RenderSetup.builder(pipeline)
                 .withTexture("Sampler0", texture)
                 .useLightmap()
                 .useOverlay()
@@ -75,17 +122,7 @@ public final class AMRenderTypes {
         return RenderType.create(name, setup);
     }
 
-    public static final RenderType COMBJELLY_RAINBOW_GLINT = Util.make(() -> {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT_CULL)
-                .withTexture("Sampler0", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_rainbow.png"))
-                .useLightmap()
-                .useOverlay()
-                .setTextureTransform(COMB_JELLY_TEXTURING)
-                .sortOnUpload()
-                .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
-                .createRenderSetup();
-        return RenderType.create("cj_rainbow_glint", setup);
-    });
+    public static final RenderType COMBJELLY_RAINBOW_GLINT = glintType("cj_rainbow_glint", COMB_JELLY_PIPELINE, Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_rainbow.png"), COMB_JELLY_TEXTURING);
 
     public static final RenderType RAINBOW_GLINT = glintType("rainbow_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_rainbow.png"), RAINBOW_TEXTURING);
     public static final RenderType TRANS_GLINT = glintType("trans_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_trans.png"), RAINBOW_TEXTURING);
@@ -95,20 +132,63 @@ public final class AMRenderTypes {
     public static final RenderType BRAZIL_GLINT = glintType("brazil_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_brazil.png"), RAINBOW_TEXTURING_LARGE);
     public static final RenderType WEEZER_GLINT = glintType("weezer_glint", Identifier.parse("alexsmobs:textures/entity/rainbow_jelly_overlays/glint_weezer.png"), WEEZER_TEXTURING);
 
-    public static final RenderType STATIC_PORTAL = glintType("static_portal", STATIC_TEXTURE, STATIC_PORTAL_TEXTURING);
-    public static final RenderType STATIC_PARTICLE = glintType("static_particle", STATIC_TEXTURE, STATIC_PARTICLE_TEXTURING);
-    public static final RenderType STATIC_ENTITY = glintType("static_entity", STATIC_TEXTURE, STATIC_ENTITY_TEXTURING);
+    public static final RenderType STATIC_PORTAL = glintType("static_portal", STATIC_PIPELINE, STATIC_TEXTURE, STATIC_PORTAL_TEXTURING);
+    public static final RenderType STATIC_PARTICLE = glintType("static_particle", STATIC_PIPELINE, STATIC_TEXTURE, STATIC_PARTICLE_TEXTURING);
+    public static final RenderType STATIC_ENTITY = glintType("static_entity", STATIC_PIPELINE, STATIC_TEXTURE, STATIC_ENTITY_TEXTURING);
 
     /** Same layered end portal as vanilla {@link RenderTypes#endPortal()}. */
     public static final RenderType VOID_WORM_PORTAL_OVERLAY = RenderTypes.endPortal();
 
-    private static final com.mojang.blaze3d.pipeline.RenderPipeline EYES_SHADER = RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE;
-
-    private static final TextureTransform WORM_TRANSPARENCY = new TextureTransform("worm_translucent", () -> new Matrix4f());
-
     protected static final TextureTransform MIMICUBE_TRANSPARENCY = new TextureTransform("mimicube_transparency", () -> new Matrix4f());
 
-    private static final TextureTransform GHOST_TRANSPARENCY = new TextureTransform("ghost_transparency", () -> new Matrix4f());
+    static final RenderPipeline GHOST_PIPELINE = emissivePipeline("ghost", BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA, DepthStencilState.DEFAULT, false);
+    static final RenderPipeline UNDERMINER_PIPELINE = emissivePipeline("underminer", BlendFunction.TRANSLUCENT, DepthStencilState.DEFAULT, true);
+    static final RenderPipeline GHOST_CRUMBLING_PIPELINE = emissivePipeline("ghost_crumbling", BlendFunction.LIGHTNING, DepthStencilState.DEFAULT, true);
+    static final RenderPipeline EYES_ALPHA_PIPELINE = emissivePipeline("eyes_alpha", new BlendFunction(SourceFactor.SRC_ALPHA, DestFactor.ONE, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA), new DepthStencilState(CompareOp.EQUAL, false), false);
+    static final RenderPipeline EYES_NO_CULL_PIPELINE = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
+            .withLocation(Identifier.parse("alexsmobs:pipeline/eyes_no_cull"))
+            .withShaderDefine("ALPHA_CUTOUT", 0.1F)
+            .withShaderDefine("NO_OVERLAY")
+            .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
+            .withCull(false)
+            .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
+            .build());
+    static final RenderPipeline EYES_NO_FOG_PIPELINE = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.OUTLINE_SNIPPET)
+            .withLocation(Identifier.parse("alexsmobs:pipeline/eyes_no_fog"))
+            .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
+            .withCull(false)
+            .withDepthStencilState(DepthStencilState.DEFAULT)
+            .build());
+
+    private static final Function<Identifier, RenderType> GHOST = Util.memoize(texture -> RenderType.create("ghost_am",
+            RenderSetup.builder(GHOST_PIPELINE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> FREDDY = Util.memoize(texture -> RenderType.create("freddy",
+            RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT).withTexture("Sampler0", texture).useOverlay().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> EYES_ALPHA_ENABLED = Util.memoize(texture -> RenderType.create("eye_alpha",
+            RenderSetup.builder(EYES_ALPHA_PIPELINE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> EYES_NO_CULL = Util.memoize(texture -> RenderType.create("eyes_no_cull",
+            RenderSetup.builder(EYES_NO_CULL_PIPELINE).withTexture("Sampler0", texture).useLightmap().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> EYES_NO_FOG = Util.memoize(texture -> RenderType.create("eyes_nofog",
+            RenderSetup.builder(EYES_NO_FOG_PIPELINE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> UNDERMINER = Util.memoize(texture -> RenderType.create("underminer",
+            RenderSetup.builder(UNDERMINER_PIPELINE).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
+
+    private static final Function<Identifier, RenderType> GHOST_CRUMBLING = Util.memoize(texture -> RenderType.create("ghost_crumbling_am",
+            RenderSetup.builder(GHOST_CRUMBLING_PIPELINE).withTexture("Sampler0", texture).setLayeringTransform(net.minecraft.client.renderer.rendertype.LayeringTransform.VIEW_OFFSET_Z_LAYERING).sortOnUpload().createRenderSetup()));
+
+    private static final RenderType SUNBIRD_SHINE = glintType("sunbird_shine", SUNBIRD_SHINE_PIPELINE, Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.DEFAULT_TEXTURING);
+
+    private static final RenderType FARSEER_BEAM = RenderType.create("farseer_beam", RenderSetup.builder(RenderPipelines.ENERGY_SWIRL)
+            .withTexture("Sampler0", STATIC_TEXTURE)
+            .useLightmap()
+            .useOverlay()
+            .setLayeringTransform(net.minecraft.client.renderer.rendertype.LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+            .createRenderSetup());
 
     /**
      * 26.1 {@link net.minecraft.client.renderer.RenderPipelines#ENTITY_CUTOUT} already uses {@code withCull(false)};
@@ -135,11 +215,7 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getFreddy(Identifier texture) {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT)
-                .withTexture("Sampler0", texture)
-                .useOverlay()
-                .createRenderSetup();
-        return RenderType.create("freddy", setup);
+        return FREDDY.apply(texture);
     }
 
     public static RenderType getFrilledSharkTeeth(Identifier texture) {
@@ -147,48 +223,27 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getEyesNoCull(Identifier texture) {
-        return RenderTypes.eyes(texture);
-    }
-
-    public static RenderType getSpectreBones(Identifier texture) {
-        RenderSetup setup = RenderSetup.builder(EYES_SHADER)
-                .withTexture("Sampler0", texture)
-                .useOverlay()
-                .setTextureTransform(GHOST_TRANSPARENCY)
-                .createRenderSetup();
-        return RenderType.create("spectre_bones", setup);
+        return EYES_NO_CULL.apply(texture);
     }
 
     public static RenderType getGhost(Identifier texture) {
-        RenderSetup setup = RenderSetup.builder(EYES_SHADER)
-                .withTexture("Sampler0", texture)
-                .useOverlay()
-                .setTextureTransform(GHOST_TRANSPARENCY)
-                .createRenderSetup();
-        return RenderType.create("ghost_am", setup);
+        return GHOST.apply(texture);
     }
 
     public static RenderType getEyesAlphaEnabled(Identifier locationIn) {
-        RenderSetup setup = RenderSetup.builder(EYES_SHADER)
-                .withTexture("Sampler0", locationIn)
-                .useLightmap()
-                .useOverlay()
-                .setTextureTransform(WORM_TRANSPARENCY)
-                .createRenderSetup();
-        return RenderType.create("eye_alpha", setup);
+        return EYES_ALPHA_ENABLED.apply(locationIn);
     }
 
-    /** Glowing eyes / beams visible through fog; matches vanilla {@link RenderTypes#eyes(Identifier)}. */
     public static RenderType getEyesNoFog(Identifier locationIn) {
-        return RenderTypes.eyes(locationIn);
+        return EYES_NO_FOG.apply(locationIn);
     }
 
     public static RenderType getSunbirdShine() {
-        return glintType("sunbird_shine", Identifier.parse("alexsmobs:textures/entity/sunbird_shine.png"), TextureTransform.GLINT_TEXTURING);
+        return SUNBIRD_SHINE;
     }
 
     public static RenderType getUnderminer(Identifier texture) {
-        return RenderTypes.entityTranslucent(texture);
+        return UNDERMINER.apply(texture);
     }
 
     /**
@@ -243,17 +298,11 @@ public final class AMRenderTypes {
     }
 
     public static RenderType getGhostCrumbling(Identifier texture) {
-        return RenderTypes.crumbling(texture);
+        return GHOST_CRUMBLING.apply(texture);
     }
 
     public static RenderType getFarseerBeam() {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.ENERGY_SWIRL)
-                .withTexture("Sampler0", STATIC_TEXTURE)
-                .useLightmap()
-                .useOverlay()
-                .setLayeringTransform(net.minecraft.client.renderer.rendertype.LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-                .createRenderSetup();
-        return RenderType.create("farseer_beam", setup);
+        return FARSEER_BEAM;
     }
 
     public static VertexConsumer createMergedVertexConsumer(VertexConsumer consumer1, VertexConsumer consumer2) {
@@ -330,7 +379,7 @@ public final class AMRenderTypes {
     public static void submitEntityFoilGeometry(SubmitNodeCollector collector, com.mojang.blaze3d.vertex.PoseStack poseStack, RenderType base, boolean foil, SubmitNodeCollector.CustomGeometryRenderer renderer) {
         collector.submitCustomGeometry(poseStack, base, renderer);
         if (foil) {
-            collector.submitCustomGeometry(poseStack, RenderTypes.entityGlint(), renderer);
+            collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityGlint(), renderer);
         }
     }
 
@@ -338,7 +387,7 @@ public final class AMRenderTypes {
     public static void submitArmorFoilGeometry(SubmitNodeCollector collector, com.mojang.blaze3d.vertex.PoseStack poseStack, RenderType base, boolean foil, SubmitNodeCollector.CustomGeometryRenderer renderer) {
         collector.submitCustomGeometry(poseStack, base, renderer);
         if (foil) {
-            collector.submitCustomGeometry(poseStack, RenderTypes.armorEntityGlint(), renderer);
+            collector.order(1).submitCustomGeometry(poseStack, RenderTypes.armorEntityGlint(), renderer);
         }
     }
 }

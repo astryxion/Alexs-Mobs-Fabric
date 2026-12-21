@@ -86,11 +86,6 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
         return super.considersEntityAsAlly(entity);
     }
 
-    // @Override - getStandingEyeHeight signature changed in 1.21
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return dimensions.height() * 1.2F;
-    }
-
     protected float getWaterSlowDown() {
         return 0.9F;
     }

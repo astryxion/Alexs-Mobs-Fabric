@@ -6,6 +6,7 @@ import com.github.alexthe666.alexsmobs.client.model.ModelUnderminerDwarf;
 import com.github.alexthe666.alexsmobs.client.model.layered.AMModelLayers;
 import com.github.alexthe666.alexsmobs.client.render.layer.LayerUnderminerItem;
 import com.github.alexthe666.alexsmobs.entity.EntityUnderminer;
+import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -110,6 +111,14 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
         HumanoidMobRenderer.extractHumanoidRenderState(entity, state, partialTicks, this.itemModelResolver);
         state.leftArmPose = getUnderminerArmPose(entity, HumanoidArm.LEFT);
         state.rightArmPose = getUnderminerArmPose(entity, HumanoidArm.RIGHT);
+        if (renderWithPickaxe) {
+            ItemStack pickaxe = new ItemStack(AMItemRegistry.GHOSTLY_PICKAXE);
+            if (state.mainArm == HumanoidArm.RIGHT) {
+                state.rightHandItemStack = pickaxe;
+            } else {
+                state.leftHandItemStack = pickaxe;
+            }
+        }
     }
 
     private static HumanoidModel.ArmPose getUnderminerArmPose(EntityUnderminer mob, HumanoidArm arm) {
@@ -206,7 +215,8 @@ public class RenderUnderminer extends MobRenderer<EntityUnderminer, HumanoidRend
 
             float hide = (entityIn.prevHidingProgress + (entityIn.hidingProgress - entityIn.prevHidingProgress) * partialTick) * 0.1F;
             float alpha = flag1 ? 0.15F : Mth.clamp((1.0F - hide) * 0.6F, 0.0F, 1.0F);
-            int tint = ARGB.multiply(ARGB.color(Mth.clamp((int) (alpha * 255.0F), 0, 255), 255, 255, 255), this.getModelTint(state));
+            boolean hurt = Math.max(entityIn.hurtTime, entityIn.deathTime) > 0;
+            int tint = ARGB.multiply(ARGB.colorFromFloat(alpha, hurt ? 0.4F : 1.0F, hurt ? 0.8F : 1.0F, hurt ? 0.7F : 1.0F), this.getModelTint(state));
             if (entityIn.isDwarf()) {
                 this.syncDwarfModelFields(entityIn, state, partialTick);
                 this.model.setupAnim(state);

@@ -216,7 +216,7 @@ public class SnowLeopardAIMelee extends Goal {
                     }
 
                     if (p_226339_5_ || !creature.level().getFluidState(lvt_25_2_).is(FluidTags.WATER)) {
-                        PathType lvt_26_1_ = PathType.WALKABLE; // TODO 1.21: WalkNodeEvaluator API changed
+                        PathType lvt_26_1_ = net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(leopard, lvt_25_2_);
                         if (leopard.getPathfindingMalus(lvt_26_1_) == 0.0F) {
                             double lvt_27_1_ = p_226339_8_.applyAsDouble(lvt_25_2_);
                             if (lvt_27_1_ > lvt_17_1_) {

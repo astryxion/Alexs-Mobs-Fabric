@@ -388,7 +388,7 @@ public final class AMItemstackRenderer implements SpecialModelRenderer<AMItemsta
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
                     SHIELD_OF_THE_DEEP_MODEL.renderToBuffer(s, consumer, combinedLightIn, combinedOverlayIn, -1)));
             if (stack.hasFoil()) {
-                bufferIn.submitCustomGeometry(matrixStackIn, RenderTypes.entityGlint(), (pose, consumer) ->
+                bufferIn.order(1).submitCustomGeometry(matrixStackIn, RenderTypes.entityGlint(), (pose, consumer) ->
                     AlexAdvancedEntityModel.withCitadelSubmitPose(pose, this.citadelPoseScratch, s ->
                         SHIELD_OF_THE_DEEP_MODEL.renderToBuffer(s, consumer, combinedLightIn, combinedOverlayIn, -1)));
             }

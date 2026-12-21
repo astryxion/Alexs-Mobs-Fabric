@@ -63,7 +63,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleGroupRegistry;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -349,7 +351,7 @@ public class ClientProxy extends CommonProxy {
                 stackPose.popPose();
             });
             if (stack.hasFoil()) {
-                vertexConsumers.submitCustomGeometry(matrices, RenderTypes.armorEntityGlint(), (pose, vc) -> {
+                vertexConsumers.order(1).submitCustomGeometry(matrices, RenderTypes.armorEntityGlint(), (pose, vc) -> {
                     PoseStack stackPose = new PoseStack();
                     stackPose.pushPose();
                     stackPose.last().set(pose);
@@ -549,13 +551,6 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
-    public void updateBiomeVisuals(int x, int z) {
-        var client = Minecraft.getInstance();
-        if (client.levelRenderer != null) {
-            client.levelRenderer.setBlocksDirty(x - 32, 0, z - 32, x + 32, 255, z + 32);
-        }
-    }
-
     private static void setupParticles() {
         ParticleProviderRegistry registry = ParticleProviderRegistry.getInstance();
         AlexsMobs.LOGGER.debug("Registered particle factories");
@@ -579,6 +574,8 @@ public class ClientProxy extends CommonProxy {
         registry.register(AMParticleRegistry.BEAR_FREDDY, new ParticleBearFreddy.Factory());
         registry.register(AMParticleRegistry.SUNBIRD_FEATHER, ParticleSunbirdFeather.Factory::new);
         registry.register(AMParticleRegistry.STATIC_SPARK, new ParticleStaticSpark.Factory());
+        ParticleGroupRegistry.register(ParticleStaticSpark.GROUP, ParticleStaticSpark.Group::new);
+        ParticleGroupRegistry.registerOrdering(ParticleRenderType.SINGLE_QUADS, ParticleStaticSpark.GROUP);
         registry.register(AMParticleRegistry.SKULK_BOOM, new ParticleSkulkBoom.Factory());
         registry.register(AMParticleRegistry.BIRD_SONG, ParticleBirdSong.Factory::new);
     }
@@ -590,6 +587,9 @@ public class ClientProxy extends CommonProxy {
             return;
         }
         minecraft.getTextureManager().getTexture(ParticleSkulkBoom.TEXTURE);
+        for (Identifier texture : ParticleStaticSpark.TEXTURES) {
+            minecraft.getTextureManager().getTexture(texture);
+        }
     }
 
 

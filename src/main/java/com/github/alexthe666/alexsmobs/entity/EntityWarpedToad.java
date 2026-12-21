@@ -695,7 +695,7 @@ public class EntityWarpedToad extends TamableAnimal implements ITargetsDroppedIt
         }
 
         private boolean isTeleportFriendlyBlock(BlockPos p_226329_1_) {
-            PathType lvt_2_1_ = PathType.WALKABLE; // TODO 1.21: WalkNodeEvaluator API changed
+            PathType lvt_2_1_ = net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic(this.tameable, p_226329_1_);
             if (lvt_2_1_ != PathType.WALKABLE) {
                 return false;
             } else {

@@ -67,6 +67,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.tags.ItemTags;
 // NetworkHooks removed in NeoForge 1.21
 
 import javax.annotation.Nullable;
@@ -255,7 +256,7 @@ public class EntityKangaroo extends TamableAnimal implements IAnimatedEntity, IF
         }
         // Now call super after taming check
         InteractionResult type = super.mobInteract(player, hand);
-        if (isTame() && this.getHealth() < this.getMaxHealth() && itemstack.has(DataComponents.FOOD)) {
+        if (isTame() && this.getHealth() < this.getMaxHealth() && itemstack.has(DataComponents.FOOD) && !itemstack.is(ItemTags.MEAT)) {
             if (!this.level().isClientSide()) {
                 this.usePlayerItem(player, hand, itemstack);
                 this.gameEvent(GameEvent.EAT);
@@ -433,9 +434,6 @@ public class EntityKangaroo extends TamableAnimal implements IAnimatedEntity, IF
     }
 
 
-    public double getPassengersRidingOffset() {
-        return (double) this.getBbHeight() * 0.35F;
-    }
     public void onAddedToWorld() {
         // onAddedToWorld removed in 1.21
         updateClientInventory();
@@ -534,7 +532,7 @@ public class EntityKangaroo extends TamableAnimal implements IAnimatedEntity, IF
                     ItemStack foodStack = ItemStack.EMPTY;
                     for (int i = 0; i < this.kangarooInventory.getContainerSize(); i++) {
                         ItemStack stack = this.kangarooInventory.getItem(i);
-                        if (stack.has(DataComponents.FOOD) && stack.get(DataComponents.FOOD) != null) {
+                        if (stack.has(DataComponents.FOOD) && stack.get(DataComponents.FOOD) != null && !stack.is(ItemTags.MEAT)) {
                             foodStack = stack;
                         }
                     }

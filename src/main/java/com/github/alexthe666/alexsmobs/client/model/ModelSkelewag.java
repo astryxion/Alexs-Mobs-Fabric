@@ -147,12 +147,12 @@ public class ModelSkelewag extends AlexAdvancedEntityModel<EntitySkelewag> {
         progressRotationPrev(left_fin, fallApartProgress, 0,  Maths.rad(-25), 0, 1F);
         AdvancedModelBox[] tailBoxes = new AdvancedModelBox[]{body, tail, tail_fin};
         this.chainSwing(tailBoxes, idleSpeed, idleDegree * 0.1F, 3, ageInTicks, 1);
-        // TODO 1.21: Citadel API changed - this.bob(body);
+        this.bob(body, idleSpeed, idleDegree, false, ageInTicks, 1);
         this.bob(left_fin, idleSpeed, idleDegree, false, ageInTicks, 1);
         this.bob(right_fin, idleSpeed, idleDegree, false, ageInTicks, 1);
         this.swing(flag, idleSpeed, idleDegree * 0.2F, false, 3, 0.05F, ageInTicks, 1);
         this.chainSwing(tailBoxes, swimSpeed, swimDegree, -2, limbSwing, limbSwingAmount);
-        // TODO 1.21: Citadel API changed - this.swing(head);
+        this.swing(head, swimSpeed, swimDegree, true, -0.5F, 0, limbSwing, limbSwingAmount);
         this.flap(left_fin, swimSpeed, swimDegree, true, -1, -0, limbSwing, limbSwingAmount);
         this.flap(right_fin, swimSpeed, swimDegree, false, -1, -0, limbSwing, limbSwingAmount);
         this.bob(left_fin, swimSpeed, -1.5F * swimDegree, false, limbSwing, limbSwingAmount);

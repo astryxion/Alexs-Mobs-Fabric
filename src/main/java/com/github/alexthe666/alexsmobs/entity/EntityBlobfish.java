@@ -90,10 +90,6 @@ public class EntityBlobfish extends WaterAnimal implements Bucketable {
         }
     }
 
-    protected float getStandingEyeHeight(Pose p_213348_1_, EntityDimensions p_213348_2_) {
-        return p_213348_2_.height() * 0.65F;
-    }
-
     public boolean requiresCustomPersistence() {
         return super.requiresCustomPersistence() || this.hasCustomName() || this.fromBucket() || isSlimed();
     }

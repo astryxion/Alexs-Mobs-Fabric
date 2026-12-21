@@ -193,11 +193,6 @@ public class EntityMurmurHead extends Monster {
         compound.storeNullable("BodyUUID", UUIDUtil.CODEC, this.getBodyId());
     }
 
-    // @Override - getStandingEyeHeight signature changed in 1.21
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return dimensions.height() * 0.35F;
-    }
-
     public void tick(){
         super.tick();
         this.yHeadRot = Mth.clamp(this.yHeadRot, this.yBodyRot - 70, this.yBodyRot + 70);

@@ -123,7 +123,7 @@ public class ModelFrilledShark extends AlexAdvancedEntityModel<EntityFrilledShar
 			this.flap(this.pectoralfin_left, idleSpeed, idleDegree * -2F, true, 3, 0.1F, ageInTicks, 1);
 		}else{
 			this.chainSwing(tailBoxes, swimSpeed, swimDegree * 0.9F, -3, limbSwing, limbSwingAmount);
-			// TODO 1.21: Citadel API changed - this.flap(this.pectoralfin_right);
+			this.flap(this.pectoralfin_right, swimSpeed, swimDegree, true, 1F, 0.3F, limbSwing, limbSwingAmount);
 			this.flap(this.pectoralfin_left, swimSpeed, swimDegree, true, 1F, 0.3F, limbSwing, limbSwingAmount);
 			this.flap(this.pelvicfin_right, swimSpeed, -swimDegree, true, 3, 0.1F, limbSwing, limbSwingAmount);
 			this.flap(this.pelvicfin_left, swimSpeed, -swimDegree, true, 3, 0.1F, limbSwing, limbSwingAmount);

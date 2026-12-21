@@ -20,7 +20,6 @@ public final class AMClientNetworking {
         ClientPlayNetworking.registerGlobalReceiver(MessageMosquitoMountPlayer.ID, AMClientPacketHandlers::handleMosquitoMountPlayer);
         ClientPlayNetworking.registerGlobalReceiver(MessageCrowMountPlayer.ID, AMClientPacketHandlers::handleCrowMountPlayer);
         ClientPlayNetworking.registerGlobalReceiver(MessageCrowDismount.ID, AMClientPacketHandlers::handleCrowDismount);
-        ClientPlayNetworking.registerGlobalReceiver(MessageMungusBiomeChange.ID, AMClientPacketHandlers::handleMungusBiomeChange);
         ClientPlayNetworking.registerGlobalReceiver(MessageUpdateCapsid.ID, AMClientPacketHandlers::handleUpdateCapsid);
         ClientPlayNetworking.registerGlobalReceiver(MessageKangarooInventorySync.ID, AMClientPacketHandlers::handleKangarooInventorySync);
         ClientPlayNetworking.registerGlobalReceiver(MessageKangarooEat.ID, AMClientPacketHandlers::handleKangarooEat);

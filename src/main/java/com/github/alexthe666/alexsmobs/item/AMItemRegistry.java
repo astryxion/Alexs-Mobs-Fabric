@@ -12,9 +12,9 @@ import com.github.alexthe666.citadel.server.block.LecternBooks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.Position;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
@@ -131,7 +131,7 @@ public class AMItemRegistry {
     public static final Item WARPED_MIXTURE = registerItem("warped_mixture", Item::new, () -> new Item.Properties().rarity(Rarity.RARE).stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
     public static final Item STRADDLITE = registerItem("straddlite", Item::new, () -> new Item.Properties().fireResistant());
     public static final Item STRADPOLE_BUCKET = registerItem("stradpole_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.STRADPOLE, Fluids.LAVA, props), Item.Properties::new);
-    public static final Item STRADDLEBOARD = registerItem("straddleboard", ItemStraddleboard::new, () -> new Item.Properties().fireResistant().durability(220));
+    public static final Item STRADDLEBOARD = registerItem("straddleboard", ItemStraddleboard::new, () -> new Item.Properties().fireResistant().durability(220).enchantable(1));
     public static final Item EMU_EGG = registerItem("emu_egg", ItemAnimalEgg::new, () -> new Item.Properties().stacksTo(8));
     public static final Item BOILED_EMU_EGG = registerItem("boiled_emu_egg", Item::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(1F).build()));
     public static final Item EMU_FEATHER = registerItem("emu_feather", Item::new, () -> new Item.Properties().fireResistant());
@@ -156,7 +156,7 @@ public class AMItemRegistry {
     public static final Item FALCONRY_HOOD = registerItem("falconry_hood", Item::new, Item.Properties::new);
     public static final Item TARANTULA_HAWK_WING_FRAGMENT = registerItem("tarantula_hawk_wing_fragment", Item::new, Item.Properties::new);
     public static final Item TARANTULA_HAWK_WING = registerItem("tarantula_hawk_wing", Item::new, Item.Properties::new);
-    public static final Item TARANTULA_HAWK_ELYTRA = registerItem("tarantula_hawk_elytra", ItemTarantulaHawkElytra::new, () -> new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Item TARANTULA_HAWK_ELYTRA = registerItem("tarantula_hawk_elytra", ItemTarantulaHawkElytra::new, () -> new Item.Properties().rarity(Rarity.UNCOMMON).attributes(TARANTULA_HAWK_ELYTRA_MATERIAL.createAttributes(ArmorType.CHESTPLATE)).enchantable(5));
     public static final Item MYSTERIOUS_WORM = registerItem("mysterious_worm", ItemMysteriousWorm::new, () -> new Item.Properties().rarity(Rarity.RARE));
     public static final Item VOID_WORM_MANDIBLE = registerItem("void_worm_mandible", Item::new, Item.Properties::new);
     public static final Item VOID_WORM_EYE = registerItem("void_worm_eye", Item::new, () -> new Item.Properties().rarity(Rarity.RARE));
@@ -167,14 +167,14 @@ public class AMItemRegistry {
     public static final Item SHIELD_OF_THE_DEEP = registerItem("shield_of_the_deep", ItemShieldOfTheDeep::new, () -> blocksLikeShield(new Item.Properties()
         .durability(400)
         .rarity(Rarity.UNCOMMON)
-        .component(DataComponents.REPAIRABLE, new Repairable(HolderSet.direct(BuiltInRegistries.ITEM.wrapAsHolder(SERRATED_SHARK_TOOTH))))));
+        .repairable(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("alexsmobs", "repairs_shield_of_the_deep")))));
     public static final Item MIMIC_OCTOPUS_BUCKET = registerItem("mimic_octopus_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.MIMIC_OCTOPUS, Fluids.WATER, props), Item.Properties::new);
     public static final Item FROSTSTALKER_HORN = registerItem("froststalker_horn", Item::new, Item.Properties::new);
     public static final Item FROSTSTALKER_HELMET = registerItem("froststalker_helmet", props -> new ItemModArmor(FROSTSTALKER_ARMOR_MATERIAL, ArmorType.HELMET, props), Item.Properties::new);
-    public static final Item PIGSHOES = registerItem("pigshoes", ItemPigshoes::new, () -> new Item.Properties().stacksTo(1));
+    public static final Item PIGSHOES = registerItem("pigshoes", ItemPigshoes::new, () -> new Item.Properties().stacksTo(1).enchantable(1));
     public static final Item STRADDLE_HELMET = registerItem("straddle_helmet", Item::new, () -> new Item.Properties().fireResistant());
     public static final Item STRADDLE_SADDLE = registerItem("straddle_saddle", Item::new, () -> new Item.Properties().fireResistant());
-    public static final Item COSMIC_COD = registerItem("cosmic_cod", Item::new, () -> foodWithChanceEffect(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F).build(), Holder.direct(AMEffectRegistry.ENDER_FLU), 12000, 0, 0.15F));
+    public static final Item COSMIC_COD = registerItem("cosmic_cod", Item::new, () -> foodWithChanceEffect(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F).build(), AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU), 12000, 0, 0.15F));
     public static final Item SHED_SNAKE_SKIN = registerItem("shed_snake_skin", Item::new, Item.Properties::new);
     public static final Item VINE_LASSO_INVENTORY = registerItem("vine_lasso_inventory", ItemInventoryOnly::new, Item.Properties::new);
     public static final Item VINE_LASSO_HAND = registerItem("vine_lasso_hand", ItemInventoryOnly::new, Item.Properties::new);
@@ -224,7 +224,7 @@ public class AMItemRegistry {
 
     public static final Item STINK_RAY = registerItem("stink_ray", ItemStinkRay::new, () -> new Item.Properties().durability(5));
     public static final Item BANANA_SLUG_SLIME = registerItem("banana_slug_slime", Item::new, Item.Properties::new);
-    public static final Item MOSQUITO_REPELLENT_STEW = registerItem("mosquito_repellent_stew", Item::new, () -> foodWithChanceEffect(new FoodProperties.Builder().nutrition(4).alwaysEdible().saturationModifier(0.3F).build(), Holder.direct(AMEffectRegistry.MOSQUITO_REPELLENT), 24000, 0, 1.0F).stacksTo(1));
+    public static final Item MOSQUITO_REPELLENT_STEW = registerItem("mosquito_repellent_stew", Item::new, () -> foodWithChanceEffect(new FoodProperties.Builder().nutrition(4).alwaysEdible().saturationModifier(0.3F).build(), AMEffectRegistry.holder(AMEffectRegistry.MOSQUITO_REPELLENT), 24000, 0, 1.0F).stacksTo(1));
     public static final Item TRIOPS_BUCKET = registerItem("triops_bucket", props -> new ItemModFishBucket(() -> AMEntityRegistry.TRIOPS, Fluids.WATER, props), Item.Properties::new);
 
     public static final Item MUSIC_DISC_THIME = registerItem("music_disc_thime", Item::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(AMJukeboxSongs.THIME));
@@ -359,7 +359,7 @@ public class AMItemRegistry {
 
     private static void registerPatternItem(String name) {
         registerItem("banner_pattern_" + name, Item::new, () -> (new Item.Properties()).stacksTo(1)
-                .component(DataComponents.PROVIDES_BANNER_PATTERNS, HolderSet.empty()));
+                .delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(TagKey.create(Registries.BANNER_PATTERN, Identifier.fromNamespaceAndPath("alexsmobs", "pattern_for_" + name)))));
     }
 
     public static void init() {
@@ -415,42 +415,37 @@ public class AMItemRegistry {
         LecternBooks.BOOKS.put(BuiltInRegistries.ITEM.getKey(ANIMAL_DICTIONARY), new LecternBooks.BookData(0X606B26, 0XFDF8ED));
     }
 
+    private static DispenseItemBehavior projectileDispense(ProjectileItem projectile) {
+        ProjectileItem.DispenseConfig config = ProjectileItem.DispenseConfig.DEFAULT;
+        return new DefaultDispenseItemBehavior() {
+            public ItemStack execute(BlockSource source, ItemStack stack) {
+                ServerLevel level = source.level();
+                Direction direction = source.state().getValue(DispenserBlock.FACING);
+                Projectile.spawnProjectileUsingShoot(projectile.asProjectile(level, config.positionFunction().getDispensePosition(source, direction), stack, direction), level, stack, direction.getStepX(), direction.getStepY(), direction.getStepZ(), config.power(), config.uncertainty());
+                stack.shrink(1);
+                return stack;
+            }
+
+            protected void playSound(BlockSource source) {
+                source.level().levelEvent(1002, source.pos(), 0);
+            }
+        };
+    }
+
     public static void initDispenser(){
-        DispenserBlock.registerBehavior(SHARK_TOOTH_ARROW, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() /* TODO 1.21: ProjectileDispenseBehavior changed */ {
-            /**
-             * Return the projectile entity spawned by this dispense behavior.
-             */
-            protected Projectile getProjectile(Level worldIn, Position position, ItemStack stackIn) {
-                EntitySharkToothArrow entityarrow = new EntitySharkToothArrow(AMEntityRegistry.SHARK_TOOTH_ARROW, position.x(), position.y(), position.z(), worldIn, stackIn, ItemStack.EMPTY);
-                entityarrow.pickup = AbstractArrow.Pickup.ALLOWED;
-                return entityarrow;
-            }
-        });
-        DispenserBlock.registerBehavior(ANCIENT_DART, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() /* TODO 1.21: ProjectileDispenseBehavior changed */ {
-            protected Projectile getProjectile(Level worldIn, Position position, ItemStack stackIn) {
-                EntityTossedItem tossedItem = new EntityTossedItem(worldIn, position.x(), position.y(), position.z());
-                tossedItem.setDart(true);
-                return tossedItem;
-            }
-        });
-        DispenserBlock.registerBehavior(COCKROACH_OOTHECA, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() /* TODO 1.21: ProjectileDispenseBehavior changed */ {
-            protected Projectile getProjectile(Level worldIn, Position position, ItemStack stackIn) {
-                EntityCockroachEgg entityarrow = new EntityCockroachEgg(worldIn, position.x(), position.y(), position.z());
-                return entityarrow;
-            }
-        });
-        DispenserBlock.registerBehavior(EMU_EGG, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() /* TODO 1.21: ProjectileDispenseBehavior changed */ {
-            protected Projectile getProjectile(Level worldIn, Position position, ItemStack stackIn) {
-                EntityEmuEgg entityarrow = new EntityEmuEgg(worldIn, position.x(), position.y(), position.z());
-                return entityarrow;
-            }
-        });
-        DispenserBlock.registerBehavior(ENDERIOPHAGE_ROCKET, new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() /* TODO 1.21: ProjectileDispenseBehavior changed */ {
-            protected Projectile getProjectile(Level worldIn, Position position, ItemStack stackIn) {
-                EntityEnderiophageRocket entityarrow = new EntityEnderiophageRocket(worldIn, position.x(), position.y(), position.z(), stackIn);
-                return entityarrow;
-            }
-        });
+        DispenserBlock.registerBehavior(SHARK_TOOTH_ARROW, projectileDispense((level, position, stack, direction) -> {
+            EntitySharkToothArrow arrow = new EntitySharkToothArrow(AMEntityRegistry.SHARK_TOOTH_ARROW, position.x(), position.y(), position.z(), level, stack, ItemStack.EMPTY);
+            arrow.pickup = AbstractArrow.Pickup.ALLOWED;
+            return arrow;
+        }));
+        DispenserBlock.registerBehavior(ANCIENT_DART, projectileDispense((level, position, stack, direction) -> {
+            EntityTossedItem tossedItem = new EntityTossedItem(level, position.x(), position.y(), position.z());
+            tossedItem.setDart(true);
+            return tossedItem;
+        }));
+        DispenserBlock.registerBehavior(COCKROACH_OOTHECA, projectileDispense((level, position, stack, direction) -> new EntityCockroachEgg(level, position.x(), position.y(), position.z())));
+        DispenserBlock.registerBehavior(EMU_EGG, projectileDispense((level, position, stack, direction) -> new EntityEmuEgg(level, position.x(), position.y(), position.z())));
+        DispenserBlock.registerBehavior(ENDERIOPHAGE_ROCKET, projectileDispense((level, position, stack, direction) -> new EntityEnderiophageRocket(level, position.x(), position.y(), position.z(), stack)));
         DispenseItemBehavior bucketDispenseBehavior = new DefaultDispenseItemBehavior() {
             private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
 

@@ -21,7 +21,7 @@ public class EffectFleetFooted extends MobEffect {
 
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         // Get the effect instance to check duration
-        var effectInstance = entity.getEffect(net.minecraft.core.Holder.direct(AMEffectRegistry.FLEET_FOOTED));
+        var effectInstance = entity.getEffect(AMEffectRegistry.holder(AMEffectRegistry.FLEET_FOOTED));
         int currentDuration = effectInstance != null ? effectInstance.getDuration() : 0;
         
         AttributeInstance modifiableattributeinstance = entity.getAttribute(Attributes.MOVEMENT_SPEED);

@@ -94,9 +94,9 @@ public abstract class GuiBasicBook extends Screen {
      * Guide-book entity PiP: full-bright, origin at the JSON (x, y), bounds sized from the
      * entity bounding box so large models are not clipped by a fixed pixel clamp.
      */
-    public static void submitBookEntity(GuiGraphicsExtractor guiGraphics, Entity entity, int centerX, int centerY, float scale, float partialTick, Quaternionf rotation, @Nullable Quaternionf cameraAngle) {
+    public static void submitBookEntity(GuiGraphicsExtractor guiGraphics, Entity entity, int centerX, int centerY, float scale, Quaternionf rotation, @Nullable Quaternionf cameraAngle) {
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-        EntityRenderState state = dispatcher.extractEntity(entity, partialTick);
+        EntityRenderState state = dispatcher.extractEntity(entity, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
         state.outlineColor = 0;
         state.shadowPieces.clear();
         float bbH = entity.getBbHeight();
@@ -157,7 +157,7 @@ public abstract class GuiBasicBook extends Screen {
         }
     }
 
-    public void drawEntityOnScreen(GuiGraphicsExtractor guiGraphics, int posX, int posY, float zOff, float scale, boolean follow, double xRot, double yRot, double zRot, float mouseX, float mouseY, Entity entity, float partialTick) {
+    public void drawEntityOnScreen(GuiGraphicsExtractor guiGraphics, int posX, int posY, float zOff, float scale, boolean follow, double xRot, double yRot, double zRot, float mouseX, float mouseY, Entity entity) {
         float customYaw = posX - mouseX;
         float customPitch = posY - mouseY;
         float f = (float) Math.atan(customYaw / 40.0F);
@@ -185,7 +185,7 @@ public abstract class GuiBasicBook extends Screen {
         quaternion.rotateAxis((float) Math.toRadians(xRot), -1.0F, 0.0F, 0.0F);
         quaternion.rotateY((float) Math.toRadians(yRot));
         quaternion.rotateZ((float) Math.toRadians(zRot));
-        submitBookEntity(guiGraphics, entity, posX, posY, scale, partialTick, quaternion, quaternion1);
+        submitBookEntity(guiGraphics, entity, posX, posY, scale, quaternion, quaternion1);
 
         entity.setYRot(0);
         entity.setXRot(0);
@@ -291,7 +291,7 @@ public abstract class GuiBasicBook extends Screen {
         if (internalPage != null) {
             guiGraphics.nextStratum();
             guiGraphics.pose().pushMatrix();
-            renderBookPipEmbeds(guiGraphics, partialTicks);
+            renderBookPipEmbeds(guiGraphics);
             guiGraphics.pose().popMatrix();
             guiGraphics.nextStratum();
             writePageText(guiGraphics, x, y);
@@ -391,7 +391,7 @@ public abstract class GuiBasicBook extends Screen {
     }
 
     /** Tabula + JSON entity portraits (PiP). Recorded in an earlier stratum than {@link #writePageText} so prose draws on top. */
-    private void renderBookPipEmbeds(GuiGraphicsExtractor guiGraphics, float partialTicks) {
+    private void renderBookPipEmbeds(GuiGraphicsExtractor guiGraphics) {
         int k = (this.width - this.xSize) / 2;
         int l = (this.height - this.ySize + 128) / 2;
 
@@ -439,7 +439,7 @@ public abstract class GuiBasicBook extends Screen {
                             e.printStackTrace();
                         }
                     }
-                    drawEntityOnScreen(guiGraphics, k + data.getX(), l + data.getY(), 1050F, 30 * scale, data.isFollow_cursor(), data.getRot_x(), data.getRot_y(), data.getRot_z(), mouseX, mouseY, model, partialTicks);
+                    drawEntityOnScreen(guiGraphics, k + data.getX(), l + data.getY(), 1050F, 30 * scale, data.isFollow_cursor(), data.getRot_x(), data.getRot_y(), data.getRot_z(), mouseX, mouseY, model);
                 }
             }
         }

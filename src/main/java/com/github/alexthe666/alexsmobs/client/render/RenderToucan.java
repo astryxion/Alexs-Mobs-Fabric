@@ -85,7 +85,7 @@ public class RenderToucan extends MobRenderer<EntityToucan, LivingEntityRenderSt
                         stackPose.popPose();
                     }
             );
-            collector.submitCustomGeometry(matrixStackIn, RenderTypes.armorEntityGlint(), (pose, glintVc) ->
+            collector.order(1).submitCustomGeometry(matrixStackIn, RenderTypes.armorEntityGlint(), (pose, glintVc) ->
                     {                    PoseStack stackPose = new PoseStack();
                         stackPose.pushPose();
                         stackPose.last().set(pose);

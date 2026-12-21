@@ -17,6 +17,9 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -58,8 +61,8 @@ public class EntityGuster extends Monster {
     private int liftingTime = 0;
     private int maxLiftTime = 40;
     private int shootingTicks;
-    public static final Identifier RED_LOOT = Identifier.fromNamespaceAndPath("alexsmobs", "entities/guster_red");
-    public static final Identifier SOUL_LOOT = Identifier.fromNamespaceAndPath("alexsmobs", "entities/guster_soul");
+    public static final ResourceKey<LootTable> RED_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/guster_red"));
+    public static final ResourceKey<LootTable> SOUL_LOOT = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("alexsmobs", "entities/guster_soul"));
 
     protected EntityGuster(EntityType type, Level worldIn) {
         super(type, worldIn);
@@ -87,11 +90,15 @@ public class EntityGuster extends Monster {
         return true;
     }
 
-    // TODO 1.21: getDefaultLootTable now returns ResourceKey<LootTable>
-    // @Nullable
-    //     protected Identifier getDefaultLootTable() {
-    //         return this.getVariant() == 2 ? SOUL_LOOT : this.getVariant() == 1 ? RED_LOOT : super.getDefaultLootTable();
-    //     }
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        if (this.getVariant() == 2) {
+            this.dropFromLootTable(level, source, playerKilled, SOUL_LOOT);
+        } else if (this.getVariant() == 1) {
+            this.dropFromLootTable(level, source, playerKilled, RED_LOOT);
+        } else {
+            super.dropFromLootTable(level, source, playerKilled);
+        }
+    }
 
     public static AttributeSupplier.Builder bakeAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 16.0D).add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.ATTACK_DAMAGE, 1.0D).add(Attributes.MOVEMENT_SPEED, 0.2D);
