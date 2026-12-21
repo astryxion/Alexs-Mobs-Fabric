@@ -13,10 +13,13 @@
     "client.CameraMixin",
     "client.ItemInHandRendererMixin",
     "client.WingsLayerMixin",
-    "client.GameRendererMixin"
+    "client.GameRendererMixin",
+    "client.HumanoidMobRendererMixin",
+    "client.IllagerRendererMixin"
   ],
   "mixins": [
     "EntityMixin",
+    "EnchantmentMixin",
     "LivingEntityMixin",
     "LivingEntityJumpingAccessor",
     "LivingEntityBreathingMixin",

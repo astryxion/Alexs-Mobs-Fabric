@@ -5,6 +5,7 @@ import com.github.alexthe666.alexsmobs.event.ServerEvents;
 import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,11 +32,13 @@ public class LivingEntityMixin {
 
     @Inject(method = "onEffectAdded", at = @At("TAIL"))
     private void alexsmobs$sendAddedEffect(MobEffectInstance effect, @Nullable Entity source, CallbackInfo ci) {
+        this.alexsmobs$stingSlowsOnlyBugs(effect);
         this.alexsmobs$sendEffect(effect, false);
     }
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))
     private void alexsmobs$sendUpdatedEffect(MobEffectInstance effect, boolean doRefreshAttributes, @Nullable Entity source, CallbackInfo ci) {
+        this.alexsmobs$stingSlowsOnlyBugs(effect);
         this.alexsmobs$sendEffect(effect, false);
     }
 
@@ -43,6 +46,13 @@ public class LivingEntityMixin {
     private void alexsmobs$sendRemovedEffects(Collection<MobEffectInstance> effects, CallbackInfo ci) {
         for (MobEffectInstance effect : effects) {
             this.alexsmobs$sendEffect(effect, true);
+        }
+    }
+
+    private void alexsmobs$stingSlowsOnlyBugs(MobEffectInstance effect) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (!self.level().isClientSide() && effect.getEffect().value() == AMEffectRegistry.DEBILITATING_STING && !self.getType().builtInRegistryHolder().is(EntityTypeTags.ARTHROPOD)) {
+            effect.getEffect().value().removeAttributeModifiers(self.getAttributes());
         }
     }
 

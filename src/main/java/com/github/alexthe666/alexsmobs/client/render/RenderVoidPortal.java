@@ -14,6 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal, EntityRenderState> {
 
@@ -48,7 +49,7 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal, EntityRen
         } else {
             tex = getIdleTexture(entityIn.tickCount % 9, shattered);
         }
-        collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.getFullBright(tex), this::renderArc);
+        collector.submitCustomGeometry(matrixStackIn, shattered ? AMRenderTypes.entityCutoutNoCull(tex) : AMRenderTypes.getFullBright(tex), this::renderArc);
         if (shattered) {
             collector.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.STATIC_PORTAL, this::renderArc);
         }
@@ -94,12 +95,13 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal, EntityRen
     }
 
     public void drawVertex(Matrix4f p_229039_1_, Matrix3f p_229039_2_, VertexConsumer p_229039_3_, int p_229039_4_, int p_229039_5_, int p_229039_6_, float p_229039_7_, float p_229039_8_, int p_229039_9_, int p_229039_10_, int p_229039_11_, int p_229039_12_) {
+        Vector3f normal = p_229039_2_.transform(new Vector3f(p_229039_9_, p_229039_11_, p_229039_10_));
         p_229039_3_.addVertex(p_229039_1_, (float) p_229039_4_, (float) p_229039_5_, (float) p_229039_6_)
             .setColor(255, 255, 255, 255)
             .setUv(p_229039_7_, p_229039_8_)
             .setOverlay(OverlayTexture.NO_OVERLAY)
             .setLight(p_229039_12_)
-            .setNormal((float) p_229039_9_, (float) p_229039_11_, (float) p_229039_10_);
+            .setNormal(normal.x(), normal.y(), normal.z());
     }
 
     public Identifier getIdleTexture(int age, boolean shattered) {
