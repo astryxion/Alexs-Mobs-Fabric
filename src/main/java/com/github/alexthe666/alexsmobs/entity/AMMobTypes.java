@@ -12,12 +12,12 @@ public final class AMMobTypes {
                 || entity instanceof EntityMurmur || entity instanceof EntityMurmurHead) {
             return net.minecraft.world.entity.MobType.UNDEAD;
         }
-        if (entity instanceof EntityOrca || entity instanceof EntityLobster || entity instanceof EntityTerrapin
+        if (entity instanceof EntityOrca || entity instanceof EntityTerrapin
                 || entity instanceof EntityGiantSquid || entity instanceof EntityLaviathan
                 || entity instanceof EntityCachalotWhale || entity instanceof EntityCombJelly) {
             return net.minecraft.world.entity.MobType.WATER;
         }
-        if (entity instanceof EntityLeafcutterAnt || entity instanceof EntityMantisShrimp || entity instanceof EntityFly
+        if (entity instanceof EntityLeafcutterAnt || entity instanceof EntityLobster || entity instanceof EntityMantisShrimp || entity instanceof EntityFly
                 || entity instanceof EntityCrimsonMosquito || entity instanceof EntityWarpedMosco
                 || entity instanceof EntityCockroach || entity instanceof EntityTarantulaHawk || entity instanceof EntityTriops
                 || entity instanceof EntityEndergrade || entity instanceof EntityCentipedeHead

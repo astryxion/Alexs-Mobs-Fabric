@@ -8,8 +8,10 @@
     "LivingEntityRendererAccessor",
     "client.CameraMixin",
     "client.FogRendererMixin",
+    "client.GuiMixin",
     "client.MultiPlayerGameModeReachMixin",
-    "client.ItemInHandRendererMixin"
+    "client.ItemInHandRendererMixin",
+    "client.RiderPoseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

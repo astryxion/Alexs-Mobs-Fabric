@@ -195,8 +195,8 @@ public class EntityMurmurHead extends Monster implements FlyingAnimal {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        return super.getDimensions(pose).scale(1.0F, 0.35F);
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return dimensions.height * 0.35F;
     }
 
     public void tick(){

@@ -111,7 +111,7 @@ public class EntityTendonSegment  extends Entity {
                         hasTouched = true;
                         Entity entity = getCreatorEntity();
                         if(entity instanceof LivingEntity){
-                            if(current != creator && current.hurt(damageSources().mobProjectile(this, (LivingEntity)entity), (float) getDamageFor((LivingEntity)creator, (LivingEntity)entity))){
+                            if(current != creator && current.hurt(damageSources().mobProjectile(this, (LivingEntity)entity), (float) getDamageFor((LivingEntity)creator, current))){
                                 LivingEntity livingCreator = (LivingEntity) entity;
                                 ItemStack whipStack = livingCreator.getItemInHand(InteractionHand.MAIN_HAND).is(AMItemRegistry.TENDON_WHIP) ? livingCreator.getItemInHand(InteractionHand.MAIN_HAND) : livingCreator.getItemInHand(InteractionHand.OFF_HAND);
                                 if (this.level() instanceof net.minecraft.server.level.ServerLevel sl && whipStack.is(AMItemRegistry.TENDON_WHIP)) {
@@ -160,11 +160,11 @@ public class EntityTendonSegment  extends Entity {
         return creator.getLastHurtMob() != null && creator.getLastHurtMob().getUUID().equals(entity.getUUID()) || creator.getLastHurtByMob() != null && creator.getLastHurtByMob().getUUID().equals(entity.getUUID());
     }
 
-    private double getDamageFor(LivingEntity creator, LivingEntity entity) {
+    private double getDamageFor(LivingEntity creator, Entity target) {
         ItemStack stack = creator.getItemInHand(InteractionHand.MAIN_HAND).is(AMItemRegistry.TENDON_WHIP) ? creator.getItemInHand(InteractionHand.MAIN_HAND) : creator.getItemInHand(InteractionHand.OFF_HAND);
         double dmg = this.getBaseDamage();
         if(stack.is(AMItemRegistry.TENDON_WHIP)){
-            dmg += getDamageForItem(stack);
+            dmg += EnchantmentHelper.getDamageBonus(stack, target instanceof LivingEntity living ? AMMobTypes.getMobType(living) : MobType.UNDEFINED);
         }
         return dmg;
     }

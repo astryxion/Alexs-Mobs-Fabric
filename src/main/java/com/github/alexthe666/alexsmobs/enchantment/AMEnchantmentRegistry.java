@@ -25,12 +25,12 @@ public class AMEnchantmentRegistry {
 
     public static void init() {
         STRADDLE_JUMP = Registry.register(BuiltInRegistries.ENCHANTMENT, STRADDLE_JUMP_KEY,
-                new StraddleJumpEnchantment(Enchantment.Rarity.RARE, STRADDLEBOARD, EquipmentSlot.MAINHAND));
+                new StraddleJumpEnchantment(Enchantment.Rarity.COMMON, STRADDLEBOARD, EquipmentSlot.MAINHAND));
         STRADDLE_LAVAWAX = Registry.register(BuiltInRegistries.ENCHANTMENT, STRADDLE_LAVAWAX_KEY,
-                new StraddleEnchantment(Enchantment.Rarity.COMMON, STRADDLEBOARD, EquipmentSlot.MAINHAND));
-        STRADDLE_SERPENTFRIEND = Registry.register(BuiltInRegistries.ENCHANTMENT, STRADDLE_SERPENTFRIEND_KEY,
                 new StraddleEnchantment(Enchantment.Rarity.UNCOMMON, STRADDLEBOARD, EquipmentSlot.MAINHAND));
+        STRADDLE_SERPENTFRIEND = Registry.register(BuiltInRegistries.ENCHANTMENT, STRADDLE_SERPENTFRIEND_KEY,
+                new StraddleEnchantment(Enchantment.Rarity.RARE, STRADDLEBOARD, EquipmentSlot.MAINHAND));
         STRADDLE_BOARDRETURN = Registry.register(BuiltInRegistries.ENCHANTMENT, STRADDLE_BOARDRETURN_KEY,
-                new StraddleEnchantment(Enchantment.Rarity.COMMON, STRADDLEBOARD, EquipmentSlot.MAINHAND));
+                new StraddleEnchantment(Enchantment.Rarity.UNCOMMON, STRADDLEBOARD, EquipmentSlot.MAINHAND));
     }
 }

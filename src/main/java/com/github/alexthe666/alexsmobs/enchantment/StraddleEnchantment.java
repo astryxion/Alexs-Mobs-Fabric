@@ -40,11 +40,11 @@ public class StraddleEnchantment extends Enchantment {
 
     @Override
     public boolean canEnchant(ItemStack stack) {
-        return stack.getItem() instanceof ItemStraddleboard;
+        return stack.getItem() instanceof ItemStraddleboard && AMConfig.straddleboardEnchants;
     }
 
     @Override
     public boolean isTradeable() {
-        return false;
+        return AMConfig.straddleboardEnchants;
     }
 }

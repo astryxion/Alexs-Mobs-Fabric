@@ -104,8 +104,8 @@ public class EntityFarseer extends Monster implements IAnimatedEntity {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        return super.getDimensions(pose).scale(1.0F, 0.7F);
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return dimensions.height * 0.7F;
     }
 
     @Override

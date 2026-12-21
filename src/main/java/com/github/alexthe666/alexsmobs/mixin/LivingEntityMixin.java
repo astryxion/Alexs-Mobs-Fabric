@@ -1,6 +1,12 @@
 package com.github.alexthe666.alexsmobs.mixin;
 
+import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
 import com.github.alexthe666.alexsmobs.event.ServerEvents;
+import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
+import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,5 +24,27 @@ public class LivingEntityMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void alexsmobs$onLivingTick(CallbackInfo ci) {
         ServerEvents.onLivingEntityTick((LivingEntity) (Object) this);
+    }
+
+    @Inject(method = "onEffectAdded", at = @At("TAIL"))
+    private void alexsmobs$sendAddedEffect(MobEffectInstance effect, Entity source, CallbackInfo ci) {
+        this.alexsmobs$sendEffect(effect, false);
+    }
+
+    @Inject(method = "onEffectUpdated", at = @At("TAIL"))
+    private void alexsmobs$sendUpdatedEffect(MobEffectInstance effect, boolean doRefreshAttributes, Entity source, CallbackInfo ci) {
+        this.alexsmobs$sendEffect(effect, false);
+    }
+
+    @Inject(method = "onEffectRemoved", at = @At("TAIL"))
+    private void alexsmobs$sendRemovedEffect(MobEffectInstance effect, CallbackInfo ci) {
+        this.alexsmobs$sendEffect(effect, true);
+    }
+
+    private void alexsmobs$sendEffect(MobEffectInstance effect, boolean removed) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self.level() instanceof ServerLevel level && AMEffectRegistry.isVisibleToOthers(effect.getEffect())) {
+            level.getChunkSource().broadcast(self, removed ? new ClientboundRemoveMobEffectPacket(self.getId(), effect.getEffect()) : new ClientboundUpdateMobEffectPacket(self.getId(), effect));
+        }
     }
 }
