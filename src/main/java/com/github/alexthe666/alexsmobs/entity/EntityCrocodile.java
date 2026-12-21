@@ -598,7 +598,7 @@ public boolean canRiderInteract() {
         if (item == Items.NAME_TAG) {
             return super.mobInteract(player, hand);
         }
-        if (isTame() && itemstack.isEdible() && this.getHealth() < this.getMaxHealth()) {
+        if (isTame() && itemstack.isEdible() && itemstack.getItem().getFoodProperties().isMeat() && this.getHealth() < this.getMaxHealth()) {
             this.usePlayerItem(player, hand, itemstack);
             this.heal(10);
             this.gameEvent(GameEvent.EAT);

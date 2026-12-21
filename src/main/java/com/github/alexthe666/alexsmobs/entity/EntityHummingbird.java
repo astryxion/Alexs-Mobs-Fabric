@@ -152,8 +152,8 @@ public class EntityHummingbird extends Animal {
         return true;
     }
 
-    public float getEyeHeight(Pose poseIn) {
-        return this.getDimensions(poseIn).height * 0.85F;
+    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
+        return sizeIn.height * 0.5F;
     }
 
 

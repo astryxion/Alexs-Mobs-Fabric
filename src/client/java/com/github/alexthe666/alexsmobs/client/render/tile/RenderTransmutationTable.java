@@ -39,17 +39,17 @@ public class RenderTransmutationTable<T extends TileEntityTransmutationTable> im
                 case SOUTH -> matrixStackIn.translate(0.5, 1.5F, 0.5F);
                 case WEST -> matrixStackIn.translate(0.5F, 1.5F, 0.5F);
             }
+            float ageInTicks = partialTicks + tileEntityIn.ticksExisted;
             matrixStackIn.mulPose(dir.getOpposite().getRotation());
             matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F));
             matrixStackIn.pushPose();
             try {
                 MODEL.animate(tileEntityIn, partialTicks);
                 MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE)), combinedLightIn, combinedOverlayIn, 1.0F, 1.0F, 1.0F, 1.0F);
-                MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE)), 240, combinedOverlayIn, 1.0F, 1.0F, 1.0F, 1.0F);
-                // In 1.21, VertexMultiConsumer doesn't work with entity rendering - use single render type
-                VertexConsumer overlayBuffer = bufferIn.getBuffer(RenderType.entityTranslucentEmissive(OVERLAY));
+                MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getEyesAlphaEnabled(GLOW_TEXTURE)), 240, combinedOverlayIn, 1.0F, 1.0F, 1.0F, 0.5F + (float) Math.sin(ageInTicks * 0.05F) * 0.25F);
+                VertexConsumer staticyOverlay = AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.STATIC_PORTAL), bufferIn.getBuffer(RenderType.entityCutoutNoCull(OVERLAY)));
                 OVERLAY_MODEL.animate(tileEntityIn, partialTicks);
-                OVERLAY_MODEL.renderToBuffer(matrixStackIn, overlayBuffer, combinedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+                OVERLAY_MODEL.renderToBuffer(matrixStackIn, staticyOverlay, combinedLightIn, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
             } finally {
                 matrixStackIn.popPose();
             }

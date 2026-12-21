@@ -3,7 +3,9 @@ package com.github.alexthe666.alexsmobs.mixin;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.client.ClientLayerRegistry;
 import com.github.alexthe666.alexsmobs.client.event.ClientEvents;
+import com.github.alexthe666.alexsmobs.entity.EntityBaldEagle;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -14,6 +16,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntityRenderer.class)
 public class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> {
@@ -25,6 +28,14 @@ public class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityM
     @Inject(method = "<init>", at = @At("TAIL"))
     private void alexsmobs$addRainbowLayer(CallbackInfo ci) {
         ClientLayerRegistry.addLayerToRenderer((LivingEntityRenderer<?, ?>) (Object) this);
+    }
+
+    @Inject(method = "shouldShowName(Lnet/minecraft/world/entity/LivingEntity;)Z", at = @At("HEAD"), cancellable = true)
+    private void alexsmobs$hideOwnNameWhileSteeringEagle(T entity, CallbackInfoReturnable<Boolean> cir) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (entity == minecraft.player && minecraft.getCameraEntity() instanceof EntityBaldEagle && minecraft.hasSingleplayerServer()) {
+            cir.setReturnValue(false);
+        }
     }
 
     /** Citadel models use custom baby scaling in renderToBuffer when model.young is set (NeoForge sets this in each renderer's scale()). */

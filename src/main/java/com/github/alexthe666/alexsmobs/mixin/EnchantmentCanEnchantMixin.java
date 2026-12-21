@@ -1,6 +1,7 @@
 package com.github.alexthe666.alexsmobs.mixin;
 
-import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
+import com.github.alexthe666.alexsmobs.item.ItemPigshoes;
+import com.github.alexthe666.alexsmobs.item.ItemStraddleboard;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -19,14 +20,10 @@ public class EnchantmentCanEnchantMixin {
             cir.setReturnValue(true);
             return;
         }
-        if (isStraddleEnchant(self)) {
-            cir.setReturnValue(stack.is(AMItemRegistry.STRADDLEBOARD));
+        if (stack.getItem() instanceof ItemPigshoes pigshoes) {
+            cir.setReturnValue(pigshoes.canApplyAtEnchantingTable(stack, self));
+        } else if (stack.getItem() instanceof ItemStraddleboard straddleboard) {
+            cir.setReturnValue(straddleboard.canApplyAtEnchantingTable(stack, self));
         }
-    }
-
-    private static boolean isStraddleEnchant(Enchantment enchantment) {
-        String key = enchantment.getDescriptionId();
-        return key != null && (key.contains("straddle_jump") || key.contains("lavawax")
-                || key.contains("serpentfriend") || key.contains("board_return"));
     }
 }

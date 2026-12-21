@@ -79,8 +79,8 @@ public class EntityMurmur extends Monster implements ISemiAquatic {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        return super.getDimensions(pose).scale(1.0F, 1.2F);
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return dimensions.height * 1.2F;
     }
 
     protected float getWaterSlowDown() {

@@ -15,5 +15,6 @@ public class CameraMixin {
     @Inject(method = "setup", at = @At("TAIL"))
     private void alexsmobs$onCameraSetup(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse, float partialTick, CallbackInfo ci) {
         ClientEvents.getInstance().onCameraTick(partialTick);
+        ClientEvents.getInstance().onCameraSetup((Camera) (Object) this);
     }
 }

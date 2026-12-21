@@ -104,6 +104,10 @@ public class AMEffectRegistry {
     }
 
     /** Call after AMItemRegistry.init() so item refs are non-null. */
+    public static boolean isVisibleToOthers(MobEffect effect) {
+        return effect == CLINGING || effect == DEBILITATING_STING || effect == ENDER_FLU;
+    }
+
     public static void registerBrewing() {
         ProperBrewingRecipe.registerCustomRecipes();
     }

@@ -6,6 +6,7 @@
     "mixins": [
     "DamageSourceMixin",
     "EnchantmentCanEnchantMixin",
+    "EnchantmentHelperMixin",
     "EntityFroststalkerLootMixin",
     "ItemEntityMixin",
     "LivingEntityMixin",
@@ -16,6 +17,7 @@
     "MobTargetMixin",
     "PotionBrewingMixin",
     "PowderSnowBlockMixin",
+    "ServerEntityMixin",
     "PlayerAttributesMixin",
     "PlayerBlockReachMixin",
     "ServerGamePacketListenerImplReachMixin",

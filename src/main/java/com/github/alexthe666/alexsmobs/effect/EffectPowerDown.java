@@ -28,7 +28,7 @@ public class EffectPowerDown extends MobEffect {
         }
         if(firstDuration == lastDuration){
             entity.playSound(AMSoundRegistry.APRIL_FOOLS_POWER_OUTAGE, 1.5F, 1);
-            entity.gameEvent(GameEvent.ENTITY_INTERACT);
+            entity.gameEvent(GameEvent.ENTITY_ROAR);
         }
 
     }

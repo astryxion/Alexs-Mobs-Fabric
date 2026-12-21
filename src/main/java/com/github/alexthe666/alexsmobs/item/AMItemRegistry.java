@@ -7,9 +7,10 @@ import com.github.alexthe666.alexsmobs.entity.*;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.citadel.server.block.LecternBooks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.BlockSource;
+import net.minecraft.core.Position;
+import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,7 +36,6 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 
 public class AMItemRegistry {
     private static ResourceLocation id(String path) {
@@ -356,24 +356,24 @@ public class AMItemRegistry {
         CHORUS_ON_A_STICK = register("chorus_on_a_stick", new Item(new Item.Properties().stacksTo(1)));
         SHARK_TOOTH = register("shark_tooth", new Item(new Item.Properties()));
         SHARK_TOOTH_ARROW = register("shark_tooth_arrow", new ItemModArrow(new Item.Properties()));
-        LOBSTER_TAIL = register("lobster_tail", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).build())));
-        COOKED_LOBSTER_TAIL = register("cooked_lobster_tail", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationMod(0.65F).build())));
+        LOBSTER_TAIL = register("lobster_tail", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).meat().build())));
+        COOKED_LOBSTER_TAIL = register("cooked_lobster_tail", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationMod(0.65F).meat().build())));
         LOBSTER_BUCKET = register("lobster_bucket", new ItemModFishBucket(() -> AMEntityRegistry.LOBSTER, Fluids.WATER, new Item.Properties()));
         KOMODO_SPIT = register("komodo_spit", new Item(new Item.Properties()));
         KOMODO_SPIT_BOTTLE = register("komodo_spit_bottle", new Item(new Item.Properties()));
         POISON_BOTTLE = register("poison_bottle", new Item(new Item.Properties()));
-        SOPA_DE_MACACO = register("sopa_de_macaco", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationMod(0.4F).build()).stacksTo(1)));
+        SOPA_DE_MACACO = register("sopa_de_macaco", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationMod(0.4F).meat().build()).stacksTo(1)));
         CENTIPEDE_LEG = register("centipede_leg", new Item(new Item.Properties()));
         CENTIPEDE_LEGGINGS = register("centipede_leggings", new ItemModArmor(CENTIPEDE_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS));
         MOSQUITO_LARVA = register("mosquito_larva", new Item(new Item.Properties()));
         MOOSE_ANTLER = register("moose_antler", new Item(new Item.Properties()));
         MOOSE_HEADGEAR = register("moose_headgear", new ItemModArmor(MOOSE_ARMOR_MATERIAL, ArmorItem.Type.HELMET));
-        MOOSE_RIBS = register("moose_ribs", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.6F).build())));
-        COOKED_MOOSE_RIBS = register("cooked_moose_ribs", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationMod(0.85F).build())));
+        MOOSE_RIBS = register("moose_ribs", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.6F).meat().build())));
+        COOKED_MOOSE_RIBS = register("cooked_moose_ribs", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationMod(0.85F).meat().build())));
         MIMICREAM = register("mimicream", new Item(new Item.Properties()));
         RACCOON_TAIL = register("raccoon_tail", new Item(new Item.Properties()));
         FRONTIER_CAP = register("frontier_cap", new ItemModArmor(RACCOON_ARMOR_MATERIAL, ArmorItem.Type.HELMET));
-        BLOBFISH = register("blobfish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.4F).effect(new MobEffectInstance(MobEffects.POISON, 120, 0), 1.0F).build())));
+        BLOBFISH = register("blobfish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.4F).effect(new MobEffectInstance(MobEffects.POISON, 120, 0), 1.0F).meat().build())));
         BLOBFISH_BUCKET = register("blobfish_bucket", new ItemModFishBucket(() -> AMEntityRegistry.BLOBFISH, Fluids.WATER, new Item.Properties()));
         FISH_OIL = register("fish_oil", new ItemFishOil(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).food(new FoodProperties.Builder().nutrition(0).saturationMod(0.2F).build())));
         MARACA = register("maraca", new ItemMaraca(new Item.Properties()));
@@ -396,16 +396,16 @@ public class AMItemRegistry {
         STRADPOLE_BUCKET = register("stradpole_bucket", new ItemModFishBucket(() -> AMEntityRegistry.STRADPOLE, Fluids.LAVA, new Item.Properties()));
         STRADDLEBOARD = register("straddleboard", new ItemStraddleboard(new Item.Properties().fireResistant().durability(220)));
         EMU_EGG = register("emu_egg", new ItemAnimalEgg(new Item.Properties().stacksTo(8)));
-        BOILED_EMU_EGG = register("boiled_emu_egg", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(1F).build())));
+        BOILED_EMU_EGG = register("boiled_emu_egg", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(1F).meat().build())));
         EMU_FEATHER = register("emu_feather", new Item(new Item.Properties().fireResistant()));
         EMU_LEGGINGS = register("emu_leggings", new ItemModArmor(EMU_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS));
         PLATYPUS_BUCKET = register("platypus_bucket", new ItemModFishBucket(() -> AMEntityRegistry.PLATYPUS, Fluids.WATER, new Item.Properties()));
         FEDORA = register("fedora", new ItemModArmor(FEDORA_ARMOR_MATERIAL, ArmorItem.Type.HELMET));
         DROPBEAR_CLAW = register("dropbear_claw", new Item(new Item.Properties()));
-        KANGAROO_MEAT = register("kangaroo_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.6F).build())));
-        COOKED_KANGAROO_MEAT = register("cooked_kangaroo_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationMod(0.85F).build())));
+        KANGAROO_MEAT = register("kangaroo_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.6F).meat().build())));
+        COOKED_KANGAROO_MEAT = register("cooked_kangaroo_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationMod(0.85F).meat().build())));
         KANGAROO_HIDE = register("kangaroo_hide", new Item(new Item.Properties()));
-        KANGAROO_BURGER = register("kangaroo_burger", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationMod(1F).build())));
+        KANGAROO_BURGER = register("kangaroo_burger", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationMod(1F).meat().build())));
         AMBERGRIS = register("ambergris", new ItemFuel(new Item.Properties(), 12800));
         CACHALOT_WHALE_TOOTH = register("cachalot_whale_tooth", new Item(new Item.Properties()));
         ECHOLOCATOR = register("echolocator", new ItemEcholocator(new Item.Properties().durability(100), ItemEcholocator.EchoType.ECHOLOCATION));
@@ -455,9 +455,9 @@ public class AMItemRegistry {
         SMALL_CATFISH_BUCKET = register("small_catfish_bucket", new ItemModFishBucket(() -> AMEntityRegistry.CATFISH, Fluids.WATER, new Item.Properties()));
         MEDIUM_CATFISH_BUCKET = register("medium_catfish_bucket", new ItemModFishBucket(() -> AMEntityRegistry.CATFISH, Fluids.WATER, new Item.Properties()));
         LARGE_CATFISH_BUCKET = register("large_catfish_bucket", new ItemModFishBucket(() -> AMEntityRegistry.CATFISH, Fluids.WATER, new Item.Properties()));
-        RAW_CATFISH = register("raw_catfish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.3F).build())));
-        COOKED_CATFISH = register("cooked_catfish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationMod(0.5F).build())));
-        FLYING_FISH = register("flying_fish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.4F).build())));
+        RAW_CATFISH = register("raw_catfish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.3F).meat().build())));
+        COOKED_CATFISH = register("cooked_catfish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationMod(0.5F).meat().build())));
+        FLYING_FISH = register("flying_fish", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationMod(0.4F).meat().build())));
         FLYING_FISH_BOOTS = register("flying_fish_boots", new ItemModArmor(FLYING_FISH_MATERIAL, ArmorItem.Type.BOOTS));
         FLYING_FISH_BUCKET = register("flying_fish_bucket", new ItemModFishBucket(() -> AMEntityRegistry.FLYING_FISH, Fluids.WATER, new Item.Properties()));
         FISH_BONES = register("fish_bones", new Item(new Item.Properties()));
@@ -505,21 +505,21 @@ public class AMItemRegistry {
 
     public static void initDispenser(){
         DispenserBlock.registerBehavior(SHARK_TOOTH_ARROW, createProjectileDispenseBehavior((level, pos, stack) -> {
-            EntitySharkToothArrow entityarrow = new EntitySharkToothArrow(AMEntityRegistry.SHARK_TOOTH_ARROW, pos.x, pos.y, pos.z, level);
+            EntitySharkToothArrow entityarrow = new EntitySharkToothArrow(AMEntityRegistry.SHARK_TOOTH_ARROW, pos.x(), pos.y(), pos.z(), level);
             entityarrow.pickup = EntitySharkToothArrow.Pickup.ALLOWED;
             return entityarrow;
         }));
         DispenserBlock.registerBehavior(ANCIENT_DART, createProjectileDispenseBehavior((level, pos, stack) -> {
-            EntityTossedItem tossedItem = new EntityTossedItem(level, pos.x, pos.y, pos.z);
+            EntityTossedItem tossedItem = new EntityTossedItem(level, pos.x(), pos.y(), pos.z());
             tossedItem.setDart(true);
             return tossedItem;
         }));
         DispenserBlock.registerBehavior(COCKROACH_OOTHECA, createProjectileDispenseBehavior((level, pos, stack) ->
-            new EntityCockroachEgg(level, pos.x, pos.y, pos.z)));
+            new EntityCockroachEgg(level, pos.x(), pos.y(), pos.z())));
         DispenserBlock.registerBehavior(EMU_EGG, createProjectileDispenseBehavior((level, pos, stack) ->
-            new EntityEmuEgg(level, pos.x, pos.y, pos.z)));
+            new EntityEmuEgg(level, pos.x(), pos.y(), pos.z())));
         DispenserBlock.registerBehavior(ENDERIOPHAGE_ROCKET, createProjectileDispenseBehavior((level, pos, stack) ->
-            new EntityEnderiophageRocket(level, pos.x, pos.y, pos.z, stack)));
+            new EntityEnderiophageRocket(level, pos.x(), pos.y(), pos.z(), stack)));
         DispenseItemBehavior bucketDispenseBehavior = new DefaultDispenseItemBehavior() {
             private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
 
@@ -556,29 +556,18 @@ public class AMItemRegistry {
         ComposterBlock.COMPOSTABLES.put(GONGYLIDIA, 0.9F);
     }
 
-    /** Creates a dispense behavior that spawns a custom projectile (1.21.1: AbstractProjectileDispenseBehavior removed). */
     private static DispenseItemBehavior createProjectileDispenseBehavior(ProjectileFactory factory) {
-        return new DefaultDispenseItemBehavior() {
+        return new AbstractProjectileDispenseBehavior() {
             @Override
-            public ItemStack execute(BlockSource source, ItemStack stack) {
-                Level level = source.getLevel();
-                Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
-                BlockPos front = source.getPos().relative(facing);
-                Vec3 pos = Vec3.atCenterOf(front);
-                Projectile projectile = factory.create(level, pos, stack);
-                projectile.setPos(pos.x, pos.y, pos.z);
-                Vec3 dir = Vec3.atLowerCornerOf(facing.getNormal());
-                projectile.shoot(dir.x, dir.y, dir.z, 1.0F, 6.0F);
-                level.addFreshEntity(projectile);
-                stack.shrink(1);
-                return stack;
+            protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
+                return factory.create(level, pos, stack);
             }
         };
     }
 
     @FunctionalInterface
     private interface ProjectileFactory {
-        Projectile create(Level level, Vec3 pos, ItemStack stack);
+        Projectile create(Level level, Position pos, ItemStack stack);
     }
 
 }

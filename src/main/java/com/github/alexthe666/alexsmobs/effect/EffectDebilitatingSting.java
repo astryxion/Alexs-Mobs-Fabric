@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -26,8 +27,6 @@ import java.util.function.Predicate;
 
 public class EffectDebilitatingSting extends MobEffect {
 
-    private int lastDuration = -1;
-
     protected EffectDebilitatingSting() {
         super(MobEffectCategory.NEUTRAL, 0XFFF385);
         this.addAttributeModifier(Attributes.MOVEMENT_SPEED, "7107DE5E-7CE8-4030-940E-514C1F160890", -1.0F, AttributeModifier.Operation.MULTIPLY_BASE);
@@ -35,12 +34,16 @@ public class EffectDebilitatingSting extends MobEffect {
 
     @Override
     public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMapIn, int amplifier) {
-        super.removeAttributeModifiers(entity, attributeMapIn, amplifier);
+        if (AMMobTypes.getMobType(entity) == MobType.ARTHROPOD) {
+            super.removeAttributeModifiers(entity, attributeMapIn, amplifier);
+        }
     }
 
     @Override
     public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMapIn, int amplifier) {
-        super.addAttributeModifiers(entity, attributeMapIn, amplifier);
+        if (AMMobTypes.getMobType(entity) == MobType.ARTHROPOD) {
+            super.addAttributeModifiers(entity, attributeMapIn, amplifier);
+        }
     }
 
     @Override
@@ -60,7 +63,7 @@ public class EffectDebilitatingSting extends MobEffect {
             if (!entity.isPassenger() && entity instanceof Mob && !(((Mob) entity).getMoveControl().getClass() == MoveControl.class)) {
                 entity.setDeltaMovement(new Vec3(0, -1, 0));
             }
-            if (lastDuration == 1) {
+            if (isLastTick(entity)) {
                 entity.hurt(entity.damageSources().magic(), (amplifier + 1) * 30);
                 if (amplifier > 0) {
                     BlockPos surface = entity.blockPosition();
@@ -94,8 +97,12 @@ public class EffectDebilitatingSting extends MobEffect {
 
     @Override
     public boolean isDurationEffectTick(int duration, int amplifier) {
-        lastDuration = duration;
         return duration > 0;
+    }
+
+    private boolean isLastTick(LivingEntity entity) {
+        MobEffectInstance instance = entity.getEffect(this);
+        return instance != null && instance.getDuration() == 1;
     }
 
     public String getDescriptionId() {
