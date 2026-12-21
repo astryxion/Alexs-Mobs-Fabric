@@ -53,7 +53,7 @@ public class EntitySharkToothArrow extends AbstractArrow {
             this.damageShield((Player) living, getBaseDamageReflective());
         }
         Entity entity1 = this.getOwner();
-        if (living.getType().builtInRegistryHolder().is(EntityTypeTags.ARTHROPOD) || living instanceof Drowned || !living.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD) && living.canBreatheUnderwater()) {
+        if (living.getType().builtInRegistryHolder().is(EntityTypeTags.AQUATIC) || living instanceof Drowned || !living.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD) && living.canBreatheUnderwater()) {
             DamageSource damagesource;
             if (entity1 == null) {
                 damagesource = damageSources().arrow(this, this);

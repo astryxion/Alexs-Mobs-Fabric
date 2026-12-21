@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 
 public class RenderSpectre extends MobRenderer<EntitySpectre, LivingEntityRenderState, CitadelEntityModelBridge<EntitySpectre>> {
     private static final Identifier TEXTURE_BONE = Identifier.parse("alexsmobs:textures/entity/spectre_bone.png");
@@ -83,10 +84,11 @@ public class RenderSpectre extends MobRenderer<EntitySpectre, LivingEntityRender
             }
             this.getParentModel().setupAnim(state);
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
+            int color = ARGB.white(((float) Math.sin(state.ageInTicks * 0.1F) + 1.5F) * 0.1F + 0.5F);
             PoseStack citadelPoseStack = new PoseStack();
             collector.order(1).submitCustomGeometry(matrixStackIn, AMRenderTypes.getGhost(TEXTURE), (pose, lvt_11_1_) ->
                 AlexAdvancedEntityModel.withCitadelSubmitPose(pose, citadelPoseStack, scratch ->
-                    this.getParentModel().renderCitadelToBuffer(state, scratch, lvt_11_1_, 15728640, overlay, -1))
+                    this.getParentModel().renderCitadelToBuffer(state, scratch, lvt_11_1_, 15728640, overlay, color))
             );
             if (entitylivingbaseIn.isLeashed()) {
                 collector.submitCustomGeometry(matrixStackIn, AMRenderTypes.entityCutoutNoCull(TEXTURE_LEAD), (pose, lead) ->

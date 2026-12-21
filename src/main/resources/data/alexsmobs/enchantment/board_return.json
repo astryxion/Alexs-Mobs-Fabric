@@ -6,12 +6,12 @@
   "weight": 5,
   "max_level": 1,
   "min_cost": {
-    "base": 15,
-    "per_level_above_first": 0
+    "base": 18,
+    "per_level_above_first": 6
   },
   "max_cost": {
-    "base": 65,
-    "per_level_above_first": 0
+    "base": 21,
+    "per_level_above_first": 10
   },
   "anvil_cost": 2,
   "slots": ["mainhand"]
