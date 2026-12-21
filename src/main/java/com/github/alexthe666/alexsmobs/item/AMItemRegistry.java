@@ -9,6 +9,7 @@ import com.github.alexthe666.citadel.server.block.LecternBooks;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
@@ -585,15 +586,17 @@ public class AMItemRegistry {
             public ItemStack execute(BlockSource source, ItemStack stack) {
                 Level level = source.level();
                 Direction facing = source.state().getValue(DispenserBlock.FACING);
-                BlockPos front = source.pos().relative(facing);
-                Vec3 pos = Vec3.atCenterOf(front);
-                Projectile projectile = factory.create(level, pos, stack);
-                projectile.setPos(pos.x, pos.y, pos.z);
-                Vec3 dir = Vec3.atLowerCornerOf(facing.getNormal());
-                projectile.shoot(dir.x, dir.y, dir.z, 1.0F, 6.0F);
+                Position position = DispenserBlock.getDispensePosition(source);
+                Projectile projectile = factory.create(level, new Vec3(position.x(), position.y(), position.z()), stack);
+                projectile.shoot(facing.getStepX(), facing.getStepY() + 0.1F, facing.getStepZ(), 1.1F, 6.0F);
                 level.addFreshEntity(projectile);
                 stack.shrink(1);
                 return stack;
+            }
+
+            @Override
+            protected void playSound(BlockSource source) {
+                source.level().levelEvent(1002, source.pos(), 0);
             }
         };
     }

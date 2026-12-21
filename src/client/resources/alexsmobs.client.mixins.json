@@ -6,9 +6,11 @@
   "client": [
     "LivingEntityRendererMixin",
     "LivingEntityRendererAccessor",
+    "client.CameraMixin",
     "client.FogRendererMixin",
     "client.MinecraftAttackMixin",
-    "client.ItemInHandRendererMixin"
+    "client.ItemInHandRendererMixin",
+    "client.RiderPoseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -61,10 +61,10 @@ public class AMArmorMaterial {
 
     private ArmorMaterial buildRecord() {
         Map<ArmorItem.Type, Integer> defense = Map.of(
-                ArmorItem.Type.HELMET, damageReduction[3],
-                ArmorItem.Type.CHESTPLATE, damageReduction[2],
-                ArmorItem.Type.LEGGINGS, damageReduction[1],
-                ArmorItem.Type.BOOTS, damageReduction[0]
+                ArmorItem.Type.HELMET, damageReduction[ArmorItem.Type.HELMET.ordinal()],
+                ArmorItem.Type.CHESTPLATE, damageReduction[ArmorItem.Type.CHESTPLATE.ordinal()],
+                ArmorItem.Type.LEGGINGS, damageReduction[ArmorItem.Type.LEGGINGS.ordinal()],
+                ArmorItem.Type.BOOTS, damageReduction[ArmorItem.Type.BOOTS.ordinal()]
         );
         Supplier<Ingredient> repairSupplier = () -> ingredient == null ? Ingredient.EMPTY : ingredient;
         return new ArmorMaterial(defense, encantability, soundHolder, repairSupplier, List.of(), toughness, knockbackResistance);

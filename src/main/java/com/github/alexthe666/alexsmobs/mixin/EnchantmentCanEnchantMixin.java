@@ -2,7 +2,9 @@ package com.github.alexthe666.alexsmobs.mixin;
 
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
+import com.github.alexthe666.alexsmobs.item.ItemPigshoes;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -21,10 +23,25 @@ public class EnchantmentCanEnchantMixin {
             cir.setReturnValue(true);
             return;
         }
+        if (stack.getItem() instanceof ItemPigshoes) {
+            cir.setReturnValue(isBootEnchant(self));
+            return;
+        }
         if (isStraddleEnchant(self)) {
             // Only the straddleboard may receive these enchants (unless explicitly allowed elsewhere).
             cir.setReturnValue(stack.is(AMItemRegistry.STRADDLEBOARD));
         }
+    }
+
+    @Inject(method = "isSupportedItem", at = @At("HEAD"), cancellable = true)
+    private void alexsmobs$isSupportedItem(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (stack.getItem() instanceof ItemPigshoes) {
+            cir.setReturnValue(isBootEnchant((Enchantment) (Object) this));
+        }
+    }
+
+    private static boolean isBootEnchant(Enchantment enchantment) {
+        return enchantment.definition().supportedItems().unwrapKey().filter(ItemTags.FOOT_ARMOR_ENCHANTABLE::equals).isPresent();
     }
 
     private static boolean isStraddleEnchant(Enchantment enchantment) {

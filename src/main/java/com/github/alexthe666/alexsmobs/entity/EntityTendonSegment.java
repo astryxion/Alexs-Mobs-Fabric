@@ -14,6 +14,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -111,13 +112,15 @@ public class EntityTendonSegment  extends Entity {
                     if(!hasTouched && progress >= MAX_EXTEND_TIME){
                         hasTouched = true;
                         Entity entity = getCreatorEntity();
-                        if(entity instanceof LivingEntity){
-                            if(current != creator && current.hurt(damageSources().mobProjectile(this, (LivingEntity)entity), (float) getDamageFor((LivingEntity)creator, (LivingEntity)entity))){
-                                LivingEntity livingCreator = (LivingEntity) entity;
-                                ItemStack whipStack = livingCreator.getItemInHand(InteractionHand.MAIN_HAND).is(AMItemRegistry.TENDON_WHIP) ? livingCreator.getItemInHand(InteractionHand.MAIN_HAND) : livingCreator.getItemInHand(InteractionHand.OFF_HAND);
-                                if (this.level() instanceof net.minecraft.server.level.ServerLevel sl && whipStack.is(AMItemRegistry.TENDON_WHIP)) {
-                                    EnchantmentHelper.doPostAttackEffectsWithItemSource(sl, current, damageSources().mobProjectile(this, (LivingEntity)creator), whipStack);
-                                }
+                        if(entity instanceof LivingEntity livingCreator && current != creator && this.level() instanceof ServerLevel serverLevel){
+                            DamageSource src = damageSources().mobProjectile(this, livingCreator);
+                            ItemStack whipStack = livingCreator.getMainHandItem().is(AMItemRegistry.TENDON_WHIP) ? livingCreator.getMainHandItem() : livingCreator.getOffhandItem();
+                            float dmg = this.getBaseDamage();
+                            if (whipStack.is(AMItemRegistry.TENDON_WHIP)) {
+                                dmg = EnchantmentHelper.modifyDamage(serverLevel, whipStack, current, src, dmg);
+                            }
+                            if (current.hurt(src, dmg) && whipStack.is(AMItemRegistry.TENDON_WHIP)) {
+                                EnchantmentHelper.doPostAttackEffectsWithItemSource(serverLevel, current, src, whipStack);
                             }
                         }
                     }
@@ -159,15 +162,6 @@ public class EntityTendonSegment  extends Entity {
             return true;
         }
         return creator.getLastHurtMob() != null && creator.getLastHurtMob().getUUID().equals(entity.getUUID()) || creator.getLastHurtByMob() != null && creator.getLastHurtByMob().getUUID().equals(entity.getUUID());
-    }
-
-    private double getDamageFor(LivingEntity creator, LivingEntity entity) {
-        ItemStack stack = creator.getItemInHand(InteractionHand.MAIN_HAND).is(AMItemRegistry.TENDON_WHIP) ? creator.getItemInHand(InteractionHand.MAIN_HAND) : creator.getItemInHand(InteractionHand.OFF_HAND);
-        double dmg = this.getBaseDamage();
-        if(stack.is(AMItemRegistry.TENDON_WHIP)){
-            dmg += getDamageForItem(stack);
-        }
-        return dmg;
     }
 
     private double getDamageForItem(ItemStack itemStack) {

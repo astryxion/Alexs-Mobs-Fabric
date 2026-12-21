@@ -2,13 +2,13 @@ package com.github.alexthe666.alexsmobs.effect;
 
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.entity.EntityEnderiophage;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
 public class EffectEnderFlu extends MobEffect {
-
-    private int lastDuration = -1;
 
     public EffectEnderFlu() {
         super(MobEffectCategory.HARMFUL, 0X6836AA);
@@ -16,7 +16,7 @@ public class EffectEnderFlu extends MobEffect {
 
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-        if (lastDuration == 1) {
+        if (isLastTick(entity)) {
             int phages = amplifier + 1;
             entity.hurt(entity.damageSources().magic(), phages * 10);
             for (int i = 0; i < phages; i++) {
@@ -35,8 +35,12 @@ public class EffectEnderFlu extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
-        lastDuration = duration;
         return duration > 0;
+    }
+
+    private boolean isLastTick(LivingEntity entity) {
+        MobEffectInstance instance = entity.getEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(this));
+        return instance != null && instance.getDuration() == 1;
     }
 
     public String getDescriptionId() {

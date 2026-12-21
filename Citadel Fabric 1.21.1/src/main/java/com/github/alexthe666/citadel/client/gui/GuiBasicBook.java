@@ -89,6 +89,13 @@ public abstract class GuiBasicBook extends Screen {
 
     static Entity createBookPreviewEntity(EntityType<?> type) {
         Entity entity = type.create(Minecraft.getInstance().level);
+        if (entity != null) {
+            entity.yRotO = entity.getYRot();
+            entity.xRotO = entity.getXRot();
+        }
+        if (entity instanceof LivingEntity living) {
+            living.yHeadRotO = living.yHeadRot;
+        }
         if (entity instanceof Mob mob) {
             mob.setNoAi(true);
         }

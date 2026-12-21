@@ -165,10 +165,6 @@ public class EntityFly extends Animal implements FlyingAnimal {
         return flyingpathnavigator;
     }
 
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return this.isBaby() ? sizeIn.height() * 0.5F : sizeIn.height() * 0.5F;
-    }
-
     @Override
     public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         return false;

@@ -31,22 +31,20 @@ import com.github.alexthe666.citadel.client.event.EventGetFluidRenderType;
 import com.github.alexthe666.citadel.client.event.EventGetOutlineColor;
 import com.github.alexthe666.citadel.client.event.EventGetStarBrightness;
 import com.github.alexthe666.citadel.client.event.EventPosePlayerHand;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import com.google.common.base.MoreObjects;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.math.Axis;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
@@ -58,7 +56,6 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
@@ -67,7 +64,6 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.EntityHitResult;
 /** Fabric: Forge client events replaced with Citadel listeners and {@link com.github.alexthe666.alexsmobs.mixin.LivingEntityRendererMixin}. */
 public class ClientEvents {
@@ -87,21 +83,9 @@ public class ClientEvents {
         EventPosePlayerHand.addListener(inst::onPoseHand);
         WorldRenderEvents.BEFORE_ENTITIES.register(context ->
                 inst.onRenderWorldLastEvent(RenderLevelStageEvent.Stage.AFTER_SKY));
+        HudRenderCallback.EVENT.register(inst::renderStaticOverlay);
     }
 
-    /** Result type for Citadel-style events (matches Forge Event.Result). */
-    public enum Result { ALLOW, DENY }
-
-    /** Fabric: adapter for fog color (replaces ViewportEvent.ComputeFogColor). */
-    public interface FogColorEvent { void setRed(float r); void setGreen(float g); void setBlue(float b); }
-    /** Fabric: adapter for fog density (replaces ViewportEvent.RenderFog). */
-    public interface FogDensityEvent {
-        net.minecraft.client.Camera getCamera();
-        float getFarPlaneDistance();
-        void setNearPlaneDistance(float f);
-        void setFarPlaneDistance(float f);
-        void setCanceled(boolean b);
-    }
     /** Fabric: adapter for living render pre (replaces RenderLivingEvent.Pre). */
     public interface RenderLivingEventPre {
         LivingEntity getEntity();
@@ -131,28 +115,15 @@ public class ClientEvents {
         net.minecraft.world.item.ItemStack getItemStack();
         void setCanceled(boolean b);
     }
-    /** Fabric: adapter for nameplate (replaces RenderNameTagEvent). */
-    public interface RenderNameTagEvent {
-        Entity getEntity();
-        void setResult(Result r);
-    }
     /** Fabric: adapter for world render stage (replaces RenderLevelStageEvent). */
     public interface RenderLevelStageEvent {
         Stage getStage();
         enum Stage { AFTER_SKY }
     }
-    /** Fabric: adapter for camera (replaces ViewportEvent.ComputeCameraAngles). */
-    public interface CameraSetupEvent { net.minecraft.client.Camera getCamera(); }
-    /** Fabric: adapter for HUD overlay (replaces RenderGuiOverlayEvent.Post). */
-    public interface RenderGuiOverlayEvent {
-        boolean isHelmetOverlay();
-        float getScreenWidth();
-        float getScreenHeight();
-        float getPartialTick();
-    }
 
     private static final ResourceLocation ROCKY_CHESTPLATE_TEXTURE = ResourceLocation.parse("alexsmobs:textures/armor/rocky_chestplate.png");
     private static final ModelRockyChestplateRolling ROCKY_CHESTPLATE_MODEL = new ModelRockyChestplateRolling();
+    private static final ResourceLocation CLINGING_FLIP = ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "shaders/post/clinging_flip.json");
 
     private boolean previousLavaVision = false;
     public long lastStaticTick = -1;
@@ -202,48 +173,13 @@ public class ClientEvents {
         }
     }
 
-    public void onFogColor(FogColorEvent event) {
-        if (Minecraft.getInstance().player.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.POWER_DOWN))) {
-            if (Minecraft.getInstance().player.getEffect(AMEffectRegistry.holder(AMEffectRegistry.POWER_DOWN)) != null) {
-                event.setBlue(0);
-                event.setRed(0);
-                event.setGreen(0);
-            }
-
-        }
-    }
-
-    public void onFogDensity(FogDensityEvent event) {
-        FogType fogType = event.getCamera().getFluidInCamera();
-        if (Minecraft.getInstance().player.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.LAVA_VISION)) && fogType == FogType.LAVA) {
-            event.setNearPlaneDistance(-8.0F);
-            event.setFarPlaneDistance(50.0F);
-            event.setCanceled(true);
-        }
-        if (Minecraft.getInstance().player.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.POWER_DOWN)) && fogType == FogType.NONE) {
-            if (Minecraft.getInstance().player.getEffect(AMEffectRegistry.holder(AMEffectRegistry.POWER_DOWN)) != null) {
-                float initEnd = event.getFarPlaneDistance();
-                MobEffectInstance instance = Minecraft.getInstance().player.getEffect(AMEffectRegistry.holder(AMEffectRegistry.POWER_DOWN));
-                EffectPowerDown powerDown = (EffectPowerDown) instance.getEffect().value();
-                int duration = instance.getDuration();
-                float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-                float f = Math.min(20, (Math.min(powerDown.getActiveTime() + partialTicks, duration + partialTicks))) * 0.05F;
-                event.setNearPlaneDistance(-8.0F);
-                float f1 = 8.0F + (1 - f) * Math.max(0, initEnd - 8.0F);
-                event.setFarPlaneDistance(f1);
-                event.setCanceled(true);
-            }
-
-        }
-    }
-
     public void onPreRenderEntity(RenderLivingEventPre event) {
         if (RockyChestplateUtil.isRockyRolling(event.getEntity())) {
             event.setCanceled(true);
             event.getPoseStack().pushPose();
             try {
                 float limbSwing = event.getEntity().walkAnimation.position() - event.getEntity().walkAnimation.speed() * (1.0F - event.getPartialTick());
-                float limbSwingAmount = event.getEntity().walkAnimation.speed(event.getPackedLight());
+                float limbSwingAmount = event.getEntity().walkAnimation.speed(event.getPartialTick());
                 float yRot = event.getEntity().yBodyRotO + (event.getEntity().yBodyRot - event.getEntity().yBodyRotO) * event.getPartialTick();
                 float roll = event.getEntity().walkDistO + (event.getEntity().walkDist - event.getEntity().walkDistO) * event.getPartialTick();
                 VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(event.getMultiBufferSource(), RenderType.armorCutoutNoCull(ROCKY_CHESTPLATE_TEXTURE), event.getEntity().getItemBySlot(EquipmentSlot.CHEST).hasFoil());
@@ -414,14 +350,6 @@ public class ClientEvents {
         }
     }
 
-    public void onRenderNameplate(RenderNameTagEvent event) {
-        if (Minecraft.getInstance().getCameraEntity() instanceof EntityBaldEagle && event.getEntity() == Minecraft.getInstance().player) {
-            if (Minecraft.getInstance().hasSingleplayerServer()) {
-                event.setResult(Result.DENY);
-            }
-        }
-    }
-
     public void onRenderWorldLastEvent(RenderLevelStageEvent.Stage stage) {
         if (stage == RenderLevelStageEvent.Stage.AFTER_SKY) {
             if (!AMConfig.shadersCompat) {
@@ -434,10 +362,14 @@ public class ClientEvents {
                 }
                 previousLavaVision = Minecraft.getInstance().player.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.LAVA_VISION));
                 if (AMConfig.clingingFlipEffect) {
+                    GameRenderer renderer = Minecraft.getInstance().gameRenderer;
+                    boolean flipActive = renderer.currentEffect() != null && renderer.currentEffect().getName().equals(CLINGING_FLIP.toString());
                     if (EffectClinging.isFlippedUpsideDown(Minecraft.getInstance().player)) {
-                        Minecraft.getInstance().gameRenderer.loadEffect(ResourceLocation.parse("minecraft:shaders/post/flip.json"));
-                    } else if (Minecraft.getInstance().gameRenderer.currentEffect() != null && Minecraft.getInstance().gameRenderer.currentEffect().getName().equals("minecraft:shaders/post/flip.json")) {
-                        Minecraft.getInstance().gameRenderer.shutdownEffect();
+                        if (!flipActive) {
+                            renderer.loadEffect(CLINGING_FLIP);
+                        }
+                    } else if (flipActive) {
+                        renderer.shutdownEffect();
                     }
                 }
             }
@@ -486,50 +418,24 @@ public class ClientEvents {
         AMItemstackRenderer.incrementTick();
     }
 
-    public void onCameraSetup(CameraSetupEvent event) {
-        if (Minecraft.getInstance().player.getEffect(AMEffectRegistry.holder(AMEffectRegistry.EARTHQUAKE)) != null && !Minecraft.getInstance().isPaused()) {
-            int duration = Minecraft.getInstance().player.getEffect(AMEffectRegistry.holder(AMEffectRegistry.EARTHQUAKE)).getDuration();
-            float f = (Math.min(10, duration) + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)) * 0.1F;
-            double intensity = f * Minecraft.getInstance().options.screenEffectScale().get();
-            RandomSource rng = Minecraft.getInstance().player.getRandom();
-            event.getCamera().move((float) (rng.nextFloat() * 0.1F * intensity), (float) (rng.nextFloat() * 0.2F * intensity), (float) (rng.nextFloat() * 0.4F * intensity));
+    public void renderStaticOverlay(GuiGraphics graphics, DeltaTracker deltaTracker) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (renderStaticScreenFor <= 0 || minecraft.player == null || minecraft.level == null) {
+            return;
         }
-    }
-
-    public void onPostGameOverlay(RenderGuiOverlayEvent event) {
-            if(renderStaticScreenFor > 0){
-                if (Minecraft.getInstance().player.isAlive() && lastStaticTick != Minecraft.getInstance().level.getGameTime()) {
-                    renderStaticScreenFor--;
-                }
-                float staticLevel = (renderStaticScreenFor / 60F);
-                if (event.isHelmetOverlay()) {
-                    float screenWidth = event.getScreenWidth();
-                    float screenHeight = event.getScreenHeight();
-                    RenderSystem.disableDepthTest();
-                    RenderSystem.depthMask(false);
-
-                    float ageInTicks = Minecraft.getInstance().level.getGameTime() + event.getPartialTick();
-                    float staticIndexX = (float) Math.sin(ageInTicks * 0.2F) * 2;
-                    float staticIndexY = (float) Math.cos(ageInTicks * 0.2F + 3F) * 2;
-                    RenderSystem.defaultBlendFunc();
-                    RenderSystem.setShader(GameRenderer::getPositionTexShader);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, staticLevel);
-                    RenderSystem.setShaderTexture(0, AMRenderTypes.STATIC_TEXTURE);
-                    BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-                    float minU = 10 * staticIndexX * 0.125F;
-                    float maxU = 10 * (0.5F + staticIndexX * 0.125F);
-                    float minV = 10 * staticIndexY * 0.125F;
-                    float maxV = 10 * (0.125F + staticIndexY * 0.125F);
-                    bufferbuilder.addVertex(0.0F, screenHeight, -190.0F).setUv(minU, maxV);
-                    bufferbuilder.addVertex(screenWidth, screenHeight, -190.0F).setUv(maxU, maxV);
-                    bufferbuilder.addVertex(screenWidth, 0.0F, -190.0F).setUv(maxU, minV);
-                    bufferbuilder.addVertex(0.0F, 0.0F, -190.0F).setUv(minU, minV);
-                    BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
-                    RenderSystem.depthMask(true);
-                    RenderSystem.enableDepthTest();
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-                }
-                lastStaticTick = Minecraft.getInstance().level.getGameTime();
+        long gameTime = minecraft.level.getGameTime();
+        if (minecraft.player.isAlive() && lastStaticTick != gameTime) {
+            renderStaticScreenFor--;
         }
+        lastStaticTick = gameTime;
+        float ageInTicks = gameTime + deltaTracker.getGameTimeDeltaPartialTick(false);
+        float staticIndexX = (float) Math.sin(ageInTicks * 0.2F) * 2;
+        float staticIndexY = (float) Math.cos(ageInTicks * 0.2F + 3F) * 2;
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        graphics.setColor(1.0F, 1.0F, 1.0F, renderStaticScreenFor / 60F);
+        graphics.blit(AMRenderTypes.STATIC_TEXTURE, 0, 0, graphics.guiWidth(), graphics.guiHeight(), 10 * staticIndexX, 10 * staticIndexY, 40, 10, 8, 8);
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.disableBlend();
     }
 }

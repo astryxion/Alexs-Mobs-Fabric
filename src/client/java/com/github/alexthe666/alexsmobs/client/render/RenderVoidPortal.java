@@ -4,12 +4,14 @@ import com.github.alexthe666.alexsmobs.entity.EntityVoidPortal;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
+import org.joml.Vector3f;
 import org.joml.Matrix4f;
 
 public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
@@ -68,11 +70,8 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
         }else{
             tex = getIdleTexture(entityIn.tickCount % 9, shattered);
         }
-        // In 1.21, VertexMultiConsumer does not work with entity rendering — use a single render type
-        renderArc(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.getFullBright(tex)));
-        if (shattered) {
-            renderArc(matrixStackIn, bufferIn.getBuffer(AMRenderTypes.STATIC_PORTAL));
-        }
+        VertexConsumer ivertexbuilder = shattered ? AMRenderTypes.createMergedVertexConsumer(bufferIn.getBuffer(AMRenderTypes.STATIC_PORTAL), bufferIn.getBuffer(RenderType.entityCutoutNoCull(tex))) : bufferIn.getBuffer(AMRenderTypes.getFullBright(tex));
+        renderArc(matrixStackIn, ivertexbuilder);
     }
     private void renderArc(PoseStack matrixStackIn, VertexConsumer ivertexbuilder) {
         matrixStackIn.pushPose();
@@ -96,7 +95,8 @@ public class RenderVoidPortal extends EntityRenderer<EntityVoidPortal> {
 
 
     public void drawVertex(Matrix4f p_229039_1_, Matrix3f p_229039_2_, VertexConsumer p_229039_3_, int p_229039_4_, int p_229039_5_, int p_229039_6_, float p_229039_7_, float p_229039_8_, int p_229039_9_, int p_229039_10_, int p_229039_11_, int p_229039_12_) {
-        p_229039_3_.addVertex(p_229039_1_, (float) p_229039_4_, (float) p_229039_5_, (float) p_229039_6_).setColor(255, 255, 255, 255).setUv(p_229039_7_, p_229039_8_).setOverlay(OverlayTexture.NO_OVERLAY).setLight(p_229039_12_).setNormal((float) p_229039_9_, (float) p_229039_11_, (float) p_229039_10_);
+        Vector3f normal = p_229039_2_.transform(new Vector3f((float) p_229039_9_, (float) p_229039_11_, (float) p_229039_10_));
+        p_229039_3_.addVertex(p_229039_1_, (float) p_229039_4_, (float) p_229039_5_, (float) p_229039_6_).setColor(255, 255, 255, 255).setUv(p_229039_7_, p_229039_8_).setOverlay(OverlayTexture.NO_OVERLAY).setLight(p_229039_12_).setNormal(normal.x(), normal.y(), normal.z());
     }
 
 

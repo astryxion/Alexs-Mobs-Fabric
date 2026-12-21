@@ -230,7 +230,7 @@ public class EntityBoneSerpent extends Monster {
 
     public void tick() {
         super.tick();
-        setPortalCooldown(0);
+        this.portalProcess = null;
         final boolean ground = !this.isInLava() && !this.isInWater() && this.onGround();
         if (jumpCooldown > 0) {
             jumpCooldown--;

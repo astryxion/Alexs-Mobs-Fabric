@@ -542,10 +542,6 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
         entityData.set(PHAGE_PITCH, getPhagePitch() - pitch);
     }
 
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.8F;
-    }
-
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageableEntity) {

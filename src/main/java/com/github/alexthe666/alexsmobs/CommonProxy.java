@@ -35,9 +35,6 @@ public class CommonProxy {
     public void onEntityStatus(Entity entity, byte updateKind) {
     }
 
-    public void updateBiomeVisuals(int x, int z) {
-    }
-
     public void setRenderViewEntity(Entity entity) {
 
     }

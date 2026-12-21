@@ -598,7 +598,7 @@ public boolean canRiderInteract() {
         if (item == Items.NAME_TAG) {
             return super.mobInteract(player, hand);
         }
-        if (isTame() && itemstack.get(net.minecraft.core.component.DataComponents.FOOD) != null && this.getHealth() < this.getMaxHealth()) {
+        if (isTame() && itemstack.get(net.minecraft.core.component.DataComponents.FOOD) != null && itemstack.is(net.minecraft.tags.ItemTags.MEAT) && this.getHealth() < this.getMaxHealth()) {
             this.usePlayerItem(player, hand, itemstack);
             this.heal(10);
             this.gameEvent(GameEvent.EAT);

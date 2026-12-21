@@ -72,6 +72,10 @@ public class AMEffectRegistry {
         return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
     }
 
+    public static boolean isVisibleToOthers(Holder<MobEffect> effect) {
+        return effect.value() == CLINGING || effect.value() == DEBILITATING_STING || effect.value() == ENDER_FLU;
+    }
+
     public static Holder<Potion> potionHolder(Potion potion) {
         return BuiltInRegistries.POTION.wrapAsHolder(potion);
     }

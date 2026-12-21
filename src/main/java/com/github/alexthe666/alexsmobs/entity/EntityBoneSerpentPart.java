@@ -117,6 +117,7 @@ public class EntityBoneSerpentPart extends LivingEntity implements IHurtableMult
 
     @Override
     public void tick() {
+        this.portalProcess = null;
         if (this.tickCount > 10) {
             Entity parent = getParent();
             refreshDimensions();

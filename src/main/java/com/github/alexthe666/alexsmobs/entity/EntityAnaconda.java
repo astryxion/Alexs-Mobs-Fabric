@@ -155,10 +155,6 @@ public class EntityAnaconda extends Animal implements ISemiAquatic {
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
     }
 
-    protected float getStandingEyeHeight(Pose p_33799_, EntityDimensions p_33800_) {
-        return this.isBaby() ? 0.15F : 0.3F;
-    }
-
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         final ItemStack itemstack = player.getItemInHand(hand);
         if (isFood(itemstack)) {

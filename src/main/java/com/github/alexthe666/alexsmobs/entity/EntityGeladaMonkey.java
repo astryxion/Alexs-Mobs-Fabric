@@ -113,8 +113,9 @@ public class EntityGeladaMonkey extends Animal implements IAnimatedEntity, IHerd
         super.registerGoals();
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.5D, true) {
-            protected double getAttackReachSqr(LivingEntity attackTarget) {
-                return (EntityGeladaMonkey.this.getBbWidth() * 2.0F * EntityGeladaMonkey.this.getBbWidth() * 2.0F) + (double)attackTarget.getBbWidth() + 1.5D;
+            @Override
+            protected boolean canPerformAttack(LivingEntity attackTarget) {
+                return this.isTimeToAttack() && this.mob.distanceToSqr(attackTarget) <= (EntityGeladaMonkey.this.getBbWidth() * 2.0F * EntityGeladaMonkey.this.getBbWidth() * 2.0F + attackTarget.getBbWidth()) + 1.5D && this.mob.getSensing().hasLineOfSight(attackTarget);
             }
 
             @Override

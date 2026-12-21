@@ -621,11 +621,6 @@ public class EntityRaccoon extends TamableAnimal implements IAnimatedEntity, IFo
         }
     }
 
-
-    public double getPassengersRidingOffset() {
-        return (double) this.getBbHeight() * 0.45D;
-    }
-
     private boolean bondWithBlueJays(UUID uuid) {
         AABB allyBox = this.getBoundingBox().inflate(48);
         boolean any = false;
