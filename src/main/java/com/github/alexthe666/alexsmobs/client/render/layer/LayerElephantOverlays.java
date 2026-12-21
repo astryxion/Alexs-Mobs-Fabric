@@ -56,9 +56,10 @@ public class LayerElephantOverlays extends RenderLayer<LivingEntityRenderState, 
                 lvt_12_3_ = TRADER_TEXTURE;
             }
 
-            ((ModelElephant) this.getParentModel().citadel()).copyPropertiesTo(this.model);
-            this.model.setupAnim(elephant, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
             collector.submitCustomGeometry(matrixStackIn, RenderTypes.entityCutout(lvt_12_3_), (pose, consumer) -> {
+                this.getParentModel().setupAnim(state);
+                ((ModelElephant) this.getParentModel().citadel()).copyPropertiesTo(this.model);
+                this.model.setupAnim(elephant, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
                 PoseStack stackPose = new PoseStack();
                 stackPose.pushPose();
                 stackPose.last().set(pose);
