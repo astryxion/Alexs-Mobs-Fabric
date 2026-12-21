@@ -1,6 +1,7 @@
 package com.github.alexthe666.alexsmobs.mixin;
 
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
+import com.github.alexthe666.alexsmobs.effect.EffectDebilitatingSting;
 import com.github.alexthe666.alexsmobs.event.ServerEvents;
 import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
@@ -28,17 +29,25 @@ public class LivingEntityMixin {
 
     @Inject(method = "onEffectAdded", at = @At("TAIL"))
     private void alexsmobs$sendAddedEffect(MobEffectInstance effect, Entity source, CallbackInfo ci) {
+        this.alexsmobs$limitStingSlowness(effect);
         this.alexsmobs$sendEffect(effect, false);
     }
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))
     private void alexsmobs$sendUpdatedEffect(MobEffectInstance effect, boolean doRefreshAttributes, Entity source, CallbackInfo ci) {
+        this.alexsmobs$limitStingSlowness(effect);
         this.alexsmobs$sendEffect(effect, false);
     }
 
     @Inject(method = "onEffectRemoved", at = @At("TAIL"))
     private void alexsmobs$sendRemovedEffect(MobEffectInstance effect, CallbackInfo ci) {
         this.alexsmobs$sendEffect(effect, true);
+    }
+
+    private void alexsmobs$limitStingSlowness(MobEffectInstance effect) {
+        if (effect.getEffect().value() == AMEffectRegistry.DEBILITATING_STING) {
+            EffectDebilitatingSting.removeSlownessFromNonBugs((LivingEntity) (Object) this);
+        }
     }
 
     private void alexsmobs$sendEffect(MobEffectInstance effect, boolean removed) {

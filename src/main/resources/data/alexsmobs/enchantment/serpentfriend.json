@@ -1,9 +1,9 @@
 {
-  "anvil_cost": 2,
+  "anvil_cost": 4,
   "description": {"translate": "enchantment.alexsmobs.serpentfriend"},
-  "max_cost": {"base": 20, "per_level_above_first": 10},
+  "max_cost": {"base": 21, "per_level_above_first": 10},
   "max_level": 1,
-  "min_cost": {"base": 10, "per_level_above_first": 10},
+  "min_cost": {"base": 18, "per_level_above_first": 6},
   "slots": ["mainhand"],
   "supported_items": "#alexsmobs:enchantable/straddleboard",
   "weight": 2

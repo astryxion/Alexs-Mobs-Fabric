@@ -17,6 +17,6 @@ public class ItemShieldOfTheDeep extends ShieldItem {
 
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {
-        return repairCandidate.is(AMItemRegistry.SERRATED_SHARK_TOOTH) || super.isValidRepairItem(stack, repairCandidate);
+        return repairCandidate.is(AMItemRegistry.SERRATED_SHARK_TOOTH);
     }
 }

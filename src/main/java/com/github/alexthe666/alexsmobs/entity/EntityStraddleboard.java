@@ -78,6 +78,10 @@ public class EntityStraddleboard extends Entity implements PlayerRideableJumping
         this.zo = z;
     }
 
+    public Vec3 getRelativePortalPosition(Direction.Axis axis, BlockUtil.FoundRectangle result) {
+        return LivingEntity.resetForwardDirectionOfRelativePortalPosition(super.getRelativePortalPosition(axis, result));
+    }
+
     public static boolean canVehicleCollide(Entity p_242378_0_, Entity entity) {
         return (entity.canBeCollidedWith() || entity.isPushable()) && !p_242378_0_.isPassengerOfSameVehicle(entity);
     }
