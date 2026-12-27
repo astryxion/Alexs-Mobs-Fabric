@@ -21,7 +21,7 @@
       "trigger": "minecraft:bred_animals",
       "conditions": {
         "child": {
-          "entity_type": "alexsmobs:anteater"
+          "type": "alexsmobs:anteater"
         }
       }
     }

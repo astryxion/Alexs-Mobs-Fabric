@@ -16,7 +16,7 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "entity_type": "alexsmobs:tarantula_hawk"
+          "type": "alexsmobs:tarantula_hawk"
         }
       }
     }

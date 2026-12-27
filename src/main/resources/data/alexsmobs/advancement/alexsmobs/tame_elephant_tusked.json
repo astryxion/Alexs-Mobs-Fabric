@@ -23,7 +23,7 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "entity_type": "alexsmobs:elephant"
+          "type": "alexsmobs:elephant"
         }
       }
     }

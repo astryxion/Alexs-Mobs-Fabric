@@ -21,7 +21,7 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "entity_type": "alexsmobs:capuchin_monkey"
+          "type": "alexsmobs:capuchin_monkey"
         }
       }
     }

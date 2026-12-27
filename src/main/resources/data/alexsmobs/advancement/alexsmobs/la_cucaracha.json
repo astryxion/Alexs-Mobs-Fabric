@@ -28,7 +28,7 @@
           ]
         },
         "entity": {
-          "entity_type": "alexsmobs:cockroach"
+          "type": "alexsmobs:cockroach"
         }
       }
     }

@@ -21,7 +21,7 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "entity_type": "alexsmobs:bald_eagle"
+          "type": "alexsmobs:bald_eagle"
         }
       }
     }
