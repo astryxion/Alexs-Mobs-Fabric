@@ -297,7 +297,7 @@ public class EntityOrca extends TamableAnimal implements IAnimatedEntity {
                 final float yRotRad = this.getYRot() * Mth.DEG_TO_RAD;
                 attackTarget.knockback(1, Mth.sin(yRotRad), -Mth.cos(yRotRad));
                 float knockbackResist = (float) Mth.clamp((1.0D - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)), 0, 1);
-                this.getTarget().setDeltaMovement(this.getTarget().getDeltaMovement().add(0, knockbackResist * 0.4F, 0));
+                attackTarget.setDeltaMovement(attackTarget.getDeltaMovement().add(0, knockbackResist * 0.4F, 0));
 
             }
         }
