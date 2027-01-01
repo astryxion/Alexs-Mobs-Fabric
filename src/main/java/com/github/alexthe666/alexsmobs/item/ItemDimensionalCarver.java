@@ -139,8 +139,9 @@ public class ItemDimensionalCarver extends Item {
         stack.set(AMDataComponents.CARVER_PORTAL_POS, CarverPortalPos.EMPTY);
     }
 
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
+    @Override
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return false;
     }
 
     public void onPortalOpen(Level worldIn, LivingEntity player, EntityVoidPortal portal, Direction dir) {

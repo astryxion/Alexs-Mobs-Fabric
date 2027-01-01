@@ -41,7 +41,7 @@
   "license": "LGPL-3.0-or-later",
   "mixins": [
     "alexsmobs.mixins.json",
-    "alexsmobs.client.mixins.json"
+    { "config": "alexsmobs.client.mixins.json", "environment": "client" }
   ],
   "accessWidener": "alexsmobs.accesswidener",
   "name": "Alex's Mobs",

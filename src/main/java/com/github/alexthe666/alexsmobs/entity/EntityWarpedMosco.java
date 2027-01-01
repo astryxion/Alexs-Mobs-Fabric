@@ -406,10 +406,6 @@ public class EntityWarpedMosco extends Monster implements IAnimatedEntity {
         }
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     public boolean shouldRiderSit() {
         return false;
     }

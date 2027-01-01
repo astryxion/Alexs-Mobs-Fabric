@@ -38,7 +38,7 @@
           "unenchanted_chance": 0.2,
           "enchanted_chance": {
             "type": "minecraft:linear",
-            "base": 0.2,
+            "base": 0.21,
             "per_level_above_first": 0.01
           },
           "enchantment": "minecraft:looting"

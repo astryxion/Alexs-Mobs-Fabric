@@ -490,9 +490,7 @@ public class EntityGiantSquid extends WaterAnimal {
 
     public Vec3 collide(Vec3 movement) {
         if (touchingUnloadedChunk() || !this.isInWaterOrBubble()) {
-            AABB aabb = this.getBoundingBox();
-            java.util.List<net.minecraft.world.phys.shapes.VoxelShape> list = this.level().getEntityCollisions(this, aabb.expandTowards(movement));
-            return movement.lengthSqr() == 0.0D ? movement : Entity.collideBoundingBox(this, movement, aabb, this.level(), list);
+            return super.collide(movement);
         } else {
             AABB aabb = this.mantleCollisionPart.getBoundingBox();
             List<VoxelShape> list = this.level().getEntityCollisions(this, aabb.expandTowards(movement));

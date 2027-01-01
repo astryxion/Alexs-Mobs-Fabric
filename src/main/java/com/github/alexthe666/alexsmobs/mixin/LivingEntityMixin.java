@@ -27,6 +27,12 @@ public class LivingEntityMixin {
         ServerEvents.onLivingEntityTick((LivingEntity) (Object) this);
     }
 
+    @Inject(method = "completeUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;finishUsingItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;"))
+    private void alexsmobs$onFinishUsingItem(CallbackInfo ci) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        ServerEvents.onItemUseLast(self, self.getUseItem());
+    }
+
     @Inject(method = "onEffectAdded", at = @At("TAIL"))
     private void alexsmobs$sendAddedEffect(MobEffectInstance effect, Entity source, CallbackInfo ci) {
         this.alexsmobs$limitStingSlowness(effect);
