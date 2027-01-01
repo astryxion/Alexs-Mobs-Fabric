@@ -1,5 +1,6 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.minecraft.world.InteractionHand;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.github.alexthe666.alexsmobs.entity.EntityTendonSegment;
 import com.github.alexthe666.alexsmobs.entity.util.TendonWhipUtil;
@@ -107,8 +108,9 @@ public class ItemTendonWhip extends SwordItem implements ILeftClick {
         return false;
     }
 
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
+    @Override
+    public boolean allowNbtUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return false;
     }
 
     public boolean isValidRepairItem(ItemStack pickaxe, ItemStack stack) {

@@ -300,10 +300,6 @@ public class EntityEnderiophage extends Animal implements Enemy, FlyingAnimal {
 
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     public void onSpawnFromEffect() {
         prevEnderiophageScale = 0.2F;
         this.setPhageScale(0.2F);

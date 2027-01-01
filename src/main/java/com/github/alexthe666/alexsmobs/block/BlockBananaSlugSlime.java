@@ -19,7 +19,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Queue;
 
@@ -47,26 +46,8 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
         super.entityInside(state, level, pos, entity);
     }
 
-    /** Fabric: vanilla Block has no isSlimeBlock/isStickyBlock; keep 1:1 slime/sticky behavior for pistons. */
-    public boolean isSlimeBlock(BlockState state) {
-        return true;
-    }
-
-    public boolean isStickyBlock(BlockState state) {
-        return true;
-    }
-
     public boolean propagatesSkylightDown(BlockState p_48740_, BlockGetter p_48741_, BlockPos p_48742_) {
         return true;
-    }
-
-    /** Fabric: canStickTo 1:1 – stick only to non-sticky or self (vanilla has no BlockState.isStickyBlock). */
-    public boolean canStickTo(BlockState state, @NotNull BlockState other) {
-        return !isStickyBlockType(other.getBlock()) || other.getBlock() == this;
-    }
-
-    private static boolean isStickyBlockType(Block block) {
-        return block == Blocks.SLIME_BLOCK || block == Blocks.HONEY_BLOCK || block == AMBlockRegistry.BANANA_SLUG_SLIME_BLOCK;
     }
 
     public void onPlace(BlockState p_56811_, Level p_56812_, BlockPos p_56813_, BlockState p_56814_, boolean p_56815_) {
