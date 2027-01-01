@@ -497,15 +497,15 @@ public class ServerEvents {
         }
     }
 
+    public static void onItemUseLast(LivingEntity entity, ItemStack usedItem) {
+        if (!entity.level().isClientSide && usedItem.is(Items.CHORUS_FRUIT) && RAND.nextInt(3) == 0) {
+            entity.removeEffect(AMEffectRegistry.ENDER_FLU);
+        }
+    }
+
     private static void onLivingTick(LivingEntity entity) {
         final boolean server = !entity.level().isClientSide;
         if (server) {
-            if (!entity.isUsingItem() && CHORUS_FRUIT_USERS_LAST_TICK.remove(entity.getId()) && entity.hasEffect(AMEffectRegistry.ENDER_FLU) && RAND.nextInt(3) == 0) {
-                entity.removeEffect(AMEffectRegistry.ENDER_FLU);
-            }
-            if (entity.isUsingItem() && entity.getUseItem().getItem() == Items.CHORUS_FRUIT) {
-                CHORUS_FRUIT_USERS_LAST_TICK.add(entity.getId());
-            }
             if (entity instanceof Mob mob && mob.getTarget() != null) {
                 LivingEntity target = mob.getTarget();
                 if (AMMobTypes.getMobType(mob) == MobType.ARTHROPOD && target.hasEffect(AMEffectRegistry.BUG_PHEROMONES) && mob.getLastHurtByMob() != target) {
@@ -646,8 +646,6 @@ public class ServerEvents {
     private static final AttributeModifier SNEAK_SPEED_BONUS = new AttributeModifier(SNEAK_SPEED_BONUS_ID, "alexsmobs_frontier_cap_speed", 0.1, AttributeModifier.Operation.ADDITION);
     private static final Map<ServerLevel, BeachedCachalotWhaleSpawner> BEACHED_CACHALOT_WHALE_SPAWNER_MAP = new HashMap<>();
     public static final ObjectList<Triple<ServerPlayer, ServerLevel, BlockPos>> teleportPlayers = new ObjectArrayList<>();
-    private static final Set<Integer> CHORUS_FRUIT_USERS_LAST_TICK = new HashSet<>();
-
     private static final Random RAND = new Random();
 
     protected static BlockHitResult rayTrace(Level worldIn, Player player, ClipContext.Fluid fluidMode) {

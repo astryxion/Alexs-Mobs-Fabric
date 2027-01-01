@@ -1,5 +1,8 @@
 package com.github.alexthe666.alexsmobs.mixin;
 
+import net.minecraft.world.entity.LivingEntity;
+import com.github.alexthe666.alexsmobs.entity.EntitySnowLeopard;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.github.alexthe666.alexsmobs.enchantment.StraddleEnchantment;
 import com.github.alexthe666.alexsmobs.item.ItemPigshoes;
 import com.github.alexthe666.alexsmobs.item.ItemStraddleboard;
@@ -18,6 +21,11 @@ import java.util.List;
 
 @Mixin(EnchantmentHelper.class)
 public class EnchantmentHelperMixin {
+
+    @ModifyReturnValue(method = "getMobLooting", at = @At("RETURN"))
+    private static int alexsmobs$snowLeopardLooting(int level, LivingEntity entity) {
+        return entity instanceof EntitySnowLeopard ? level + 2 : level;
+    }
 
     @Inject(method = "getAvailableEnchantmentResults", at = @At("RETURN"))
     private static void alexsmobs$tableRules(int power, ItemStack stack, boolean treasure, CallbackInfoReturnable<List<EnchantmentInstance>> cir) {

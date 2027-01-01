@@ -1,5 +1,6 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.fabricmc.fabric.api.registry.FuelRegistry;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.effect.AMEffectRegistry;
@@ -406,7 +407,8 @@ public class AMItemRegistry {
         COOKED_KANGAROO_MEAT = register("cooked_kangaroo_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationMod(0.85F).meat().build())));
         KANGAROO_HIDE = register("kangaroo_hide", new Item(new Item.Properties()));
         KANGAROO_BURGER = register("kangaroo_burger", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationMod(1F).meat().build())));
-        AMBERGRIS = register("ambergris", new ItemFuel(new Item.Properties(), 12800));
+        AMBERGRIS = register("ambergris", new Item(new Item.Properties()));
+        FuelRegistry.INSTANCE.add(AMBERGRIS, 12800);
         CACHALOT_WHALE_TOOTH = register("cachalot_whale_tooth", new Item(new Item.Properties()));
         ECHOLOCATOR = register("echolocator", new ItemEcholocator(new Item.Properties().durability(100), ItemEcholocator.EchoType.ECHOLOCATION));
         ENDOLOCATOR = register("endolocator", new ItemEcholocator(new Item.Properties().durability(25), ItemEcholocator.EchoType.ENDER));

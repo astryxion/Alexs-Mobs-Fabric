@@ -14,7 +14,7 @@ public class ItemModArrow extends ArrowItem {
         super(group);
     }
 
-    public AbstractArrow createArrow(Level worldIn, ItemStack stack, LivingEntity shooter, ItemStack weaponStack) {
+    public AbstractArrow createArrow(Level worldIn, ItemStack stack, LivingEntity shooter) {
         if(this == AMItemRegistry.SHARK_TOOTH_ARROW){
             EntitySharkToothArrow arrowentity = new EntitySharkToothArrow(worldIn, shooter);
             arrowentity.initPotionFromItem(stack);

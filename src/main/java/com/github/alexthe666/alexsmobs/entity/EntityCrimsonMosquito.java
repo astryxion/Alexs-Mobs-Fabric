@@ -145,10 +145,6 @@ public class EntityCrimsonMosquito extends Monster {
         return this.isFromFly() ? FROM_FLY_LOOT : super.getDefaultLootTable();
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     protected void registerGoals() {
         this.goalSelector.addGoal(2, new FlyTowardsTarget(this));
         this.goalSelector.addGoal(2, new FlyAwayFromTarget(this));
