@@ -7,8 +7,6 @@
         {
           "type": "minecraft:item",
           "weight": 5,
-          "functions": [
-          ],
           "name": "minecraft:slime_ball"
         }
       ]

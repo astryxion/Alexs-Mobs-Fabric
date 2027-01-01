@@ -94,8 +94,4 @@ public class ItemTendonWhip extends Item implements ILeftClick {
         }
         return false;
     }
-
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
-    }
 }

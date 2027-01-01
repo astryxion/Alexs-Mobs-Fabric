@@ -1,5 +1,7 @@
 package com.github.alexthe666.alexsmobs.client.event;
 
+import com.github.alexthe666.alexsmobs.event.ServerEvents;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.ClientProxy;
 import com.github.alexthe666.alexsmobs.client.AlexsMobsClientKeys;
@@ -77,6 +79,7 @@ public class ClientEvents {
         EventPosePlayerHand.EVENT.register(this::onPoseHand);
         EventGetFluidRenderType.EVENT.register(this::onGetFluidRenderType);
         ClientTickEvents.START_CLIENT_TICK.register(client -> this.clientTick());
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> ServerEvents.onTooltip(stack, lines));
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(AlexsMobs.MODID, "farseer_static"), this::renderStaticOverlay);
     }
 

@@ -2,11 +2,9 @@
   "pools": [
     {
       "name": "skreecher",
-      "conditions": [
-        {
-          "condition": "killed_by_player"
-        }
-      ],
+      "condition": {
+        "type": "killed_by_player"
+      },
       "rolls": 1,
       "entries": [
         {

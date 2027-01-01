@@ -8,9 +8,9 @@
           "type": "minecraft:item",
           "name": "minecraft:ink_sac",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 4,
                 "max": 8,

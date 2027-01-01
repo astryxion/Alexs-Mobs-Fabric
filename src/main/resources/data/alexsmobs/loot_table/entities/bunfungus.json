@@ -8,9 +8,9 @@
           "type": "minecraft:item",
           "name": "minecraft:red_mushroom",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 0,
                 "max": 2,
