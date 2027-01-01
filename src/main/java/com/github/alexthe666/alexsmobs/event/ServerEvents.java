@@ -650,7 +650,7 @@ public class ServerEvents {
     }
 
         public static void onItemUseLast(LivingEntity entity, ItemStack usedItem) {
-        if (usedItem.getItem() == Items.CHORUS_FRUIT && RAND.nextInt(3) == 0
+        if (!entity.level().isClientSide() && usedItem.getItem() == Items.CHORUS_FRUIT && RAND.nextInt(3) == 0
                 && entity.hasEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU))) {
             entity.removeEffect(AMEffectRegistry.holder(AMEffectRegistry.ENDER_FLU));
         }

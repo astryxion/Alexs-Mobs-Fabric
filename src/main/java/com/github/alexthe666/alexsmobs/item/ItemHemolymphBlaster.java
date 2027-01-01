@@ -77,10 +77,6 @@ public class ItemHemolymphBlaster extends Item {
         return ItemStack.EMPTY;
     }
 
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
-    }
-
     public void onUseTick(Level worldIn, LivingEntity livingEntityIn, ItemStack stack, int count) {
         if(isUsable(stack)) {
             if (count % 2 == 0) {

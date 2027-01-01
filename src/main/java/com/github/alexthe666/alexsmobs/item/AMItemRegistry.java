@@ -1,5 +1,6 @@
 package com.github.alexthe666.alexsmobs.item;
 
+import net.fabricmc.fabric.api.registry.FuelValueEvents;
 import static com.github.alexthe666.alexsmobs.item.AMArmorMaterials.*;
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
@@ -143,7 +144,7 @@ public class AMItemRegistry {
     public static final Item COOKED_KANGAROO_MEAT = registerItem("cooked_kangaroo_meat", Item::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.85F).build()));
     public static final Item KANGAROO_HIDE = registerItem("kangaroo_hide", Item::new, Item.Properties::new);
     public static final Item KANGAROO_BURGER = registerItem("kangaroo_burger", Item::new, () -> new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1F).build()));
-    public static final Item AMBERGRIS = registerItem("ambergris", props -> new ItemFuel(props, 12800), Item.Properties::new);
+    public static final Item AMBERGRIS = registerItem("ambergris", Item::new, Item.Properties::new);
     public static final Item CACHALOT_WHALE_TOOTH = registerItem("cachalot_whale_tooth", Item::new, Item.Properties::new);
     public static final Item ECHOLOCATOR = registerItem("echolocator", props -> new ItemEcholocator(props, ItemEcholocator.EchoType.ECHOLOCATION), () -> new Item.Properties().durability(100));
     public static final Item ENDOLOCATOR = registerItem("endolocator", props -> new ItemEcholocator(props, ItemEcholocator.EchoType.ENDER), () -> new Item.Properties().durability(25));
@@ -363,6 +364,7 @@ public class AMItemRegistry {
     }
 
     public static void init() {
+        FuelValueEvents.BUILD.register((builder, context) -> builder.add(AMBERGRIS, 12800));
         // TODO 1.21: Armor materials are data-driven
 
         // // TODO 1.21: Armor materials are data-driven

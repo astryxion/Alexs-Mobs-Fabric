@@ -23,7 +23,6 @@ import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 
@@ -66,25 +65,9 @@ public class BlockBananaSlugSlime extends HalfTransparentBlock {
         super.entityInside(state, level, pos, entity, insideBlockEffectApplier, bl);
     }
 
-    public boolean isSlimeBlock(BlockState state) {
-        return true;
-    }
-
-    public boolean isStickyBlock(BlockState state) {
-        return true;
-    }
-
     @Override
     public boolean propagatesSkylightDown(BlockState p_48740_) {
         return true;
-    }
-
-    public boolean canStickTo(BlockState state, @NotNull BlockState other) {
-        return !isKnownStickyBlock(other) || other.getBlock() == this;
-    }
-
-    private static boolean isKnownStickyBlock(BlockState state) {
-        return state.is(Blocks.SLIME_BLOCK) || state.is(Blocks.HONEY_BLOCK);
     }
 
     public void onPlace(BlockState p_56811_, Level p_56812_, BlockPos p_56813_, BlockState p_56814_, boolean p_56815_) {

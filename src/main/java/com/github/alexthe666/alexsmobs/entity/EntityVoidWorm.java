@@ -626,7 +626,7 @@ public class EntityVoidWorm extends Monster {
             EntityVoidPortal portal = AMEntityRegistry.VOID_PORTAL.create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
             portal.setPos(vec.x, vec.y, vec.z);
             Vec3 dirVec = vec.subtract(this.position());
-            Direction dir = Direction.getNearest(BlockPos.containing(dirVec.x, dirVec.y, dirVec.z), null);
+            Direction dir = Direction.getApproximateNearest(dirVec.x, dirVec.y, dirVec.z);
             portal.setAttachmentFacing(dir);
             portal.setLifespan(10000);
             if (!this.level().isClientSide()) {
