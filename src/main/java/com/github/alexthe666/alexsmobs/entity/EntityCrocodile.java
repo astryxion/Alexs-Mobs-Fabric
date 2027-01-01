@@ -398,10 +398,6 @@ public class EntityCrocodile extends TamableAnimal implements IAnimatedEntity, I
         return super.isImmobile() || this.getStunTicks() > 0;
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     public boolean shouldRiderSit() {
         return false;
     }

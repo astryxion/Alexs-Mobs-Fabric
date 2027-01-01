@@ -323,15 +323,6 @@ public class EntityLeafcutterAnt extends Animal implements NeutralMob, IAnimated
             attachChangeProgress = 1F;
         }
         this.prevAttachDir = attachmentFacing;
-        if (!this.level().isClientSide() && attachmentFacing.getAxis().isHorizontal()) {
-            Vec3 horiz = new Vec3(this.getDeltaMovement().x, 0.0D, this.getDeltaMovement().z);
-            if (horiz.lengthSqr() > 1.0E-4D) {
-                float yaw = (float) (Mth.atan2(horiz.z, horiz.x) * (double) Mth.RAD_TO_DEG) - 90.0F;
-                this.setYRot(yaw);
-                this.yBodyRot = yaw;
-                this.yHeadRot = yaw;
-            }
-        }
         if (!this.level().isClientSide()) {
             if (attachmentFacing == Direction.UP && !this.isUpsideDownNavigator) {
                 switchNavigator(false);
