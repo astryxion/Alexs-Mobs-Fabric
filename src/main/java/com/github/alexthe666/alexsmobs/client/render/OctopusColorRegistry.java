@@ -3,6 +3,7 @@ package com.github.alexthe666.alexsmobs.client.render;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,7 +20,8 @@ public class OctopusColorRegistry {
         if (TEXTURES_TO_COLOR.containsKey(blockName)) {
             return TEXTURES_TO_COLOR.getInt(blockName);
         } else {
-            int colorizer = -1;
+            BlockTintSource tint = Minecraft.getInstance().getBlockColors().getTintSource(stack, 0);
+            int colorizer = tint == null ? -1 : tint.color(stack);
             int color = 0XFFFFFF;
             if (colorizer == -1) {
                 try {
@@ -50,9 +52,9 @@ public class OctopusColorRegistry {
                 if (alpha == 0) {
                     continue;
                 }
-                red += pixel >> 0 & 0xFF;
+                red += pixel >> 16 & 0xFF;
                 green += pixel >> 8 & 0xFF;
-                blue += pixel >> 16 & 0xFF;
+                blue += pixel >> 0 & 0xFF;
                 count++;
             }
         //Average color

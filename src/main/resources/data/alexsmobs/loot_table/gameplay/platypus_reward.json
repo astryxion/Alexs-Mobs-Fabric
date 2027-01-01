@@ -7,15 +7,11 @@
         {
           "type": "minecraft:item",
           "weight": 20,
-          "functions": [
-          ],
           "name": "minecraft:clay_ball"
         },
         {
           "type": "minecraft:item",
           "weight": 7,
-          "functions": [
-          ],
           "name": "alexsmobs:maggot"
         }
       ]

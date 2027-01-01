@@ -346,8 +346,8 @@ public class EntityMimicube extends Monster implements RangedAttackMob {
 
     }
 
-    protected float getEquipmentDropChance(EquipmentSlot slotIn) {
-        return 0;
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
     }
 
     private SoundEvent getSquishSound() {

@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "alexsmobs:bear_fur",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": -1,
@@ -17,7 +17,7 @@
               }
             },
             {
-              "function": "minecraft:enchanted_count_increase",
+              "type": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
@@ -26,6 +26,25 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance_with_enchanted_bonus",
+        "unenchanted_chance": 0.01,
+        "enchanted_chance": {
+          "type": "minecraft:linear",
+          "base": 0.02,
+          "per_level_above_first": 0.01
+        },
+        "enchantment": "minecraft:looting"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "alexsmobs:bear_dust"
         }
       ]
     }

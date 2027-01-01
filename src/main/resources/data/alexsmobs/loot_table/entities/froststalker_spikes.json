@@ -2,18 +2,16 @@
   "pools": [
     {
       "name": "froststalker_spikes",
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.33,
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.33,
-            "per_level_above_first": 0.1
-          }
+      "condition": {
+        "type": "minecraft:random_chance_with_enchanted_bonus",
+        "enchantment": "minecraft:looting",
+        "unenchanted_chance": 0.33,
+        "enchanted_chance": {
+          "type": "minecraft:linear",
+          "base": 0.43,
+          "per_level_above_first": 0.1
         }
-      ],
+      },
       "rolls": 1,
       "entries": [
         {
@@ -31,9 +29,9 @@
           "type": "minecraft:item",
           "name": "minecraft:packed_ice",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 0,
                 "max": 3,
@@ -41,7 +39,7 @@
               }
             },
             {
-              "function": "minecraft:enchanted_count_increase",
+              "type": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
               "count": {
                 "min": 0,
@@ -61,9 +59,9 @@
           "type": "minecraft:item",
           "name": "minecraft:blue_ice",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 0,
                 "max": 2,
@@ -71,7 +69,7 @@
               }
             },
             {
-              "function": "minecraft:enchanted_count_increase",
+              "type": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
               "count": {
                 "min": 0,

@@ -97,6 +97,11 @@ public class ItemDimensionalCarver extends Item {
         return ItemUseAnimation.BUNDLE;
     }
 
+    @Override
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return false;
+    }
+
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 200;
     }
@@ -155,10 +160,6 @@ public class ItemDimensionalCarver extends Item {
     public boolean releaseUsing(ItemStack stack, Level worldIn, LivingEntity entityLiving, int timeLeft) {
         stack.set(AMDataComponents.CARVER_PORTAL_POS, CarverPortalPos.EMPTY);
         return true;
-    }
-
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
     }
 
     public void onPortalOpen(Level worldIn, LivingEntity player, EntityVoidPortal portal, Direction dir) {

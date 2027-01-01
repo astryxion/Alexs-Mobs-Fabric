@@ -11,9 +11,9 @@
         {
           "type": "item",
           "name": "minecraft:emerald",
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 0,
                 "max": 1,
@@ -36,9 +36,9 @@
         {
           "type": "item",
           "name": "alexsmobs:animal_dictionary",
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 0,
                 "max": 1,
@@ -81,9 +81,9 @@
         {
           "type": "item",
           "name": "alexsmobs:cockroach_wing_fragment",
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 1,
                 "max": 2,
@@ -126,9 +126,9 @@
         {
           "type": "item",
           "name": "alexsmobs:maggot",
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 1,
                 "max": 2,
@@ -141,9 +141,9 @@
         {
           "type": "item",
           "name": "minecraft:sand",
-          "functions": [
+          "modifier": [
             {
-              "function": "set_count",
+              "type": "set_count",
               "count": {
                 "min": 1,
                 "max": 2,

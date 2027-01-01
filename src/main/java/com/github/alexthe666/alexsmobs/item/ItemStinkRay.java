@@ -120,9 +120,4 @@ public class ItemStinkRay extends Item {
         }
         return ItemStack.EMPTY;
     }
-
-
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
-    }
 }
