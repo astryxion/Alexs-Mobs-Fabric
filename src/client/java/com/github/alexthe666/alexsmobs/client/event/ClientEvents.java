@@ -1,5 +1,10 @@
 package com.github.alexthe666.alexsmobs.client.event;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.ViewArea;
 import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
@@ -84,6 +89,11 @@ public class ClientEvents {
         WorldRenderEvents.BEFORE_ENTITIES.register(context ->
                 inst.onRenderWorldLastEvent(RenderLevelStageEvent.Stage.AFTER_SKY));
         HudRenderCallback.EVENT.register(inst::renderStaticOverlay);
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean("BisonFur")) {
+                lines.add(Component.translatable("item.alexsmobs.insulated_with_fur").withStyle(ChatFormatting.AQUA));
+            }
+        });
     }
 
     /** Fabric: adapter for living render pre (replaces RenderLivingEvent.Pre). */

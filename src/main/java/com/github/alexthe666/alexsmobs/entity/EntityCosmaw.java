@@ -484,10 +484,6 @@ public class EntityCosmaw extends TamableAnimal implements ITargetsDroppedItems,
         }
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     public boolean shouldRiderSit() {
         return false;
     }
