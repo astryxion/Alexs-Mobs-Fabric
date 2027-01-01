@@ -296,10 +296,6 @@ public class EntityEnderiophage extends Animal implements Enemy {
 
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     @Override
     public boolean isPickable() {
         return true;

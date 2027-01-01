@@ -161,10 +161,6 @@ public class EntityCrimsonMosquito extends Monster {
         }
     }
 
-    public boolean canRiderInteract() {
-        return true;
-    }
-
     @Override
     public boolean isPickable() {
         return true;

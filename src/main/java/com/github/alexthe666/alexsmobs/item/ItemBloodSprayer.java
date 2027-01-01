@@ -72,10 +72,6 @@ public class ItemBloodSprayer extends Item {
         }
         return ItemStack.EMPTY;
     }
-
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return !ItemStack.isSameItem(oldStack, newStack);
-    }
     
     public boolean isBarVisible(ItemStack itemStack) {
         return super.isBarVisible(itemStack) && isUsable(itemStack);
